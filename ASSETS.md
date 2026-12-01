@@ -30,7 +30,7 @@ Enquiries: elusionrpg@gmail.com
 
 ## The service icons - their companies' trademarks
 
-`images/social/` holds the Discord, X, YouTube and Facebook icons on the home
+`images/social/` holds the Discord, X and YouTube icons on the home
 page's follow tiles, and the GitHub and LinkedIn icons on the resume page's
 buttons. They are not Elusion Studios' and not covered by any licence in this
 repository. Each is the company's own file from its brand page, only scaled
@@ -41,8 +41,6 @@ link to Elusion's or Robert's page on that service:
 - X logo - X Corp., https://docs.x.com/x-for-websites/web-intents/image-resources
 - YouTube icon - Google LLC,
   https://www.youtube.com/howyoutubeworks/resources/brand-resources/
-- Facebook logo - Meta Platforms, Inc.,
-  https://www.meta.com/brand/resources/facebook/logo/
 - GitHub Invertocat - GitHub, Inc., https://github.com/logos
 - LinkedIn "In" logo - LinkedIn Corporation,
   https://www.brand.linkedin.com/in-logo
@@ -53,15 +51,16 @@ its logos only with its permission, so it is a plain shape drawn in the page.
 Each name sits beside or under its icon (Discord asks for that). Don't put them anywhere
 else, into Elusion's own logo, or on merchandise.
 
-## The screenshot on the resume page
+## The video on the resume page
 
-`images/resume/horde.webp` is a picture of Elusion running: 10,000 slimes in
-the Endless's Testing Ground, taken on the owner's PC. It shows the game's art
-as the game draws it, which
-can include tiles from the Clockwork Raven pack: art by Caio Carlos of Clockwork
+`images/resume/horde.mp4` is a recording of Elusion running: the horde filling
+to 10,000 slimes in the Endless's Testing Ground, recorded on the owner's PC.
+`images/resume/horde.webp` is a still from it, shown before it plays. They show
+the game's art as the game draws it, which can include tiles from the Clockwork
+Raven pack: art by Caio Carlos of Clockwork
 Raven Studios (https://www.clockworkravenstudios.com/), used in the game under
-their asset licence and credited in the game's `assetlicense.md`. It is a
-picture of the game, not the assets, and none of it is offered for reuse.
+their asset licence and credited in the game's `assetlicense.md`. They are
+pictures of the game, not the assets, and none of it is offered for reuse.
 
 ## The font - SIL Open Font License 1.1
 

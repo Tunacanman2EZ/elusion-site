@@ -109,14 +109,27 @@
         </div>
       </div>
 
-      <!-- The picture (26 Nov, the owner's pick): taken on his own PC with the
-           GPU bench, 1920 x 1080, lossless WebP. -->
+      <!-- The clip (30 Nov, the owner's, replacing the 26 Nov picture): the
+           horde filling to 10,000 round him in the Testing Ground, recorded on
+           his own PC. 14 s, 1440 x 530, H.264, no sound, about 4 MB; the poster
+           is a still from its last seconds. Muted and playsinline so phones
+           play it; it stays still for anyone who asks for less motion. -->
       <figure class="r-shot">
-        <img src="images/resume/horde.webp" width="1920" height="1080" loading="lazy"
-             alt="A horde of 10,000 blue slimes crowding round one warrior in Elusion's Testing Ground" />
-        <figcaption>10,000 slimes round one player in the Testing Ground, every one of them on screen, drawn at
-          100 frames a second in a browser on my PC.</figcaption>
+        <video id="horde-clip" src="images/resume/horde.mp4" poster="images/resume/horde.webp"
+               width="1440" height="530" autoplay muted loop playsinline controls preload="metadata"
+               aria-label="A horde growing to 10,000 blue slimes round one warrior in Elusion's Testing Ground, the performance readout holding 100 frames a second"></video>
+        <figcaption>10,000 slimes close in round one player in the Testing Ground, recorded on my PC. The readout
+          in the corner holds 100 frames a second, 10 ms a frame, all the way to 10,000.</figcaption>
       </figure>
+      <script>
+        (function () {
+          var clip = document.getElementById("horde-clip");
+          if (clip && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            clip.removeAttribute("autoplay");
+            clip.pause();
+          }
+        })();
+      </script>
 
       <dl class="r-rows">
         <div><dt>The problem</dt>
@@ -143,6 +156,25 @@
 
     <section class="w-section" aria-labelledby="r-more">
       <h2 id="r-more" class="w-heading">More work</h2>
+
+      <article class="r-item">
+        <div class="r-side">
+          <p class="r-label">Live &middot; self-directed, built for my classmates</p>
+        </div>
+        <div class="w-body">
+          <h3>Notes Vault &mdash; a study app with flash cards and a shared class library</h3>
+          <p class="r-stat"><span>759</span> flash cards across 17 classes, every code answer checked by running it</p>
+          <p>A free study app for my classmates and me: paste a week of notes and it splits them into lessons to
+            study week by week. Flash cards use spaced repetition, and code cards fade the help in four levels, from
+            filling one blank to writing the whole thing from memory. Notes stay in each student's own browser.</p>
+          <p>A shared library of 484 lessons takes contributions through pull requests, checked twice, in the app
+            and by GitHub Actions, so lesson material, passwords and personal details never go public. Covered by
+            260 logic tests and 17 browser test suites.</p>
+          <p class="r-tools">JavaScript, IndexedDB, GitHub Actions, GitHub Pages, Playwright &middot;
+            <a href="https://tunacanman2ez.github.io/Student-notes/" target="_blank" rel="noopener">Use it</a> &middot;
+            <a href="https://github.com/Tunacanman2EZ/Student-notes" target="_blank" rel="noopener">Source</a></p>
+        </div>
+      </article>
 
       <article class="r-item">
         <div class="r-side">
