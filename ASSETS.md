@@ -69,6 +69,13 @@ owner's study app (https://github.com/Tunacanman2EZ/Student-notes), and
 `images/resume/notesvault.webp` a still from it. They show the app and its
 lesson notes, and no art from the game.
 
+## The Pong video on the resume page
+
+`images/resume/pong.mp4` is a screen recording of the owner's Pong chip design
+running in Tiny Tapeout's VGA Playground, and `images/resume/pong.webp` a
+still from it. The paddles, ball and score are drawn by his own design; no art
+from the game or anyone else.
+
 ## The font - SIL Open Font License 1.1
 
 `fonts/pixelifysans/PixelifySans.ttf` is not Elusion Studios'. It is the

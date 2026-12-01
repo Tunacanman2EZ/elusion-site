@@ -192,8 +192,7 @@
         </div>
         <div class="w-body">
           <h3>Studio Cost Raid &mdash; JWT-authenticated Flask API</h3>
-          <p class="r-stat"><span>100%</span> of real attack attempts (bad password, missing token, expired token)
-            correctly blocked</p>
+          <p class="r-stat">Turns away a bad password, a missing token and an expired token</p>
           <p>A Flask + SQLite backend with JWT login and token-protected routes, deployed live on Render. Found and
             fixed a bug where a <em>valid</em> token crashed the server while bad ones worked fine.</p>
           <pre class="r-code"><code>$ curl -i .../protected-test
@@ -205,28 +204,28 @@
 
       <article class="r-item">
         <div class="r-side">
-          <p class="r-label">In progress &middot; self-directed, not yet shipped</p>
+          <p class="r-label">Working in simulation &middot; self-directed</p>
         </div>
         <div class="w-body">
-          <h3>Learning chip design with Tiny Tapeout</h3>
-          <p>Working through an open hobbyist program that fabricates real custom chips on shared silicon wafers.
-            Repo is set up from their template; running and studying working Verilog demos before designing an
-            original circuit.</p>
+          <h3>Pong on a chip &mdash; designed for Tiny Tapeout</h3>
+          <p>Pong designed as a custom chip that drives a VGA screen: two paddles, a bouncing ball, hits, misses and
+            the score, in Verilog, running in Tiny Tapeout's VGA Playground. Tiny Tapeout makes real chips on shared
+            silicon wafers; having this one made is a later step. Designed and directed by me and built with AI's
+            help; I reviewed the code.</p>
+          <!-- The clip (30 Nov, the owner's): Pong running in the VGA
+               Playground, 22 s, 910 x 600, no sound, under 100 KB. It plays
+               when pressed. -->
+          <figure class="r-clip">
+            <video src="images/resume/pong.mp4" poster="images/resume/pong.webp" width="910" height="600"
+                   controls muted playsinline preload="none"
+                   aria-label="Pong running in Tiny Tapeout's VGA Playground: two paddles, a ball, and each side's score in dots"></video>
+            <figcaption>Pong running in the VGA Playground: two paddles, the ball, and each side's score counted in
+              dots along the top.</figcaption>
+          </figure>
           <p class="r-tools">Verilog, digital design</p>
         </div>
       </article>
 
-      <article class="r-item">
-        <div class="r-side">
-          <p class="r-label">Finished &middot; self-directed</p>
-        </div>
-        <div class="w-body">
-          <h3>Real-time VTuber streaming setup</h3>
-          <p>Built a real-time VTuber streaming setup: full-body and face motion tracking (XR Animator, VSeeFace)
-            feeding VNyan over the VMC protocol, with hotkey-triggered expressions and OBS capture.</p>
-          <p class="r-tools">OBS, VMC protocol, motion tracking</p>
-        </div>
-      </article>
     </section>
 
     <section class="w-section w-split" aria-labelledby="r-courses">
@@ -235,25 +234,25 @@
         <p class="r-degree"><strong>Associate of Applied Science, AI Software Engineering</strong><br />
           In progress &middot; 16 courses passed, expected 2027</p>
         <table class="r-courses">
-          <thead><tr><th scope="col">Course</th><th scope="col">Name</th><th scope="col">Grade</th></tr></thead>
+          <thead><tr><th scope="col">Course</th><th scope="col">Name</th></tr></thead>
           <tbody>
-            <tr><td>PY101</td><td>Introduction to Python programming</td><td>B</td></tr>
-            <tr><td>PY104</td><td>Software engineering principles</td><td>B</td></tr>
-            <tr><td>PSYC100</td><td>General psychology</td><td>A</td></tr>
-            <tr><td>PY102</td><td>Data structures &amp; algorithms</td><td>A</td></tr>
-            <tr><td>HIST200</td><td>American history since World War II</td><td>A</td></tr>
-            <tr><td>PY103</td><td>Object-oriented programming</td><td>A</td></tr>
-            <tr><td>FE101</td><td>Introduction to modern JavaScript &amp; TypeScript</td><td>A</td></tr>
-            <tr><td>ENGL100</td><td>English composition</td><td>A</td></tr>
-            <tr><td>BE101</td><td>Web fundamentals</td><td>A</td></tr>
-            <tr><td>FE102</td><td>Building interactive UIs</td><td>A</td></tr>
-            <tr><td>ENVR200</td><td>Global environmental change</td><td>B</td></tr>
-            <tr><td>BE102</td><td>RESTful API development</td><td>A</td></tr>
-            <tr><td>BE103</td><td>Databases: SQL &amp; NoSQL basics</td><td>B</td></tr>
-            <tr><td>SPCH100</td><td>Essentials of public speaking</td><td>A</td></tr>
-            <tr><td>BE104</td><td>Authentication, authorization &amp; middleware</td><td>C</td></tr>
-            <tr><td>BE105</td><td>Advanced backend concepts &amp; microservices</td><td>C</td></tr>
-            <tr class="r-now"><td>BE106</td><td>Backend project</td><td>in progress</td></tr>
+            <tr><td>PY101</td><td>Introduction to Python programming</td></tr>
+            <tr><td>PY104</td><td>Software engineering principles</td></tr>
+            <tr><td>PSYC100</td><td>General psychology</td></tr>
+            <tr><td>PY102</td><td>Data structures &amp; algorithms</td></tr>
+            <tr><td>HIST200</td><td>American history since World War II</td></tr>
+            <tr><td>PY103</td><td>Object-oriented programming</td></tr>
+            <tr><td>FE101</td><td>Introduction to modern JavaScript &amp; TypeScript</td></tr>
+            <tr><td>ENGL100</td><td>English composition</td></tr>
+            <tr><td>BE101</td><td>Web fundamentals</td></tr>
+            <tr><td>FE102</td><td>Building interactive UIs</td></tr>
+            <tr><td>ENVR200</td><td>Global environmental change</td></tr>
+            <tr><td>BE102</td><td>RESTful API development</td></tr>
+            <tr><td>BE103</td><td>Databases: SQL &amp; NoSQL basics</td></tr>
+            <tr><td>SPCH100</td><td>Essentials of public speaking</td></tr>
+            <tr><td>BE104</td><td>Authentication, authorization &amp; middleware</td></tr>
+            <tr><td>BE105</td><td>Advanced backend concepts &amp; microservices</td></tr>
+            <tr class="r-now"><td>BE106</td><td>Backend project (in progress)</td></tr>
           </tbody>
         </table>
       </div>
@@ -265,6 +264,7 @@
         <div><dt>Languages</dt><dd>Python, JavaScript, GDScript, HTML, CSS</dd></div>
         <div><dt>Backend</dt><dd>Flask, SQLAlchemy, SQLite, JWT auth, REST APIs, Node.js, WebSockets, WebRTC</dd></div>
         <div><dt>Games and audio</dt><dd>Godot, Reaper</dd></div>
+        <div><dt>Streaming</dt><dd>OBS, live motion tracking for a VTuber avatar (VMC protocol)</dd></div>
         <div><dt>Tools and hosting</dt><dd>Git, GitHub Actions, Netlify, Render, DigitalOcean, Caddy, Cloudflare,
           PowerShell</dd></div>
       </dl>
