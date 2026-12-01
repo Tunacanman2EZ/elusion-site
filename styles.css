@@ -1901,6 +1901,13 @@ footer a:hover { color: #f0d08a; }
   display: block; width: 100%; height: auto; border: 1px solid var(--w-rule); border-radius: 6px;
 }
 .r-shot figcaption { margin-top: 10px; color: var(--w-muted); font-size: 0.88rem; line-height: 1.5; }
+/* A clip inside a project's write-up (Notes Vault), as wide as its words. */
+.r-clip { margin: 4px 0 16px; max-width: 66ch; }
+.r-clip video {
+  display: block; width: 100%; height: auto; background: #000;
+  border: 1px solid var(--w-rule); border-radius: 6px;
+}
+.r-clip figcaption { margin-top: 8px; color: var(--w-muted); font-size: 0.85rem; line-height: 1.5; }
 /* Label left, words right, a hairline between rows. */
 .r-rows { margin: 32px 0 0; }
 .r-rows div {

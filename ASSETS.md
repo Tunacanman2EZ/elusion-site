@@ -20,7 +20,7 @@ social card.
 with rights assigned to Elusion Studios, plus original work by Robert Ashley
 Clear. The arena is built from the game's own floor and crypt art. Nothing on
 this site comes from the purchased Clockwork Raven pack, except what may show
-in the one screenshot below.
+in the horde video on the resume page, below.
 
 It may **not** be used, copied, redistributed, or put into other projects -
 commercial or non-commercial - without written permission from Robert Ashley
@@ -61,6 +61,13 @@ Raven pack: art by Caio Carlos of Clockwork
 Raven Studios (https://www.clockworkravenstudios.com/), used in the game under
 their asset licence and credited in the game's `assetlicense.md`. They are
 pictures of the game, not the assets, and none of it is offered for reuse.
+
+## The Notes Vault video on the resume page
+
+`images/resume/notesvault.mp4` is a screen recording of Notes Vault, the
+owner's study app (https://github.com/Tunacanman2EZ/Student-notes), and
+`images/resume/notesvault.webp` a still from it. They show the app and its
+lesson notes, and no art from the game.
 
 ## The font - SIL Open Font License 1.1
 
