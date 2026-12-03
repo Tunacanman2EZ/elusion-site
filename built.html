@@ -61,7 +61,7 @@
 
   <header class="sky-strip sky-signpost">
     <div class="sky-title">
-      <p class="sky-eyebrow">The engineering &middot; v0.156.0</p>
+      <p class="sky-eyebrow">The engineering</p>
       <h1>How Elusion is built</h1>
     </div>
   </header>
@@ -79,26 +79,25 @@
     <section class="hero about-hero">
       <div class="hero-text">
         <p class="tagline">A game on your machine, a server that doesn't believe it.</p>
-        <p class="sub">Elusion is two programs that talk all the time: the <strong>game</strong>, made in Godot,
-          running on your PC, your phone or in a browser tab, and the <strong>server</strong>, which keeps
-          everything worth having. This page is how they fit together, who is in charge of what, and how I make
-          sure a player who edits their copy of the game gets nothing for it.</p>
+        <p class="sub">Two programs: the <strong>game</strong>, made in Godot, on your PC, phone or browser, and the
+          <strong>server</strong>, which keeps everything worth having. Here is how they fit, and why a player who
+          edits their copy of the game gets nothing for it.</p>
         <div class="cta-row">
           <a class="btn primary" href="https://github.com/Tunacanman2EZ/Elusion_RPG" target="_blank" rel="noopener">The game on GitHub</a>
-          <a class="btn ghost" href="about.html">The story behind it</a>
+          <a class="btn ghost" href="work.html">Case studies</a>
         </div>
       </div>
 
       <div class="game-screen stats-screen">
         <div class="stat-tiles">
-          <div class="stat-tile"><div class="n">14,161</div><div class="l">automated checks</div></div>
+          <div class="stat-tile"><div class="n">14,000+</div><div class="l">automated checks</div></div>
           <div class="stat-tile"><div class="n">39</div><div class="l">server areas</div></div>
           <div class="stat-tile"><div class="n">22</div><div class="l">audit findings</div></div>
           <div class="stat-tile"><div class="n">1</div><div class="l">small server</div></div>
         </div>
         <div class="playbar">
           <span><span class="dot"></span>Measured, not guessed</span>
-          <span class="playbar-quiet">13 Nov 2026</span>
+          <span class="playbar-quiet">Dec 2026</span>
         </div>
       </div>
     </section>
@@ -108,50 +107,93 @@
       <div class="section-head">
         <p class="eyebrow">The pieces</p>
         <h2>What runs where</h2>
-        <p>Six parts, most of them on one small rented server. Each one has a single job.</p>
+        <p>Six parts, most of them on one small rented server. Each has one job.</p>
       </div>
-      <div class="artist-grid built-grid">
-        <div class="artist-card">
-          <p class="artist-role">On your machine</p>
-          <h3>The game</h3>
-          <p>Godot 4.7 and GDScript. The same code builds for Windows and for the browser, where it runs on WebGL 2
-            with no threads &mdash; and on a phone it plays at 30 frames, moves the world 40 times a second and
-            draws its busiest panels once instead of every frame.</p>
-        </div>
-        <div class="artist-card">
-          <p class="artist-role">The rules</p>
-          <h3>The API</h3>
-          <p>Python and Flask. A small shared core and 39 areas &mdash; accounts, saves, the bag, kills and loot,
-            the shop and the smith, trades, parties, guilds, chat, moderation, the minigames &mdash; each in its own
-            folder with the same three layers: the route, the rules, the database.</p>
-        </div>
-        <div class="artist-card">
-          <p class="artist-role">The live world</p>
-          <h3>The presence server</h3>
-          <p>One more Python process, holding every player's live connection. It passes on where everyone stands
-            ten times a second, who leads each area's monsters, attacks, levers and party runs &mdash; and keeps its
-            own count of every monster's health.</p>
-        </div>
-        <div class="artist-card">
-          <p class="artist-role">What lasts</p>
-          <h3>The database</h3>
-          <p>SQLite: one file, in write-ahead mode, backed up every night with its own safe copy. Gold lives in a
-            double-entry ledger, so every coin that exists can be traced to where it came from.</p>
-        </div>
-        <div class="artist-card">
-          <p class="artist-role">The front door</p>
-          <h3>Caddy</h3>
-          <p>Takes every connection, handles the encryption and renews its own certificates, and sends each request
-            to the right program. The browser version of the game is served from the same address, so it needs no
-            special rules to reach the server.</p>
-        </div>
-        <div class="artist-card">
-          <p class="artist-role">This page</p>
-          <h3>The website</h3>
-          <p>Plain HTML on Netlify, kept apart from the game's server entirely. The update log, the guide, the Boss
-            Sim and the visit counter all live here.</p>
-        </div>
-      </div>
+      <!-- WHAT RUNS WHERE, as a drawing (3 Dec, the owner: "make this into a
+           graph"): shapes drawn in code, one wide and one tall for phones. -->
+      <figure class="bw-map">
+<svg class="bw-wide" viewBox="0 0 960 380" role="img" aria-label="The game talks to one small server through Caddy, which sends requests to the API and the live connection to the presence server; both share one SQLite database. The website is on Netlify, apart from it.">
+<defs><marker id="bw-arrow-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<rect x="280" y="22" width="662" height="336" rx="14" fill="rgba(218,179,99,0.04)" stroke="#dab363" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="300" y="48" text-anchor="start" font-size="14" fill="#dab363" font-weight="bold">One small rented server</text>
+<text x="14" y="130" text-anchor="start" font-size="13" fill="#dab363" font-weight="bold">Your machine</text>
+<rect x="14" y="140" width="172" height="96" rx="10" fill="#27221c" stroke="#3d352c" stroke-width="1.5"/>
+<text x="100.0" y="176" text-anchor="middle" font-size="16" font-weight="bold" fill="#f5f5f5">The game</text>
+<text x="100.0" y="198" text-anchor="middle" font-size="13" fill="#b2afac">Godot 4.7 · GDScript</text>
+<text x="100.0" y="216" text-anchor="middle" font-size="13" fill="#b2afac">PC, phone or browser</text>
+<rect x="14" y="268" width="172" height="86" rx="10" fill="#27221c" stroke="#5a5148" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="100.0" y="299" text-anchor="middle" font-size="16" font-weight="bold" fill="#f5f5f5">The website</text>
+<text x="100.0" y="321" text-anchor="middle" font-size="13" fill="#b2afac">Plain HTML on Netlify</text>
+<text x="100.0" y="339" text-anchor="middle" font-size="13" fill="#b2afac">apart from the server</text>
+<rect x="305" y="148" width="140" height="80" rx="10" fill="#27221c" stroke="#3d352c" stroke-width="1.5"/>
+<text x="375.0" y="176" text-anchor="middle" font-size="16" font-weight="bold" fill="#f5f5f5">Caddy</text>
+<text x="375.0" y="198" text-anchor="middle" font-size="13" fill="#b2afac">The front door</text>
+<text x="375.0" y="216" text-anchor="middle" font-size="13" fill="#b2afac">HTTPS, certificates</text>
+<rect x="540" y="58" width="190" height="94" rx="10" fill="#27221c" stroke="#3d352c" stroke-width="1.5"/>
+<text x="635.0" y="93" text-anchor="middle" font-size="16" font-weight="bold" fill="#f5f5f5">The API</text>
+<text x="635.0" y="115" text-anchor="middle" font-size="13" fill="#b2afac">Python · Flask</text>
+<text x="635.0" y="133" text-anchor="middle" font-size="13" fill="#b2afac">39 areas: the rules</text>
+<rect x="540" y="228" width="190" height="94" rx="10" fill="#27221c" stroke="#3d352c" stroke-width="1.5"/>
+<text x="635.0" y="263" text-anchor="middle" font-size="16" font-weight="bold" fill="#f5f5f5">Presence server</text>
+<text x="635.0" y="285" text-anchor="middle" font-size="13" fill="#b2afac">Python · the live world</text>
+<text x="635.0" y="303" text-anchor="middle" font-size="13" fill="#b2afac">10 updates a second</text>
+<rect x="790" y="148" width="136" height="80" rx="10" fill="#27221c" stroke="#3d352c" stroke-width="1.5"/>
+<text x="858.0" y="176" text-anchor="middle" font-size="15" font-weight="bold" fill="#f5f5f5">The database</text>
+<text x="858.0" y="198" text-anchor="middle" font-size="12" fill="#b2afac">SQLite · gold ledger</text>
+<text x="858.0" y="214" text-anchor="middle" font-size="12" fill="#b2afac">backed up nightly</text>
+<path d="M186,188 H303" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#bw-arrow-w)"/>
+<text x="234" y="164" text-anchor="middle" font-size="11" fill="#b2afac">HTTPS and</text>
+<text x="234" y="178" text-anchor="middle" font-size="11" fill="#b2afac">a live socket</text>
+<path d="M445,176 H490 V105 H538" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#bw-arrow-w)"/>
+<text x="497" y="97" text-anchor="start" font-size="12" fill="#b2afac">/api</text>
+<path d="M445,200 H490 V275 H538" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#bw-arrow-w)"/>
+<text x="497" y="267" text-anchor="start" font-size="12" fill="#b2afac">/ws</text>
+<path d="M730,105 H760 V176 H788" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#bw-arrow-w)"/>
+<text x="736" y="97" text-anchor="start" font-size="12" fill="#b2afac">reads, writes</text>
+<path d="M730,275 H760 V200 H788" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#bw-arrow-w)"/>
+<text x="736" y="295" text-anchor="start" font-size="12" fill="#b2afac">reads, writes</text>
+</svg>
+<svg class="bw-tall" viewBox="0 0 360 680" role="img" aria-label="The game talks to one small server through Caddy, which sends requests to the API and the live connection to the presence server; both share one SQLite database. The website is on Netlify, apart from it.">
+<defs><marker id="bw-arrow-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="20" y="30" text-anchor="start" font-size="13" fill="#dab363" font-weight="bold">Your machine</text>
+<rect x="20" y="40" width="320" height="70" rx="10" fill="#27221c" stroke="#3d352c" stroke-width="1.5"/>
+<text x="180.0" y="63" text-anchor="middle" font-size="16" font-weight="bold" fill="#f5f5f5">The game</text>
+<text x="180.0" y="85" text-anchor="middle" font-size="13" fill="#b2afac">Godot 4.7 · GDScript</text>
+<text x="180.0" y="103" text-anchor="middle" font-size="13" fill="#b2afac">PC, phone or browser</text>
+<path d="M180,110 V178" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#bw-arrow-t)"/>
+<text x="192" y="142" text-anchor="start" font-size="12" fill="#b2afac">HTTPS and a live socket</text>
+<rect x="8" y="180" width="344" height="392" rx="14" fill="rgba(218,179,99,0.04)" stroke="#dab363" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="24" y="204" text-anchor="start" font-size="14" fill="#dab363" font-weight="bold">One small rented server</text>
+<rect x="100" y="216" width="160" height="70" rx="10" fill="#27221c" stroke="#3d352c" stroke-width="1.5"/>
+<text x="180.0" y="239" text-anchor="middle" font-size="16" font-weight="bold" fill="#f5f5f5">Caddy</text>
+<text x="180.0" y="261" text-anchor="middle" font-size="13" fill="#b2afac">The front door</text>
+<text x="180.0" y="279" text-anchor="middle" font-size="13" fill="#b2afac">HTTPS, certificates</text>
+<path d="M172,286 V306 H95 V338" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#bw-arrow-t)"/>
+<text x="102" y="328" text-anchor="start" font-size="12" fill="#b2afac">/api</text>
+<path d="M188,286 V306 H265 V338" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#bw-arrow-t)"/>
+<text x="272" y="328" text-anchor="start" font-size="12" fill="#b2afac">/ws</text>
+<rect x="20" y="340" width="150" height="90" rx="10" fill="#27221c" stroke="#3d352c" stroke-width="1.5"/>
+<text x="95.0" y="374" text-anchor="middle" font-size="15" font-weight="bold" fill="#f5f5f5">The API</text>
+<text x="95.0" y="394" text-anchor="middle" font-size="12" fill="#b2afac">Python · Flask</text>
+<text x="95.0" y="412" text-anchor="middle" font-size="12" fill="#b2afac">39 areas: the rules</text>
+<rect x="190" y="340" width="150" height="90" rx="10" fill="#27221c" stroke="#3d352c" stroke-width="1.5"/>
+<text x="265.0" y="374" text-anchor="middle" font-size="15" font-weight="bold" fill="#f5f5f5">Presence server</text>
+<text x="265.0" y="394" text-anchor="middle" font-size="12" fill="#b2afac">Python · live world</text>
+<text x="265.0" y="412" text-anchor="middle" font-size="12" fill="#b2afac">10 updates a second</text>
+<path d="M95,430 V458 H168 V478" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#bw-arrow-t)"/>
+<path d="M265,430 V458 H192 V478" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#bw-arrow-t)"/>
+<text x="180" y="450" text-anchor="middle" font-size="12" fill="#b2afac">reads, writes</text>
+<rect x="100" y="480" width="160" height="74" rx="10" fill="#27221c" stroke="#3d352c" stroke-width="1.5"/>
+<text x="180.0" y="506" text-anchor="middle" font-size="15" font-weight="bold" fill="#f5f5f5">The database</text>
+<text x="180.0" y="526" text-anchor="middle" font-size="12" fill="#b2afac">SQLite · gold ledger</text>
+<text x="180.0" y="544" text-anchor="middle" font-size="12" fill="#b2afac">backed up nightly</text>
+<rect x="20" y="592" width="320" height="72" rx="10" fill="#27221c" stroke="#5a5148" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="180.0" y="616" text-anchor="middle" font-size="16" font-weight="bold" fill="#f5f5f5">The website</text>
+<text x="180.0" y="638" text-anchor="middle" font-size="13" fill="#b2afac">Plain HTML on Netlify</text>
+<text x="180.0" y="656" text-anchor="middle" font-size="13" fill="#b2afac">apart from the server</text>
+</svg>
+        <figcaption>Everything reaches the server through Caddy at one address. The API keeps the rules, the presence server keeps the live world, and both share one database. The website lives on Netlify, apart from the game&#x27;s server.</figcaption>
+      </figure>
     </section>
 
     <!-- ===== HOW THEY TALK ===== -->
@@ -161,113 +203,87 @@
         <h2>One fight, end to end</h2>
       </div>
       <ol class="built-flow">
-        <li><strong>You sign in.</strong> The game sends your password (or finishes a Google sign-in in your web
-          browser) to the API, and gets back a session. The session is a row on the server: log out, get banned
-          or sign in somewhere else, and that row is gone &mdash; every request after it is refused.</li>
-        <li><strong>You walk into an area.</strong> The game asks the API for a short-lived ticket and hands it to the
-          presence server. That server never sees a password: who you are on other players' screens &mdash; your
-          name, rank, colour, guild, pets &mdash; comes from the server's own records, not from your game.</li>
-        <li><strong>You fight.</strong> One game in each area runs its monsters and says what they do; everyone
-          else's game draws them and sends its hits there. While that happens, the presence server keeps its own
-          books: every hit checked against what your character could actually do, every death judged.</li>
-        <li><strong>A monster dies.</strong> Your game reports the kill. The API pays it only if the server's own
-          count of that fight agrees, rolls the loot itself with a secure random number source, and adds the XP
-          and gold through the ledger.</li>
-        <li><strong>You pick up the loot.</strong> Every item moves one cell at a time, by a request the server
-          carries out. Your game never writes its own bag.</li>
+        <li><strong>You sign in.</strong> The server gives you a session it keeps itself: log out, get banned or
+          sign in somewhere else, and it's gone.</li>
+        <li><strong>You walk into an area.</strong> A short-lived ticket lets you into the live world. Your name,
+          rank and guild on other screens come from the server's records, not from your game.</li>
+        <li><strong>You fight.</strong> One game in each area runs its monsters. The server checks every hit
+          against what your character could really do.</li>
+        <li><strong>A monster dies.</strong> The kill is paid only if the server's own count of the fight agrees,
+          and the server rolls the loot itself.</li>
+        <li><strong>You pick up the loot.</strong> Items move by requests the server carries out. Your game never
+          writes its own bag.</li>
       </ol>
     </section>
 
-    <!-- ===== THE SECURITY MODEL ===== -->
-    <div class="about-chapters">
+    <!-- ===== THE SECURITY MODEL, a part each, folded like the About page
+         (3 Dec, the owner: "when you click on them it opens"): the first open. ===== -->
+    <div class="about-chapters folds">
 
-      <section class="about-chapter">
-        <div class="about-side">
-          <p class="eyebrow">Security</p>
-          <h2>The player's machine is hostile</h2>
-        </div>
-        <div class="about-main">
-          <p>That is the one sentence the whole server is built on. The attacker I plan for is not a stranger
-            breaking in &mdash; that door is shut. It's a <strong>real player, logged in properly, running a modified
-            copy of the game</strong>. Anything the game works out, they can fake. So the question is never "can
-            somebody get in", it's <strong>"how much can a real player lie to the server about what happened?"</strong>
-            &mdash; and the answer is written down, one rule at a time.</p>
+      <details class="fold about-fold" open>
+        <summary><span class="eyebrow">Security</span><h2 class="fold-title">The player's machine is hostile</h2></summary>
+        <div class="about-main fold-body">
+          <p>The whole server is built on that sentence. The attacker I plan for is a <strong>real player, logged
+            in properly, running a modified copy of the game</strong>. Anything the game works out, they can fake.
+            So the question is always: <strong>how much can a real player lie to the server?</strong></p>
           <div class="about-story">
             <p class="eyebrow">What the server keeps for itself</p>
-            <p>Level and XP. Gold, through the ledger. Your health, mana and stamina limits, worked out fresh from
-              your class, level and gear every time. Every loot roll. Every bag, bank and worn item. A kill's pay,
-              held to the server's own count of the fight. What a minigame pays, held to its day and to how long the
-              run could really have taken. Even the staff ranks: the owner isn't a row in the database at all, so no
-              request can ever make anyone the owner.</p>
+            <p>Level and XP. Gold, through the ledger. Health, mana and stamina limits, worked out fresh from class,
+              level and gear. Every loot roll, and every bag, bank and worn item. A kill's pay, held to the server's
+              count of the fight. Even the staff ranks: the owner isn't a row in the database, so no request can make
+              anyone the owner.</p>
           </div>
         </div>
-      </section>
+      </details>
 
-      <section class="about-chapter">
-        <div class="about-side">
-          <p class="eyebrow">Proof</p>
-          <h2>Every rule names its test</h2>
+      <details class="fold about-fold">
+        <summary><span class="eyebrow">Proof</span><h2 class="fold-title">Every rule names its test</h2></summary>
+        <div class="about-main fold-body">
+          <p>The server's security page lists <strong>nearly 50 rules</strong> &mdash; a ban ends every session at
+            once, two requests sent together can't both spend the same gold &mdash; and each one names the checks
+            that prove it. A separate test fails if any named check doesn't exist, so the page and the tests can't
+            drift apart.</p>
+          <p>Behind that: <strong>over 14,000 automated checks</strong>, more than 7,000 against the server and
+            7,000 more inside a real copy of Godot, which
+            <a href="https://github.com/Tunacanman2EZ/Elusion_RPG/actions" target="_blank" rel="noopener">run on every push</a>;
+            a <strong>red-team bot</strong> that attacks a running server to prove money, items and stats can't be
+            forged; and a <strong>self-audit</strong> of my own API: 22 findings, 19 closed, 2 held to a bound and
+            named in the open, and 1 area that turned up nothing.</p>
         </div>
-        <div class="about-main">
-          <p>The server's security page lists <strong>47 rules</strong> &mdash; a ban ends every session on every
-            device at once, two requests sent together can't both spend the same gold, a staff route answers
-            "not found" rather than "forbidden" so the ranks stay hidden, deleting your account takes everything
-            that was yours and nothing that is anybody else's &mdash; and every rule ends by naming the exact checks
-            that prove it. A separate test reads the page and fails if any check it names doesn't exist. If the page
-            and the tests ever disagree, the page is wrong.</p>
-          <p>Behind that: <strong>14,161 automated checks</strong> &mdash; 7,173 against the server and
-            6,988 inside a real copy of Godot &mdash; a <strong>red-team bot</strong> that attacks a running
-            server to prove money, items and stats can't be forged, and a <strong>self-audit</strong> of my own API:
-            twenty-two findings, nineteen closed, two held to a bound and named in the open, and one area audited
-            that turned up nothing.</p>
-        </div>
-      </section>
+      </details>
 
-      <section class="about-chapter">
-        <div class="about-side">
-          <p class="eyebrow">Honest limits</p>
-          <h2>What isn't solved yet</h2>
+      <details class="fold about-fold">
+        <summary><span class="eyebrow">Honest limits</span><h2 class="fold-title">What isn't solved yet</h2></summary>
+        <div class="about-main fold-body">
+          <p>The security page also lists what is still open. Two examples: an area's monsters are run by one
+            player's game, so a modified game can move them strangely &mdash; but it can't touch anyone's health,
+            bag or gold. And a minigame is played on your machine, so a modified game can claim a better run &mdash;
+            but only as good as the time allows, and never past one day's gold allowance. The fix for both is the
+            same: the server running more of the game itself.</p>
         </div>
-        <div class="about-main">
-          <p>The security page has a section for what is still open, because a list of only the good news isn't a
-            security model. Two examples. The monsters in an area are run by one player's game, so a modified game
-            can move them strangely on other people's screens &mdash; but it can't hurt anyone's health, bag or gold,
-            and their health is the server's count, not its word. And a minigame is played on your machine, so a
-            modified game can claim a better run than it had &mdash; up to what the time allows, inside its day, and
-            never past one daily allowance of gold across every minigame. The
-            next step for both is the same: the server running more of the game itself.</p>
-        </div>
-      </section>
+      </details>
 
-      <section class="about-chapter">
-        <div class="about-side">
-          <p class="eyebrow">Limits, measured</p>
-          <h2>What one small server holds</h2>
-        </div>
-        <div class="about-main">
-          <p>I'd rather measure than guess. A bot swarm plays the game against a test copy of the server: with
-            <strong>128 players fighting in one area</strong>, the live server used about an eighth of one processor
-            core, and with 256 about a quarter. The real limit isn't the processor, it's the network &mdash; what has
-            to be sent grows with the square of a crowd in one place &mdash; so every game is only sent the players near
-            it, and the server watches its own monthly data and gently tightens itself if a crowd would run past
-            what it can afford.</p>
+      <details class="fold about-fold">
+        <summary><span class="eyebrow">Limits, measured</span><h2 class="fold-title">What one small server holds</h2></summary>
+        <div class="about-main fold-body">
+          <p>I measure instead of guessing. A bot swarm plays against a test copy of the server: <strong>128
+            players fighting in one area</strong> used about an eighth of one processor core, and 256 about a
+            quarter. The real limit is the network, which grows with the square of a crowd, so each game is only
+            sent the players near it, and the server tightens itself before a month's data runs over.</p>
           <div class="about-next">
             <p class="eyebrow">What comes next</p>
-            <p>The two halves of the server only share the database, so the live-world process can move to its own
-              machine the day one isn't enough. More writers than SQLite allows would mean Postgres, and nothing before
-              launch needs it. And the big one: the server running more of each fight itself, which the books it keeps
-              today are the first step toward.</p>
+            <p>The live world can move to its own machine the day one isn't enough, and the server will run more of
+              each fight itself.</p>
           </div>
         </div>
-      </section>
+      </details>
     </div>
 
     <section class="section">
       <div class="sim-callout about-callout">
         <div class="t">
           <h3>Found something?</h3>
-          <p>Please don't post it publicly &mdash; use <em>Report a vulnerability</em> on the game's GitHub Security
-            tab. It reaches me privately and stays hidden until it's fixed.</p>
+          <p>Please don't post it publicly. <em>Report a vulnerability</em> on GitHub reaches me privately.</p>
         </div>
         <a class="btn primary" href="https://github.com/Tunacanman2EZ/Elusion_RPG/security" target="_blank" rel="noopener">Report privately</a>
       </div>

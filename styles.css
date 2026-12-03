@@ -2495,3 +2495,34 @@ footer > p { margin: 0; color: #8c8376; font-size: 0.85rem; }
   .nav-drop > summary { gap: 4px; }
   .main-nav > a.nav-play { padding: 4px 8px; }
 }
+/* GO DEEPER (3 Dec): the rest of the portfolio as three loot cards, each a link. */
+.r-doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin: 28px 6px 0; }
+.r-door { display: block; text-decoration: none; }
+.r-door:hover, .r-door:focus-visible {
+  box-shadow: 0 0 0 2px var(--w-deep), 0 0 0 4px var(--w-rim-gold), 0 0 0 6px var(--w-deep);
+}
+.r-problems a { color: var(--w-gold); white-space: nowrap; text-underline-offset: 3px; }
+@media (max-width: 760px) { .r-doors { grid-template-columns: 1fr; gap: 22px; } }
+.r-facts dd a { color: var(--w-gold); text-decoration: underline; text-underline-offset: 3px; }
+.r-facts dd a:hover { color: var(--w-head); }
+/* Case studies: the write-ups start right under the page's point. */
+.work-page .w-intro + .w-section { padding-top: 0; border-top: 0; }
+
+/* THE HOME PAGE'S LATEST PUSHES (3 Dec): all three stay, as the ship rule
+   says, but each shows its first two lines; the whole of every push is on
+   updates.html, one click away. */
+.updates-short .update-row p {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  line-clamp: 2; overflow: hidden;
+}
+
+/* WHAT RUNS WHERE, drawn (3 Dec): the wide drawing on a computer, the tall
+   one on a phone, so the words stay readable at either size. */
+.bw-map { margin: 0 auto; max-width: 960px; }
+.bw-map svg { display: block; width: 100%; height: auto; color: #8f877c; font-family: inherit; }
+.bw-map .bw-tall { display: none; max-width: 420px; margin: 0 auto; }
+.bw-map figcaption { max-width: 640px; margin: 14px auto 0; text-align: center; color: #b2afac; font-size: 0.92rem; line-height: 1.55; }
+@media (max-width: 1000px) {
+  .bw-map .bw-wide { display: none; }
+  .bw-map .bw-tall { display: block; }
+}

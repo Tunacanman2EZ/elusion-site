@@ -98,8 +98,7 @@
         <figcaption>10,000 slimes close in round one player in Elusion, at 100 frames a second.</figcaption>
       </figure>
       <p class="w-lede r-lede">I specialize in multiplayer servers that keep a game fair. I design the system, direct AI
-        to write the code, and test every change, so the people using it stay safe. That's how I built a real-time
-        multiplayer RPG from nothing.</p>
+        to write the code, and test every change. That's how I built a real-time multiplayer RPG from nothing.</p>
       <p class="r-status"><strong>Looking for a junior backend or test automation role</strong>, in games or any
         other field, internship or full-time, remote or on-site, where I can keep studying. Los Lunas, NM.</p>
       <div class="w-actions">
@@ -130,13 +129,13 @@
     <nav class="r-jump" aria-label="On this page">
       <a href="#r-summary">What I bring</a>
       <a href="#r-featured">Elusion</a>
-      <a href="#r-design">Systems design</a>
       <a href="#r-problems">Problems I solved</a>
       <a href="#r-people">Working with people</a>
       <a href="#r-more">More work</a>
       <a href="#r-games">Games that shaped me</a>
       <a href="#r-courses">Courses</a>
       <a href="#r-skills">Skills</a>
+      <a href="#r-deeper">Go deeper</a>
     </nav>
 
     <!-- WHAT I BRING (2 Dec, the owner: "replace summary with what I bring to
@@ -158,7 +157,8 @@
         </div>
         <div class="r-card">
           <h3>AI used well</h3>
-          <p>I design the architecture, direct AI tools to write the code, and test and review every change.</p>
+          <p>I design the architecture, direct AI tools to write the code, and test every change: steering a big
+            system with AI without letting it drift.</p>
         </div>
         <div class="r-card">
           <h3>A player's eye</h3>
@@ -180,15 +180,15 @@
           <h3 class="r-title">Keeping a multiplayer economy honest when the client can't be trusted</h3>
           <p class="r-go"><a href="https://play.elusionrpg.com">Play it</a>
             <a href="https://github.com/Tunacanman2EZ/Elusion_RPG" target="_blank" rel="noopener">Read the source</a></p>
-          <!-- Shipping (3 Dec): the updates page's rows, counted - 325 from
-               23 Sep 2026, when the log began, to 0.176.6. -->
+          <!-- Shipping (3 Dec): the updates page's rows, counted - 324 from
+               23 Sep 2026, when the log began, to 0.176.6. Said as "300+" so it
+               stays true as the log grows. -->
           <dl class="r-facts">
             <div><dt>Status</dt><dd>Live, shipped with real players</dd></div>
             <div><dt>Project</dt><dd>Personal project, not coursework</dd></div>
             <div><dt>How long</dt><dd>15 months, since September 2025</dd></div>
-            <div><dt>Shipping</dt><dd>325 updates logged since September 2026, every one dated on the
+            <div><dt>Shipping</dt><dd>300+ updates since September 2026, every one dated on the
               <a href="updates.html">updates page</a></dd></div>
-            <div><dt>In numbers</dt><dd>128-player stress test, 10,000-monster horde, live players</dd></div>
           </dl>
         </div>
       </div>
@@ -207,117 +207,64 @@
         </dl>
       </div>
 
-      <dl class="r-rows">
-        <div><dt>The problem</dt>
-          <dd>A browser and desktop multiplayer RPG needs an economy and combat system a modified game client can't
-            edit &mdash; the standard exploit path in online games.</dd></div>
-        <div><dt>What I did</dt>
-          <dd>Built a Flask + SQLite backend that owns every XP gain, loot roll, and gold amount, and validates each
-            hit against what a character should actually be able to deal.</dd></div>
-        <div><dt>Tools I used</dt>
-          <dd>Godot, GDScript, Flask, SQLite, WebSockets</dd></div>
-        <div><dt>My decision</dt>
-          <dd>One player's game simulates the shared monsters, for performance, but the server stays the only source
-            of truth for their health and kill payouts &mdash; a modified leader can move monsters around but can't
-            pay itself, or anyone else, an illegitimate kill.</dd></div>
-        <div><dt>What was hard</dt>
-          <dd>A peer security review flagged a missing token-lifecycle defense. The fix meant binding every login to
-            a random per-install id, so a stolen session token used from a different copy of the game is caught and
-            signed out instead of just trusted.</dd></div>
-        <div class="r-result"><dt>The result</dt>
-          <dd>Shipped and live with real players. A 128-player stress test showed the server handling it at 11% of
-            one CPU core &mdash; data volume, not processor power, turned out to be the actual scaling limit.</dd></div>
-      </dl>
 
       <!-- THE GAMES INSIDE IT (3 Dec, the owner's recordings): each class has
            a game of its own, and the minigames beside them. Wider than the page,
            each clip plays only when pressed; the posters are small stills. -->
       <div class="r-games-wrap r-wide">
         <h3 class="r-games-title">Eight games inside one</h3>
-        <p class="r-games-lede">Each class has a game of its own, with its own rules, and the minigames sit beside
-          them. Press any one to watch it.</p>
+        <p class="r-games-lede">The minigames on Elusion's bar, each with its own rules. Two are still in
+          testing.</p>
         <div class="r-games">
+          <figure>
+            <video src="images/systems/softfall.mp4" poster="images/systems/softfall.webp" width="1280" height="630"
+                   controls muted loop playsinline preload="none" data-autoplay
+                   aria-label="The Endless: the tank fights a stage of slimes, falls, and wakes by the chest that kept the loot"></video>
+            <figcaption><strong>The Endless</strong> A horde that grows every minute, up to 5,000 slimes.</figcaption>
+          </figure>
           <figure>
             <video src="images/games/healersrun.mp4" poster="images/games/healersrun.webp" width="1000" height="716"
                    controls muted loop playsinline preload="none" data-autoplay
                    aria-label="The Healer's Run: the healer fires a laser up the screen as the Earth keeper arrives and rocks fall where rings mark the floor"></video>
-            <figcaption><strong>The Healer's Run</strong> The healer's game is a shooter. The Earth keeper's
-              rockfall shows rings first, where each rock will land.</figcaption>
+            <figcaption><strong>The Healer's Run</strong> The healer's shooter. Rings show where each rock will fall.</figcaption>
           </figure>
           <figure>
             <video src="images/games/magesstand.mp4" poster="images/games/magesstand.webp" width="1280" height="716"
                    controls muted loop playsinline preload="none" data-autoplay
                    aria-label="The Mage's Stand: the mage claims a fallen star with three meteors, calls it down on the horde, then picks an upgrade"></video>
-            <figcaption><strong>The Mage's Stand</strong> Hold the gate. Land three meteors on a fallen star to claim
-              it, and drop it when the horde is thick.</figcaption>
+            <figcaption><strong>The Mage's Stand</strong> Hold the gate, then drop a fallen star on the horde.</figcaption>
           </figure>
           <figure>
             <video src="images/games/descent.mp4" poster="images/games/descent.webp" width="1280" height="686"
                    controls muted loop playsinline preload="none" data-autoplay
                    aria-label="The Descent: a room cleared, a choice of three boons, and the next room of the Shining Vault"></video>
-            <figcaption><strong>The Descent</strong> The warrior's dungeon. Every boon has a trade-off: Berserk deals
-              40% more and takes 20% more.</figcaption>
+            <figcaption><strong>The Descent</strong> A crypt, room by room. Every boon has a cost.</figcaption>
           </figure>
           <figure>
             <video src="images/games/forge.mp4" poster="images/games/forge.webp" width="1024" height="502"
                    controls muted loop playsinline preload="none" data-autoplay
                    aria-label="The Forge: a red wedge warns of the lava, then a slice of the island floods while the tank wades through it"></video>
-            <figcaption><strong>The Forge</strong> The tank holds an island as lava floods it, slice by slice. Each
-              piece of armour forged buys time in the lava.</figcaption>
+            <figcaption><strong>The Forge</strong> Hold the anvil as lava floods the island.</figcaption>
           </figure>
           <figure>
             <video src="images/games/pinball.mp4" poster="images/games/pinball.webp" width="1024" height="502"
                    controls muted loop playsinline preload="none" data-autoplay
                    aria-label="The Beholder's Table: High Tide floods the pinball table, and the Warrior and the Healer join the game"></video>
-            <figcaption><strong>The Beholder's Table</strong> Pinball with the four heroes. High Tide floods the table
-              and the ball floats.</figcaption>
+            <figcaption><strong>The Beholder's Table</strong> Pinball with the four heroes. In testing.</figcaption>
           </figure>
           <figure>
             <video src="images/games/watchtower.mp4" poster="images/games/watchtower.webp" width="1280" height="710"
                    controls muted loop playsinline preload="none" data-autoplay
-                   aria-label="The Watchtower: a sniper in the wall aims a red line at the paddle, then fires and stuns it"></video>
-            <figcaption><strong>The Watchtower</strong> A brick-breaker. The sniper in the wall aims a red line at your
-              paddle before it shoots.</figcaption>
+                   aria-label="Crownfall: a sniper in the wall aims a red line at the paddle, then fires and stuns it"></video>
+            <figcaption><strong>Crownfall</strong> A brick-breaker with a sniper in the wall. In testing.</figcaption>
           </figure>
           <figure>
             <video src="images/games/cloth.mp4" poster="images/games/cloth.webp" width="1280" height="712"
                    controls muted loop playsinline preload="none" data-autoplay
-                   aria-label="The Windworn Map: two cuts across the cloth crumble away while gusts shove the slimes"></video>
-            <figcaption><strong>The Windworn Map</strong> Cut the cloth away before the slimes reach you. Each round
-              has a twist; here, gusts shove the slimes.</figcaption>
-          </figure>
-          <figure>
-            <video src="images/systems/crowned.mp4" poster="images/systems/crowned.webp" width="1024" height="500"
-                   controls muted loop playsinline preload="none" data-autoplay
-                   aria-label="The Crowned, the final boss, in five crowns: water, light, fire, dark, then the crowns set free"></video>
-            <figcaption><strong>The Crowned</strong> The final boss wears every land's crown in turn, each with attacks
-              of its own.</figcaption>
+                   aria-label="Cut the Cloth: two cuts across the old map crumble away while gusts shove the slimes"></video>
+            <figcaption><strong>Cut the Cloth</strong> Cut the map away before the slimes reach you.</figcaption>
           </figure>
         </div>
-      </div>
-    </section>
-
-    <!-- SYSTEMS DESIGN (3 Dec): the design detail lives on systems.html now;
-         here, three points and the way there. The picture is the boss spikes
-         clip's still: the red rings before the spikes rise. -->
-    <section class="w-section w-split" aria-labelledby="r-design">
-      <h2 id="r-design" class="w-heading">Systems design</h2>
-      <div class="w-prose">
-        <a class="r-shot-link" href="systems.html#combat">
-          <img src="images/systems/spikes.webp" width="1280" height="624" loading="lazy"
-               alt="A boss fight in Elusion: red rings mark the floor where spikes are about to rise" />
-        </a>
-        <p>I set the rules and the numbers behind Elusion: its economy, its combat and how hard it gets. Then I check
-          them against the game. Every point on the systems page comes with a clip from the game.</p>
-        <ul class="r-design">
-          <li><strong>Fair economy.</strong> Lusions, the premium currency, are earned in play and never sold. Spending
-            20 on a revive keeps everything a full death would take.</li>
-          <li><strong>Telegraphing.</strong> Big attacks warn first, in four different kinds of game, so a hit feels
-            fair.</li>
-          <li><strong>A curve you can check.</strong> The Endless grows by a formula: 4,572 slimes at stage 17, the
-            same count the game's own readout shows.</li>
-        </ul>
-        <p><a class="btn primary r-btn" href="systems.html">See the systems design</a></p>
       </div>
     </section>
 
@@ -331,25 +278,20 @@
         <figure class="r-clip r-small-shot">
           <img src="images/resume/bumpers.webp" width="780" height="330" loading="lazy"
                alt="Three pinball bumpers in Elusion: two frozen ice blue, one in its own colour" />
-          <figcaption>Two bumpers frozen, beside one that isn't. Three taps in a row turn a bumper to ice, so a ball
-            can't get stuck on them.</figcaption>
+          <figcaption>After three quick taps a bumper turns to ice, so a ball can't get stuck.</figcaption>
         </figure>
         <ul class="r-design r-problems">
-          <li><strong>Data, not power, was the limit.</strong> My 128-player load test showed the processor had room
-            to spare, but network data grows with the square of a crowd. The server now counts its own data every
-            minute, and if the month would run past the $6 plan, it steps down: other players' moves at half rate,
-            then 16 players to an area, then everyone on their own.</li>
-          <li><strong>A boss with no fight in it.</strong> A level-22 warrior killed the Light boss in under ten
-            seconds. Bosses now scale with who is fighting them, by level and by party size, and I built a damage
-            meter and a fight log to compare fights instead of guessing.</li>
-          <li><strong>A stolen login.</strong> After a peer security review, I tied every login to its own install, so
-            a stolen token gets caught and signed out.</li>
-          <li><strong>A 20,000-line monolith.</strong> I split it into 39 packages in three days, with snapshot tests
+          <li><strong>Data, not power, was the limit.</strong> A 128-player load test showed network data grows with
+            the square of a crowd, so the server now steps its own traffic down before it outgrows the $6 plan.
+            <a href="built.html">How it's built</a></li>
+          <li><strong>A boss with no fight in it.</strong> A level-22 warrior killed one in under ten seconds. Bosses
+            now scale with who is fighting them. <a href="systems.html#combat">Systems design</a></li>
+          <li><strong>A stolen login.</strong> Every login is now tied to its own install, so a stolen token is
+            caught and signed out. <a href="built.html">How it's built</a></li>
+          <li><strong>A 20,000-line monolith.</strong> Split into 39 packages in three days, with snapshot tests
             proving nothing changed.</li>
-          <li><strong>A ball stuck on the bumpers.</strong> Playtesting pinball, I measured it first: of 132 balls
-            dropped round the bumpers, the worst rattled 11 kicks in a row. Counting each bumper's hits barely helped,
-            because the ball bounced from bumper to bumper. Counting the ball's taps did: after three, the bumpers
-            freeze, and the worst is now 4.</li>
+          <li><strong>A ball stuck on the bumpers.</strong> Measured first, then fixed: the worst rattle went from 11
+            kicks in a row to 4. <a href="systems.html#data">Systems design</a></li>
         </ul>
         <p class="r-closing">Nobody assigns me these. Every one was mine to spot, fix and finish.</p>
       </div>
@@ -364,20 +306,15 @@
         <figure class="r-clip r-art">
           <img src="images/resume/poisonslime.png" width="1233" height="540" loading="lazy"
                alt="Animation frames of Elusion's small poison slime bending itself into a bow and firing a poison arrow" />
-          <figcaption>Elusion's small poison slime, drawn by Ahvassa from my brief: the little slime a big one splits
-            into, bending itself into a bow to fire a poison arrow.</figcaption>
+          <figcaption>Elusion's small poison slime, drawn by Ahvassa from my brief, bending itself into a bow.</figcaption>
         </figure>
         <ul class="r-design">
           <li><strong>An artist I commission.</strong> I write Ahvassa's briefs: sizes, animation frames, how each
-            piece is reused, and how it plays. One asked for a three-frame spike gate, houses for a town floating over
-            water with their insides kept separate, and a 32&times;32 slime that splits into 16&times;16 ones and
-            leaves acid splats. Those are in the game now.</li>
+            piece is reused and how it plays. The slime above came from one.</li>
           <li><strong>Asking first.</strong> Before Caio Carlos's Clockwork Raven art went into my public repo, I got
             his written permission.</li>
           <li><strong>Taking a review well.</strong> A peer reviewed my server's security and flagged four issues. I
             fixed all four.</li>
-          <li><strong>Building for others.</strong> Notes Vault is a free study app I made for my classmates.</li>
-          <li><strong>Seven years on Subway crews</strong> across many stores, serving customers every day.</li>
         </ul>
       </div>
     </section>
@@ -398,17 +335,14 @@
             <video src="images/resume/notesvault.mp4" poster="images/resume/notesvault.webp" width="1588" height="1276"
                    controls muted loop playsinline preload="none" data-autoplay
                    aria-label="Notes Vault in use: the guided tour, a lesson with a sticky note added, and a flash card quiz"></video>
-            <figcaption>Notes Vault in use: the guided tour, a lesson with a sticky note added, and a flash card quiz
-              on the cards I struggle with.</figcaption>
+            <figcaption>Notes Vault: a lesson, then a quiz on the cards I struggle with.</figcaption>
           </figure>
           <h3>Notes Vault &mdash; a study app with flash cards and a shared class library</h3>
           <p class="r-stat"><span>759</span> flash cards across 17 classes, every code answer checked by running it</p>
-          <p>A free study app for my classmates and me: paste a week of notes and it splits them into lessons to
-            study week by week. Flash cards use spaced repetition, and code cards fade the help in four levels, from
-            filling one blank to writing the whole thing from memory. Notes stay in each student's own browser.</p>
-          <p>A shared library of 484 lessons takes contributions through pull requests, checked twice, in the app
-            and by GitHub Actions, so lesson material, passwords and personal details never go public. Covered by
-            260 logic tests and 17 browser test suites.</p>
+          <p>A free study app for my classmates and me: paste a week of notes and it splits them into lessons, with
+            spaced-repetition flash cards and code cards that fade the help in four levels. A shared library of 484
+            lessons takes contributions through checked pull requests. 260 logic tests and 17 browser test suites
+            cover it.</p>
           <p class="r-tools">JavaScript, IndexedDB, GitHub Actions, GitHub Pages, Playwright &middot;
             <a href="https://tunacanman2ez.github.io/Student-notes/" target="_blank" rel="noopener">Use it</a> &middot;
             <a href="https://github.com/Tunacanman2EZ/Student-notes" target="_blank" rel="noopener">Source</a></p>
@@ -443,14 +377,12 @@
             <video src="images/resume/pong.mp4" poster="images/resume/pong.webp" width="910" height="600"
                    controls muted loop playsinline preload="none" data-autoplay
                    aria-label="Pong running in Tiny Tapeout's VGA Playground: two paddles, a ball, and each side's score in dots"></video>
-            <figcaption>Pong running in the VGA Playground: two paddles, the ball, and each side's score counted in
-              dots along the top.</figcaption>
+            <figcaption>Pong running in the VGA Playground.</figcaption>
           </figure>
           <h3>Pong on a chip &mdash; designed for Tiny Tapeout</h3>
-          <p>Pong designed as a custom chip that drives a VGA screen: two paddles, a bouncing ball, hits, misses and
-            the score, in Verilog, running in Tiny Tapeout's VGA Playground. Tiny Tapeout makes real chips on shared
-            silicon wafers; having this one made is a later step. Designed and directed by me and built with AI's
-            help; I reviewed the code.</p>
+          <p>Pong as a custom chip that drives a VGA screen, written in Verilog and running in Tiny Tapeout's VGA
+            Playground. Having the real chip made is a later step. I designed and directed it, built it with AI's
+            help, and reviewed the code.</p>
           <p class="r-tools">Verilog, digital design</p>
         </div>
       </article>
@@ -578,6 +510,20 @@
           service</dd></div>
         <div><dt>Languages</dt><dd>English, fluent</dd></div>
       </dl>
+    </section>
+
+    <!-- GO DEEPER (3 Dec): the rest of the portfolio, one line each. It
+         replaced a systems teaser whose points the systems page tells. -->
+    <section class="w-section" aria-labelledby="r-deeper">
+      <h2 id="r-deeper" class="w-heading">Go deeper</h2>
+      <div class="r-doors">
+        <a class="r-card r-door" href="systems.html"><h3>Systems design</h3>
+          <p>The economy, combat and difficulty, each with a clip from the game and its numbers.</p></a>
+        <a class="r-card r-door" href="built.html"><h3>How it's built</h3>
+          <p>The server, how it treats every player's game as hostile, and the tests behind each rule.</p></a>
+        <a class="r-card r-door" href="work.html"><h3>Case studies</h3>
+          <p>Four problems, each measured before and after the fix.</p></a>
+      </div>
     </section>
 
     <section class="w-section w-split w-contact" aria-labelledby="r-talk">

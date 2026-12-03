@@ -89,7 +89,7 @@
         <p class="me-line">I design, build and run Elusion: the game, its server and this site. I'm looking for a
           junior backend or test automation role where I can keep studying.</p>
         <div class="me-actions">
-          <a class="btn primary" href="#resume">My resume</a>
+          <a class="btn primary" href="resume.html">My resume</a>
           <a class="btn ghost" href="Robert-Clear-Resume.pdf" download>Download PDF</a>
           <a class="btn ghost" href="systems.html">Systems design</a>
           <a class="btn ghost" href="mailto:elusionrpg@gmail.com">Email me</a>
@@ -132,79 +132,6 @@
       </div>
     </section>
 
-    <!-- ===== MY RESUME, folded (3 Dec): the same as the PDF beside it
-         (the "Robert Clear - Resume" doc, exported). Change one, change the
-         other, and export the PDF again. ===== -->
-    <section class="section me-resume" aria-labelledby="resume">
-      <div class="section-head">
-        <p class="eyebrow">Resume</p>
-        <h2 id="resume">My resume</h2>
-        <p>Open a part to read it, or take the whole thing as a PDF.</p>
-      </div>
-      <div class="cta-row me-resume-actions">
-        <a class="btn primary" href="Robert-Clear-Resume.pdf" download>Download PDF</a>
-        <a class="btn ghost" href="resume.html">Full resume, with clips</a>
-      </div>
-      <div class="folds">
-        <details class="fold">
-          <summary><span class="fold-title">Education</span></summary>
-          <div class="fold-body">
-            <p><strong>Associate of Applied Science, AI Software Engineering</strong>, Maestro College. In progress,
-              finishing May 2027. 16 courses passed, including data structures, object-oriented programming, REST
-              APIs, databases and authentication.</p>
-            <p><strong>High School Diploma, Gold Seal</strong>, Highland High School, Albuquerque, NM.</p>
-          </div>
-        </details>
-        <details class="fold">
-          <summary><span class="fold-title">Experience</span></summary>
-          <div class="fold-body">
-            <p><strong>Subway</strong>, 7 years. Day-to-day operations and customer service.</p>
-          </div>
-        </details>
-        <details class="fold">
-          <summary><span class="fold-title">Projects</span></summary>
-          <div class="fold-body">
-            <h3>Elusion RPG</h3>
-            <p class="fold-meta">Solo project with AI tools, Sep 2025 to now</p>
-            <p>An online action RPG built in Godot, playable in a browser or on desktop, with real-time multiplayer,
-              parties, guilds and trading. A Flask and SQLite backend owns all XP, loot and gold, so the economy
-              can't be edited from the game.</p>
-            <ul>
-              <li>Built a server-authoritative combat system that checks every hit against a character's real stats
-                and rejects anything a game falsely claims.</li>
-              <li>Load-tested with 128 simulated players in one area (API at 11% of one CPU core, 6 to 9 ms
-                responses) and found the real limit was data volume, not processor power.</li>
-              <li>After a peer security review, tied every login to its own install, so a stolen session token is
-                caught and signed out, and fixed the three other issues.</li>
-              <li>Split a 20,000-line monolith into 39 packages in three days, with snapshot tests proving nothing
-                changed.</li>
-            </ul>
-            <p class="fold-links"><a href="https://play.elusionrpg.com">Play it</a> &middot;
-              <a href="https://github.com/Tunacanman2EZ/Elusion_RPG" target="_blank" rel="noopener">Source</a></p>
-            <h3>Notes Vault</h3>
-            <p class="fold-meta">Self-directed, live</p>
-            <p>A free study app for my classmates and me: paste a week of notes and it splits them into lessons,
-              with spaced-repetition flash cards and code cards that fade the help in four levels. 759 flash cards
-              across 17 classes, every code answer checked by running it.</p>
-            <p class="fold-links"><a href="https://tunacanman2ez.github.io/Student-notes/" target="_blank" rel="noopener">Use it</a> &middot;
-              <a href="https://github.com/Tunacanman2EZ/Student-notes" target="_blank" rel="noopener">Source</a></p>
-            <h3>Studio Cost Raid</h3>
-            <p class="fold-meta">Class project, in development</p>
-            <p>A Flask REST API with JWT registration, login and token-protected routes, deployed live on Render.
-              Found and fixed a bug where a correct login crashed the server while bad logins worked fine.</p>
-          </div>
-        </details>
-        <details class="fold">
-          <summary><span class="fold-title">Skills</span></summary>
-          <div class="fold-body">
-            <p><strong>Languages and backend:</strong> Python, JavaScript, GDScript, HTML, CSS, Flask, SQLAlchemy,
-              SQLite, JWT auth, REST APIs, Node.js, WebSockets, WebRTC.</p>
-            <p><strong>Tools and hosting:</strong> Godot, VS Code, Git, GitHub Actions, Netlify, Render,
-              DigitalOcean, Caddy, Cloudflare, PowerShell, OBS.</p>
-          </div>
-        </details>
-      </div>
-    </section>
 
     <!-- ===== THE GAME'S STORY, introduced (3 Dec): this was the page's
          hero, with four number tiles beside it; with the owner first on the
@@ -284,8 +211,8 @@
           <p>What I care about most is treating it like real software. For a game with a server, that means
             assuming the player is hostile: saves are <strong>server-authoritative</strong>, the gold economy is
             double-entry, and a <strong>red-team bot attacks a live server</strong> to prove money, items, and
-            stats can't be forged. There are over <strong>14,000 automated checks</strong> behind it &mdash; 7,173 against
-            the server, 6,988 more running inside a real Godot instance &mdash; and I ran a
+            stats can't be forged. There are over <strong>14,000 automated checks</strong> behind it &mdash; more than 7,000
+            against the server, and 7,000 more running inside a real Godot instance &mdash; and I ran a
             <strong>security self-audit against my own API</strong> &mdash; twenty-two findings, nineteen closed, the rest
             named out in the open rather than hidden. <a href="built.html">How it's built</a> has the whole picture.</p>
           <div class="about-story">

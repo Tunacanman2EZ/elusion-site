@@ -88,9 +88,8 @@
     <section class="w-intro s-hero">
       <p class="r-role">By Robert Clear, for Elusion RPG</p>
       <p class="w-thesis">The rules and numbers behind a multiplayer RPG, each one checked in the game.</p>
-      <p class="w-lede">Elusion is my free multiplayer RPG. I designed how its economy works, how its fights stay
-        fair, how hard it gets and who it's for, then measured each one in play. Every section has a clip from the
-        game and the real numbers from its code.</p>
+      <p class="w-lede">The economy, combat and difficulty of Elusion, my multiplayer RPG. Each section has a clip
+        from the game and the real numbers from its code.</p>
       <div class="w-actions">
         <a class="btn primary" href="https://play.elusionrpg.com"><svg class="r-ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Play Elusion</a>
         <a class="btn ghost" href="resume.html">Back to my resume</a>
@@ -117,23 +116,20 @@
           <video src="images/systems/revive.mp4" poster="images/systems/revive.webp" width="1024" height="502"
                  controls muted loop playsinline preload="none" data-autoplay
                  aria-label="Elusion's death screen: revive for 20 lusions or for gold, or return to character select. The player pays lusions and is back in town."></video>
-          <figcaption>The death screen: revive for 20 lusions, or for 4,800 gold (80% of the 6,000 this character
-            owns), or take the full death.</figcaption>
+          <figcaption>The death screen: 20 lusions, 80% of your gold, or the full death.</figcaption>
         </figure>
         <p>Elusion is free, with nothing to buy. Gold is earned, traded and spent. Lusions, the rare currency, are
-          earned in play, never sold, and shared by all of an account's characters.</p>
+          earned in play and never sold.</p>
         <ul class="r-design">
-          <li><strong>Death costs something, and you choose what.</strong> A full death takes your bag and everything
-            you wear; the bank is safe. A revive keeps it all. The gold revive is a share, not a price, so a death
-            stings the same at level 3 and at level 30.</li>
-          <li><strong>Gold leaves the world, and everyone can see it.</strong> Gold paid to revive is destroyed, not
-            moved. The shop buys at 5% of an item's worth, trades pay a 5% tax, and guilds cost gold to found. The
-            Kingdom's Coffers counts every coin taken out, and giving gold earns a title under your name.</li>
-          <li><strong>Rare means rare.</strong> A pet drops 1 in 1,296 from the weakest monsters and 1 in 27 from the
-            strongest. A pet you already own turns into 20 lusions: exactly one revive.</li>
-          <li><strong>No farming a run.</strong> The server can't see a run in the Endless, so it holds the kills a
-            game reports to what the run's schedule could have sent by then. A changed game can't fill its own
-            chest.</li>
+          <li><strong>Death costs something, and you choose what.</strong> A full death takes your bag and what you wear; the bank is
+            safe. A revive keeps it all. The gold price is a share of what you own, so it stings the same at level 3 and
+            level 30.</li>
+          <li><strong>Gold leaves the world, and everyone can see it.</strong> Revive gold is destroyed, the shop buys at 5% of worth,
+            trades pay 5% tax, and the Kingdom's Coffers counts every coin taken out.</li>
+          <li><strong>Rare means rare.</strong> A pet drops 1 in 1,296 from the weakest monsters, 1 in 27 from the strongest. A pet you
+            already own becomes 20 lusions: exactly one revive.</li>
+          <li><strong>No farming a run.</strong> The server holds an Endless run's kills to what its schedule could have sent by then,
+            so a changed game can't fill its own chest.</li>
         </ul>
 
         <figure class="s-flow">
@@ -171,15 +167,13 @@
             </div>
           </div>
           <p class="s-key"><span><i class="s-key-gold"></i>Gold</span><span><i class="s-key-lu"></i>Lusions</span></p>
-          <figcaption>Where Elusion's two currencies come from, where they're kept, and every way they leave the
-            world.</figcaption>
+          <figcaption>Where gold and lusions come from, where they're kept, and how they leave the world.</figcaption>
         </figure>
 
         <figure class="s-proof">
           <img src="images/systems/coffers.webp" width="520" height="574" loading="lazy"
                alt="The Kingdom's Coffers in Elusion: 117K gold taken from the world for good, split into lost by the dead, paid to cheat death, spent with merchants, given as gifts, spent founding guilds and trade tax, with buttons to give 100, 1,000 or 10,000 gold" />
-          <figcaption>The Kingdom's Coffers, in the game: every coin taken out of the world, by where it went, and the
-            title your gifts have earned. Most of these numbers are from my own testing.</figcaption>
+          <figcaption>The Kingdom's Coffers in the game. Most of these numbers are my own testing.</figcaption>
         </figure>
       </div>
     </section>
@@ -210,8 +204,8 @@
           <figure>
             <video src="images/games/watchtower.mp4" poster="images/games/watchtower.webp" width="1280" height="710"
                    controls muted loop playsinline preload="none" data-autoplay
-                   aria-label="The Watchtower: the sniper in the wall aims a red line at the paddle, then fires"></video>
-            <figcaption><strong>The Watchtower</strong> The sniper aims a red line at your paddle, then shoots.</figcaption>
+                   aria-label="Crownfall: the sniper in the wall aims a red line at the paddle, then fires"></video>
+            <figcaption><strong>Crownfall</strong> The sniper aims a red line at your paddle, then shoots.</figcaption>
           </figure>
           <figure>
             <video src="images/games/forge.mp4" poster="images/games/forge.webp" width="1024" height="502"
@@ -238,13 +232,9 @@
           seconds.</p>
 
         <ul class="r-design">
-          <li><strong>The server checks every hit.</strong> Each hit a game reports is weighed against what that
-            character can deal, so a changed game can't kill a boss faster or claim a kill it didn't make.</li>
-          <li><strong>Bosses scale with who is fighting them.</strong> A level-22 warrior killed the Light boss in
-            under ten seconds. Now each fighter counts 1, plus a fifth for every level above the boss's band (5 at
-            most), the boss takes the average, then 60% more health for each fighter after the first. That warrior
-            alone now faces 4.6 times the health. The final boss starts at 2.5 times. Someone joining raises a boss
-            mid-fight; someone leaving never lowers it.</li>
+          <li><strong>Bosses scale with who is fighting them.</strong> A level-22 warrior used to kill the Light boss in under ten
+            seconds. Now each fighter counts more the further they stand above the boss's level band (up to 5 times),
+            and each fighter after the first adds 60%. Someone joining raises a boss mid-fight; leaving never lowers it.</li>
         </ul>
 
         <figure class="s-chart-fig">
@@ -347,27 +337,24 @@
           </details>
           <figcaption>One player, stages 1 to 20. Walks: healer 140, tank 160, mage 165, warrior 200.</figcaption>
         </figure>
-        <p>The Endless is a horde that gets harder every minute. I wrote its curve as formulas so I can check it
-          against the game: the game's readout showed 4,572 slimes at stage 17 and 5,000 at stage 18, the same as the
-          formula.</p>
+        <p>The Endless gets harder every minute, by formulas I can check against the game: its readout showed 4,572
+          slimes at stage 17 and 5,000 at stage 18, as the formula says.</p>
         <ul class="r-design">
-          <li><strong>Three dials, not one.</strong> The crowd grows fast, then stops at 5,000. A slime's health rises
-            22% a stage, so it keeps climbing after that. Speed rises 6 a stage, up to 175.</li>
-          <li><strong>You can always run.</strong> Slimes catch the healer's walk from stage 16, the tank's from 19 and
-            the mage's from 20, but never the warrior's walk or anyone's sprint.</li>
-          <li><strong>Elites and bosses.</strong> Waves of elites come sooner each stage and grow (1 plus half the
-            stage), with at most 40 alive. Every fifth stage brings a land's boss.</li>
-          <li><strong>Each land feels different.</strong> The lands take turns, and a slime's touch carries its land's
-            effect: water soaks, ice chills, dark withers. In wind, paths of spikes rise across the floor and shove
-            you three times if you stay in them.</li>
+          <li><strong>Three dials, not one.</strong> The crowd grows fast, then stops at 5,000. Health rises 22% a stage, so it keeps
+            climbing. Speed rises 6 a stage, up to 175.</li>
+          <li><strong>You can always run.</strong> Slimes outpace the healer's walk from stage 16 and the mage's from 20, but never the
+            warrior's walk or anyone's sprint.</li>
+          <li><strong>Elites and bosses.</strong> Elite waves come sooner and bigger each stage, 40 alive at most. Every fifth stage
+            brings a land's boss.</li>
+          <li><strong>Each land feels different.</strong> A slime's touch carries its land's effect: water soaks, ice chills, dark
+            withers. In wind, spike paths rise and shove you three times if you stay in them.</li>
         </ul>
 
         <figure class="r-clip s-clip">
           <video src="images/systems/softfall.mp4" poster="images/systems/softfall.webp" width="1280" height="630"
                  controls muted loop playsinline preload="none" data-autoplay
                  aria-label="The Endless: the tank falls, wakes by the chest with an arrow saying grab your loot, and takes the loot"></video>
-          <figcaption>A fall in the Endless isn't a death. You wake by your chest on 1 health with everything kept,
-            and an arrow points to the loot you earned. In a party, the run goes on while anyone still fights.</figcaption>
+          <figcaption>A fall isn't a death: you wake by your chest with everything kept. In a party, the run goes on.</figcaption>
         </figure>
 
         <h3 class="s-sub">Built for 1 to 4 players</h3>
@@ -396,23 +383,17 @@
         <figure class="s-shot">
           <img src="images/systems/perf5000.webp" width="1180" height="600" loading="lazy"
                alt="Elusion's performance readout during stage 18 of the Endless, with 5,000 slimes in the arena: 100 frames a second, 7 frames over 25 ms, and the cause of the worst frames" />
-          <figcaption>Stage 18, 5,000 slimes, 100 frames a second. Of 55,608 frames, 7 ran over 25 ms, and the readout
-            says why: 19 spike sets and 9 pools landing at once.</figcaption>
+          <figcaption>Stage 18, 5,000 slimes, 100 frames a second: 7 of 55,608 frames ran slow, and the readout says why.</figcaption>
         </figure>
-        <p>I don't tune by feel alone. I measure first, change one thing, and measure again.</p>
+        <p>I measure first, change one thing, and measure again.</p>
         <ul class="r-design">
-          <li><strong>A readout built into the game.</strong> Frames over budget, with physics, scripts and drawing
-            timed apart, and the cause of the worst frame named.</li>
-          <li><strong>A damage meter and a fight log.</strong> Damage a second for each player, live. The last 10
-            fights are kept, and I compare up to three: on one clock, in a table of what changed, or player by
-            player, with each one's best 5 seconds, uptime and steadiness.</li>
-          <li><strong>Pinball, measured.</strong> Of 132 balls dropped round the bumpers, the worst rattled 11 kicks in
-            a row. Counting each bumper's hits: still 11. Counting each ball's taps and freezing the bumpers after
-            three: 4.</li>
-          <li><strong>A load test with 128 players.</strong> In one area on one processor core, the processor had room
-            to spare, but network data grew with the square of the crowd. Data became the limit I design around.</li>
-          <li><strong>Eight times the monsters.</strong> On a test machine, frames in the crypt hall went from 145 ms
-            to 7.5 ms once monsters stuck in a jam learned to wait their turn instead of pushing.</li>
+          <li><strong>A readout built into the game.</strong> Frames over budget, with physics, scripts and drawing timed apart, and
+            the cause of the worst frame named.</li>
+          <li><strong>A damage meter and a fight log.</strong> Damage a second for each player, and the last 10 fights kept to compare
+            side by side: best 5 seconds, uptime, steadiness.</li>
+          <li><strong>Pinball, measured.</strong> Of 132 balls dropped round the bumpers, the worst rattled 11 kicks in a row.
+            Counting each bumper's hits didn't help; counting each ball's taps and freezing the bumpers after three did:
+            4.</li>
         </ul>
       </div>
     </section>
@@ -426,40 +407,21 @@
           <video src="images/systems/lessfriction.mp4" poster="images/systems/lessfriction.webp" width="1280" height="628"
                  controls muted loop playsinline preload="none" data-autoplay
                  aria-label="A double-click takes an item out of the bank, then a double-click in the bag sells an Iron Sword to the shop"></video>
-          <figcaption>Fewer clicks: a double-click takes an item out of the bank, and another sells one to the
-            shop.</figcaption>
+          <figcaption>A double-click takes from the bank, another sells to the shop.</figcaption>
         </figure>
         <p>I design for people who don't play like me.</p>
         <ul class="r-design">
-          <li><strong>A game for each class.</strong> The healer dodges in a shooter, the mage holds a gate, the
-            warrior dives a dungeon of trade-offs, and the tank holds an island as it floods. Each plays to what its
-            class does.</li>
-          <li><strong>Risk you choose.</strong> The mage can claim a fallen star with three meteors and drop it when
-            the horde is thickest. The warrior's boons each cost something: Berserk deals 40% more and takes 20%
-            more.</li>
-          <li><strong>Phones get a fair fight.</strong> On a phone the Endless's crowd stops at 1,000. If anyone in a
-            party is on a phone, everyone plays at that size, since every game draws the same slimes.</li>
-          <li><strong>Fewer clicks.</strong> A double-click in the bag sends an item where it's needed: the shop, the
-            bank or a trade. Deposit with nothing typed banks everything. Withdraw never takes it all, because a stray
-            press would put the whole bank where a full death can take it.</li>
-          <li><strong>Mistakes forgiven.</strong> I walked up the Endless's ladder by accident with my loot still in
-            the chest. Now the ladder asks first, with buttons only, so the key you press at the chest beside it can't
-            say Leave.</li>
+          <li><strong>A game for each class.</strong> Each class has a game that plays to it: the healer's shooter, the mage's gate,
+            a crypt with a story for the warrior, and an island where the tank lasts longest.</li>
+          <li><strong>Risk you choose.</strong> The mage drops a claimed star when the horde is thickest. The warrior's boons each cost
+            something: Berserk deals 40% more and takes 20% more.</li>
+          <li><strong>Phones get a fair fight.</strong> On a phone the Endless holds its crowd at 1,000, and a party plays at that size
+            if anyone is on one, since every game draws the same slimes.</li>
+          <li><strong>Fewer clicks.</strong> A double-click in the bag sends an item to the shop, the bank or a trade. Withdraw never
+            takes it all, so a stray press can't put the whole bank where a full death can take it.</li>
+          <li><strong>Mistakes forgiven.</strong> I walked up the Endless's ladder by accident with my loot in the chest. Now it asks
+            first, with buttons only, so the key you press at the chest beside it can't say Leave.</li>
         </ul>
-        <div class="r-games s-two">
-          <figure>
-            <video src="images/games/magesstand.mp4" poster="images/games/magesstand.webp" width="1280" height="716"
-                   controls muted loop playsinline preload="none" data-autoplay
-                   aria-label="The Mage's Stand: a star falls, three meteors claim it, and the mage drops it on the horde"></video>
-            <figcaption><strong>The Mage's Stand</strong> Claim the star, then pick the moment to drop it.</figcaption>
-          </figure>
-          <figure>
-            <video src="images/games/descent.mp4" poster="images/games/descent.webp" width="1280" height="686"
-                   controls muted loop playsinline preload="none" data-autoplay
-                   aria-label="The Descent: a room cleared, a choice of three boons, and the next room of the Shining Vault"></video>
-            <figcaption><strong>The Descent</strong> After each room, pick one of three boons.</figcaption>
-          </figure>
-        </div>
       </div>
     </section>
 
