@@ -129,12 +129,11 @@
     <nav class="r-jump" aria-label="On this page">
       <a href="#r-summary">What I bring</a>
       <a href="#r-featured">Elusion</a>
-      <a href="#r-problems">Problems I solved</a>
-      <a href="#r-people">Working with people</a>
-      <a href="#r-more">More work</a>
-      <a href="#r-games">Games that shaped me</a>
-      <a href="#r-courses">Courses</a>
+      <a href="#r-problems">Highlights</a>
       <a href="#r-skills">Skills</a>
+      <a href="#r-more">More work</a>
+      <a href="#r-background">Education</a>
+      <a href="#r-people">Working with people</a>
       <a href="#r-deeper">Go deeper</a>
     </nav>
 
@@ -187,8 +186,8 @@
             <div><dt>Status</dt><dd>Live, shipped with real players</dd></div>
             <div><dt>Project</dt><dd>Personal project, not coursework</dd></div>
             <div><dt>How long</dt><dd>15 months, since September 2025</dd></div>
-            <div><dt>Shipping</dt><dd>300+ updates since September 2026, every one dated on the
-              <a href="updates.html">updates page</a></dd></div>
+            <div><dt>Shipping</dt><dd>300+ dated updates since the
+              <a href="updates.html">update log</a> began in September 2026</dd></div>
           </dl>
         </div>
       </div>
@@ -268,54 +267,86 @@
       </div>
     </section>
 
-    <!-- PROBLEMS I SOLVED (3 Dec, the talk: "a broad array of novel problems"
-         and "can I trust you to finish on your own?"). Each a real one in
-         Elusion; the data guard as presence.py runs it, the boss numbers from
-         bossenemy.gd's own note, the bumpers from the 0.176.6 probe. -->
+    <!-- HIGHLIGHTS (3 Dec, the owner: "clean up resume organize whats
+         important"; it was Problems I solved): the three strongest case
+         studies first, then three that live on Backend and Systems design,
+         each linking to its full story. -->
     <section class="w-section w-split" aria-labelledby="r-problems">
-      <h2 id="r-problems" class="w-heading">Problems I solved</h2>
+      <h2 id="r-problems" class="w-heading">Highlights</h2>
       <div class="w-prose">
-        <figure class="r-clip r-small-shot">
-          <img src="images/resume/bumpers.webp" width="780" height="330" loading="lazy"
-               alt="Three pinball bumpers in Elusion: two frozen ice blue, one in its own colour" />
-          <figcaption>After three quick taps a bumper turns to ice, so a ball can't get stuck.</figcaption>
-        </figure>
         <ul class="r-design r-problems">
-          <li><strong>Data, not power, was the limit.</strong> A 128-player load test showed network data grows with
-            the square of a crowd, so the server now steps its own traffic down before it outgrows the $6 plan.
-            <a href="built.html">Backend</a></li>
-          <li><strong>A boss with no fight in it.</strong> A level-22 warrior killed one in under ten seconds. Bosses
-            now scale with who is fighting them. <a href="systems.html#combat">Systems design</a></li>
+          <li><strong>26 findings from attacking my own API.</strong> I attacked my server as a logged-in player
+            with a modified game: 23 are closed, and the rest are named in the open.
+            <a href="work.html#audit">Case study</a></li>
+          <li><strong>Requests that arrive together.</strong> Six kills sent at once saved 99 of 676 XP. Now every
+            write takes the database's lock first, and four tests fail without it.
+            <a href="work.html#race">Case study</a></li>
+          <li><strong>The slowest moves, 457 &rarr; 104&nbsp;ms.</strong> With 128 players fighting in one area, the
+            slowest 1 in 100 moves now arrive in time, and no party leader is dropped.
+            <a href="work.html#p99">Case study</a></li>
           <li><strong>A stolen login.</strong> Every login is now tied to its own install, so a stolen token is
             caught and signed out. <a href="built.html#hostile">Backend</a></li>
           <li><strong>A 20,000-line monolith.</strong> Split into 39 packages in three days, with snapshot tests
             proving nothing changed. <a href="built.html#guards">Backend</a></li>
-          <li><strong>A ball stuck on the bumpers.</strong> Measured first, then fixed: the worst rattle went from 11
-            kicks in a row to 4. <a href="systems.html#data">Systems design</a></li>
+          <li><strong>A boss with no fight in it.</strong> A level-22 warrior killed one in under ten seconds. Bosses
+            now scale with who is fighting them. <a href="systems.html#combat">Systems design</a></li>
         </ul>
         <p class="r-closing">Nobody assigns me these. Every one was mine to spot, fix and finish.</p>
       </div>
     </section>
 
-    <!-- WORKING WITH PEOPLE (3 Dec, the talk's collaboration slide): the art
-         direction moved here, with the slime sheet - Ahvassa's, commissioned,
-         rights assigned. -->
-    <section class="w-section w-split" aria-labelledby="r-people">
-      <h2 id="r-people" class="w-heading">Working with people</h2>
-      <div class="w-prose">
-        <figure class="r-clip r-art">
-          <img src="images/resume/poisonslime.png" width="1233" height="540" loading="lazy"
-               alt="Animation frames of Elusion's small poison slime bending itself into a bow and firing a poison arrow" />
-          <figcaption>Elusion's small poison slime, drawn by Ahvassa from my brief, bending itself into a bow.</figcaption>
-        </figure>
-        <ul class="r-design">
-          <li><strong>An artist I commission.</strong> I write Ahvassa's briefs: sizes, animation frames, how each
-            piece is reused and how it plays. The slime above came from one.</li>
-          <li><strong>Asking first.</strong> Before Caio Carlos's Clockwork Raven art went into my public repo, I got
-            his written permission.</li>
-          <li><strong>Taking a review well.</strong> A peer reviewed my server's security and flagged four issues. I
-            fixed all four.</li>
-        </ul>
+    <!-- SKILLS (3 Dec, reordered for a backend or test automation role):
+         what he programs, how he tests, what he builds with, then what he
+         designs; each design skill links to the clip on the systems page
+         that shows it. Only tools he uses. -->
+    <section class="w-section" aria-labelledby="r-skills">
+      <h2 id="r-skills" class="w-heading">Skills</h2>
+      <div class="r-skill-cols r-skill-four">
+        <div>
+          <h3>Programming</h3>
+          <ul>
+            <li>Python, Flask</li>
+            <li>SQL (SQLite, SQLAlchemy)</li>
+            <li>REST APIs, JWT auth</li>
+            <li>WebSockets, WebRTC</li>
+            <li>JavaScript, Node.js, HTML, CSS</li>
+            <li>GDScript</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Testing</h3>
+          <ul>
+            <li>Automated test suites, Python and GDScript</li>
+            <li>Load testing with bot swarms</li>
+            <li>Security testing with a red-team bot</li>
+            <li>Browser tests with Playwright</li>
+            <li>CI on every push, GitHub Actions</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Engine and tools</h3>
+          <ul>
+            <li>Godot</li>
+            <li>VS Code</li>
+            <li>Git, GitHub Actions</li>
+            <li>PowerShell</li>
+            <li>Netlify, Render, DigitalOcean</li>
+            <li>Caddy, Cloudflare</li>
+            <li>OBS, Reaper</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Design</h3>
+          <ul>
+            <li><a href="systems.html#economy">Game economy</a></li>
+            <li><a href="systems.html#combat">Combat design</a></li>
+            <li><a href="systems.html#difficulty">Difficulty curves</a></li>
+            <li><a href="systems.html#data">Balancing with data</a></li>
+            <li><a href="systems.html#players">Designing for each class</a></li>
+            <li>Playtesting</li>
+            <li>Art direction and briefs</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -367,32 +398,12 @@
 
     </section>
 
-    <!-- GAMES THAT SHAPED ME (2 Dec, the owner's own words, agreed): the
-         enthusiast half of "game enthusiast or game designer?". No pictures
-         of other studios' games: only his words. -->
-    <section class="w-section w-split" aria-labelledby="r-games">
-      <h2 id="r-games" class="w-heading">Games that shaped me</h2>
-      <div class="w-prose">
-        <p>I've played more games than I can count, starting in the Flash era. Single-player RPGs are why I care so
-          much about making games.</p>
-        <ul class="r-design">
-          <li><strong>Darza's Dominion.</strong> The reason Elusion is the way it is. A lot of my memories from it
-            went into the game.</li>
-          <li><strong>Star Ocean: Till the End of Time.</strong> Still the bar I'm reaching for.</li>
-          <li><strong>Diablo (PlayStation) and World of Warcraft at launch.</strong> Two of my best gaming
-            memories.</li>
-          <li><strong>Tales of Symphonia.</strong> I cried at the ending. It showed me a story can hit harder than any
-            fight.</li>
-          <li><strong>Zoids.</strong> A great game with a disappointing ending. It taught me that how a game finishes
-            matters as much as how it starts.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="w-section w-split" aria-labelledby="r-courses">
-      <h2 id="r-courses" class="w-heading">Courses at Maestro College</h2>
+    <!-- EDUCATION AND EXPERIENCE (3 Dec): the degree and its course map, then
+         school, work and languages, in one section. -->
+    <section class="w-section w-split" aria-labelledby="r-background">
+      <h2 id="r-background" class="w-heading">Education and experience</h2>
       <div>
-        <p class="r-degree"><strong>Associate of Applied Science, AI Software Engineering</strong><br />
+        <p class="r-degree"><strong>Associate of Applied Science, AI Software Engineering</strong>, Maestro College<br />
           In progress &middot; 16 of 22 courses passed, finishing May 2027</p>
         <!-- The degree as a bar (2 Dec): a cell for each of its 22 courses, gold
              when passed, striped for the one under way, dark for those to come.
@@ -430,63 +441,35 @@
             </tbody>
           </table>
         </details>
+        <dl class="r-rows r-compact r-after-degree">
+          <div><dt>High school</dt><dd><strong>High School Diploma</strong>, Highland High School, Albuquerque, NM: Gold Seal distinction</dd></div>
+          <div><dt>Experience</dt><dd><strong>Subway</strong>, 7 years: day-to-day operations and customer
+            service</dd></div>
+          <div><dt>Languages</dt><dd>English, fluent</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- SKILLS IN THREE COLUMNS (3 Dec, after a designer's portfolio the
-         talk showed): what he designs, what he programs, and what he builds
-         with. Each design skill links to the clip on the systems page that
-         shows it. Only tools he uses: VS Code added 3 Dec. -->
-    <section class="w-section" aria-labelledby="r-skills">
-      <h2 id="r-skills" class="w-heading">Skills</h2>
-      <div class="r-skill-cols">
-        <div>
-          <h3>Design</h3>
-          <ul>
-            <li><a href="systems.html#economy">Game economy</a></li>
-            <li><a href="systems.html#combat">Combat design</a></li>
-            <li><a href="systems.html#difficulty">Difficulty curves</a></li>
-            <li><a href="systems.html#data">Balancing with data</a></li>
-            <li><a href="systems.html#players">Designing for each class</a></li>
-            <li>Playtesting</li>
-            <li>Art direction and briefs</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Programming</h3>
-          <ul>
-            <li>Python, Flask</li>
-            <li>SQL (SQLite, SQLAlchemy)</li>
-            <li>JavaScript, Node.js, HTML, CSS</li>
-            <li>GDScript</li>
-            <li>REST APIs, JWT auth</li>
-            <li>WebSockets, WebRTC</li>
-            <li>Automated and load testing</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Engine and tools</h3>
-          <ul>
-            <li>Godot</li>
-            <li>VS Code</li>
-            <li>Git, GitHub Actions</li>
-            <li>PowerShell</li>
-            <li>Netlify, Render, DigitalOcean</li>
-            <li>Caddy, Cloudflare</li>
-            <li>OBS, Reaper</li>
-          </ul>
-        </div>
+    <!-- WORKING WITH PEOPLE (3 Dec, the talk's collaboration slide): the art
+         direction moved here, with the slime sheet - Ahvassa's, commissioned,
+         rights assigned. -->
+    <section class="w-section w-split" aria-labelledby="r-people">
+      <h2 id="r-people" class="w-heading">Working with people</h2>
+      <div class="w-prose">
+        <figure class="r-clip r-art">
+          <img src="images/resume/poisonslime.png" width="1233" height="540" loading="lazy"
+               alt="Animation frames of Elusion's small poison slime bending itself into a bow and firing a poison arrow" />
+          <figcaption>Elusion's small poison slime, drawn by Ahvassa from my brief, bending itself into a bow.</figcaption>
+        </figure>
+        <ul class="r-design">
+          <li><strong>An artist I commission.</strong> I write Ahvassa's briefs: sizes, animation frames, how each
+            piece is reused and how it plays. The slime above came from one.</li>
+          <li><strong>Asking first.</strong> Before Caio Carlos's Clockwork Raven art went into my public repo, I got
+            his written permission.</li>
+          <li><strong>Taking a review well.</strong> A peer reviewed my server's security and flagged four issues. I
+            fixed all four.</li>
+        </ul>
       </div>
-    </section>
-
-    <section class="w-section w-split" aria-labelledby="r-background">
-      <h2 id="r-background" class="w-heading">Education and experience</h2>
-      <dl class="r-rows r-compact">
-        <div><dt>Education</dt><dd><strong>High School Diploma</strong>, Highland High School, Albuquerque, NM: Gold Seal distinction</dd></div>
-        <div><dt>Experience</dt><dd><strong>Subway</strong>, 7 years: day-to-day operations and customer
-          service</dd></div>
-        <div><dt>Languages</dt><dd>English, fluent</dd></div>
-      </dl>
     </section>
 
     <!-- GO DEEPER (3 Dec): the rest of the portfolio, one line each. It
@@ -504,7 +487,7 @@
     </section>
 
     <section class="w-section w-split w-contact" aria-labelledby="r-talk">
-      <h2 id="r-talk" class="w-heading">Hiring a Software Engineering Intern?</h2>
+      <h2 id="r-talk" class="w-heading">Hiring for backend or test automation?</h2>
       <div class="w-prose">
         <p><a class="w-mail" href="mailto:elusionrpg@gmail.com">elusionrpg@gmail.com</a></p>
         <p class="r-updated">Los Lunas, NM &middot; resume last updated December 2026</p>

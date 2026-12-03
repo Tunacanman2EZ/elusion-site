@@ -2715,3 +2715,15 @@ footer > p { margin: 0; color: #8c8376; font-size: 0.85rem; }
   .cases-page .c-fig, .cases-page .c-name, .cases-page .c-head .s-tease { grid-column: 1; grid-row: auto; }
   .cases-page .c-fig .w-num { font-size: 1.9rem; }
 }
+
+/* RESUME, REORGANIZED (3 Dec, the owner: "clean up resume organize whats
+   important"): four skill boxes two by two, the school rows under the
+   degree's course map, and the games list on the About page. */
+.r-skill-cols.r-skill-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.r-after-degree { margin-top: 26px; }
+.about-games { margin: 12px 0 0; padding-left: 1.2em; }
+.about-games li { margin: 0 0 8px; }
+.about-games li::marker { color: #dab363; }
+@media (max-width: 760px) {
+  .r-skill-cols.r-skill-four { grid-template-columns: 1fr; }
+}
