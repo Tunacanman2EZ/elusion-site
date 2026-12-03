@@ -44,7 +44,7 @@
           <a href="resume.html">Resume<span>Who I am and what I've built</span></a>
           <a href="systems.html">Systems design<span>Economy, combat and difficulty</span></a>
           <a href="built.html">Backend<span>The server and its security</span></a>
-          <a href="work.html">Case studies<span>Eight problems, measured and solved</span></a>
+          <a href="work.html">Case studies<span>Nine problems, measured and solved</span></a>
       </div>
     </details>
     <a href="about.html" class="active" aria-current="page">About me</a>
@@ -147,8 +147,7 @@
       <p class="story-sub">I'm <strong>Robert</strong>. I came to Elusion with <strong>zero coding experience</strong>
           (no background, no shortcut) and built it solo up to launch, until it outgrew the setting
           it started as and became something <em>complete</em>: not a demo, but a real game with a real server behind
-          it. Now my team is back: <strong>AllMind</strong>, a friend of more than ten years, who gave Elusion its
-          first push.</p>
+          it. Now my team is back: <strong>AllMind</strong>, a friend of more than ten years.</p>
       <div class="cta-row">
           <a class="btn primary" href="https://github.com/Tunacanman2EZ/Elusion_RPG" target="_blank" rel="noopener">The game on GitHub</a>
           <a class="btn ghost" href="simulator.html">See the Boss Sim</a>
@@ -182,8 +181,7 @@
             wasn't much, but it was enough to give me something solid to carry the game, even while I changed
             the code twenty times over just to see how it worked. Then I asked him to let me code alone for a year.
             When I brought him back to see my progress, the results were good, and he's co-owner now: in the game
-            he wears the <strong>CO&#8209;OWNER</strong> badge. Every push since that first one has been mine, and
-            AllMind is building his own game, <strong>Void Simulacrum</strong>.</p>
+            he wears the <strong>CO&#8209;OWNER</strong> badge. Every push since that first one has been mine.</p>
         </div>
       </details>
 
@@ -191,10 +189,9 @@
         <summary><span class="eyebrow">The game</span><h2 class="fold-title">What Elusion is</h2></summary>
         <div class="about-main fold-body">
           <p>Elusion is a top-down action RPG made in <strong>Godot 4</strong> (GDScript), backed by a
-            <strong>Python / Flask</strong> server with a SQLite database. It runs a full loop (town, combat,
-            loot, pets, fishing, cooking, a smith, other players right there with you in parties and guilds, and player-to-player trading
-            over a taxed economy) from the safe
-            streets out through a mysterious portal, into a world that only gets harder the deeper you go.</p>
+            <strong>Python / Flask</strong> server with a SQLite database. You start in town, step through a
+            mysterious portal, and the world only gets harder the deeper you go. The <a href="index.html">home
+            page</a> has everything that's in it.</p>
           <div class="about-next">
             <p class="eyebrow">Where it's headed</p>
             <p>Right now that's Layer 1: six elemental bosses and the Crowned Beholder. Past
@@ -209,20 +206,15 @@
         <summary><span class="eyebrow">The engineering</span><h2 class="fold-title">Built like real software</h2></summary>
         <div class="about-main fold-body">
           <p>What I care about most is treating it like real software. For a game with a server, that means
-            assuming the player is hostile: saves are <strong>server-authoritative</strong>, the gold economy is
-            double-entry, and a <strong>red-team bot attacks a live server</strong> to prove money, items, and
-            stats can't be forged. There are over <strong>14,000 automated checks</strong> behind it (more than 7,000
-            against the server, and 7,000 more running inside a real Godot instance) and I ran a
-            <strong>security self-audit against my own API</strong>: twenty-six findings, twenty-three closed, the rest
-            named out in the open rather than hidden. The <a href="built.html">Backend</a> page has the whole picture.</p>
+            <strong>assuming the player is hostile</strong>: the server keeps everything worth having, and I attack
+            my own work to prove it. The <a href="built.html">Backend</a> page has how it works and the tests behind
+            it, and the <a href="work.html">case studies</a> have the proof.</p>
           <div class="about-story">
             <p class="eyebrow">What the tests are for</p>
-            <p>The test count is the least interesting part of that, though, and I'd rather say what it is actually
-              for. In September the game healed a character on the player's machine instead of asking the server,
-              and the server caught it: trimmed the health back to what regeneration could honestly produce, wrote
-              a line in the log saying so, and kept doing it every time anyone died until I finally read the log.
-              That is the whole idea. The tests and the audit aren't there to make a number go up; they're there so
-              the game notices when I am the one who got it wrong.</p>
+            <p>The test count is the least interesting part, and I'd rather say what the tests are actually for.
+              They aren't there to make a number go up; they're there so the game notices when I am the one who got
+              it wrong. In September it did: the server caught a bug of mine every time,
+              <a href="work.html#heal">until I read the log</a>.</p>
           </div>
         </div>
       </details>
@@ -267,8 +259,7 @@
         <div class="artist-card">
           <p class="artist-role">Co-owner</p>
           <h3><a href="https://allmind.dev/" target="_blank" rel="noopener">AllMind</a></h3>
-          <p>A self-taught coder, five years in. Helped with Elusion's first push, some of the UI and its
-            first working inventory, and co-owner since, while he builds his own game, Void Simulacrum.</p>
+          <p>A self-taught coder, five years in, and building his own game, Void Simulacrum.</p>
           <p class="artist-realname">Charles E. Clemmey Jr. &middot;
             <a href="mailto:allmind@allmind.dev">allmind@allmind.dev</a></p>
         </div>

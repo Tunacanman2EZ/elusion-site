@@ -2654,3 +2654,11 @@ footer > p { margin: 0; color: #8c8376; font-size: 0.85rem; }
    the backend page's folds do. */
 .s-fold .w-prose a { color: #dab363; text-underline-offset: 3px; }
 .s-fold .w-prose a:hover { color: #f0d08a; }
+
+/* CASE LINKS (3 Dec): a case is linked to by its id from the other pages,
+   and a note under a systems table links like the prose beside it. */
+.w-case { scroll-margin-top: 16px; }
+.s-fold .s-note a { color: #dab363; text-underline-offset: 3px; }
+.s-fold .s-note a:hover { color: #f0d08a; }
+.w-body a { color: #dab363; text-underline-offset: 3px; }
+.w-body a:hover { color: #f0d08a; }

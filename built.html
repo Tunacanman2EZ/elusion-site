@@ -41,7 +41,7 @@
           <a href="resume.html">Resume<span>Who I am and what I've built</span></a>
           <a href="systems.html">Systems design<span>Economy, combat and difficulty</span></a>
           <a href="built.html" class="active" aria-current="page">Backend<span>The server and its security</span></a>
-          <a href="work.html">Case studies<span>Eight problems, measured and solved</span></a>
+          <a href="work.html">Case studies<span>Nine problems, measured and solved</span></a>
       </div>
     </details>
     <a href="about.html">About me</a>
@@ -220,7 +220,7 @@
          (3 Dec, the owner: "when you click on them it opens"): the first open. ===== -->
     <div class="about-chapters folds">
 
-      <details class="fold about-fold" open>
+      <details class="fold about-fold" id="hostile" open>
         <summary><span class="eyebrow">Security</span><h2 class="fold-title">The player's machine is hostile</h2></summary>
         <div class="about-main fold-body">
           <p>The whole server is built on that sentence. The attacker I plan for is a <strong>real player, logged
@@ -231,7 +231,8 @@
             <p>Level and XP. Gold, through the ledger. Health, mana and stamina limits, worked out fresh from class,
               level and gear. Every loot roll, and every bag, bank and worn item. A kill's pay, held to the server's
               count of the fight. Even the staff ranks: the owner isn't a row in the database, so no request can make
-              anyone the owner.</p>
+              anyone the owner. And a login is bound to the copy of the game that made it, so the same token from
+              anywhere else is treated as stolen and every session on the account ends.</p>
           </div>
         </div>
       </details>
@@ -246,9 +247,9 @@
           <p>Behind that: <strong>over 14,000 automated checks</strong>, more than 7,000 against the server and
             7,000 more inside a real copy of Godot, which
             <a href="https://github.com/Tunacanman2EZ/Elusion_RPG/actions" target="_blank" rel="noopener">run on every push</a>;
-            a <strong>red-team bot</strong> that attacks a running server to prove money, items and stats can't be
-            forged; and a <strong>self-audit</strong> of my own API: 26 findings, 23 closed, 2 held to a bound and
-            named in the open, and 1 area that turned up nothing.</p>
+            a <a href="work.html#redteam"><strong>red-team bot</strong></a> that attacks a running server to prove
+            money, items and stats can't be forged; and a <a href="work.html#audit"><strong>self-audit</strong></a>
+            of my own API: 26 findings, 23 closed.</p>
         </div>
       </details>
 
@@ -432,6 +433,48 @@ check("a teleport-sized step is a jump: a strike, and written down",
           </div>
         </details>
 
+        <details class="fold about-fold" id="saving">
+          <summary><span class="eyebrow">Saving</span><h2 class="fold-title">Nothing lost, nothing given twice</h2><span class="b-tease">A save survives a crash, and any character can be put back as it was.</span></summary>
+          <div class="fold-body">
+            <p>The game first saved to a file on the player's machine, the safe way: write a new copy beside the
+              old one, keep a backup, then swap it in, so a crash in the middle never left a broken save. Now the
+              server holds every save, each one written in a single database transaction.</p>
+            <p><strong>A bug found by simulation.</strong> The healer fires ten shots a second and every hit earns XP,
+              so the game was rewriting the whole save about 20 times a second. I made a save wait until two seconds
+              after the last change. Simulated against a real fight, five minutes with no pause saved once, at the
+              very end: a crash at minute four would have lost four minutes of XP, gold and loot, and nothing would
+              have said so. Now a save always lands within ten seconds of the first change, and logging out or
+              quitting saves at once.</p>
+            <p>Saving goes through one interface, so moving it from the file to the server changed one line, and
+              the 29 places in the game that save didn't change at all.</p>
+            <p><strong>Save history.</strong> The server keeps each character's last 20 saves, at most one every ten
+              minutes and none when nothing changed, plus one before anything I do to a character. A restore asks
+              twice, takes a snapshot first so it can itself be undone, and moves gold through the ledger. An item
+              moved to the bank or another character since is held back, so it isn't given twice.</p>
+          </div>
+        </details>
+
+        <details class="fold about-fold" id="connection">
+          <summary><span class="eyebrow">Connection</span><h2 class="fold-title">When the connection drops</h2><span class="b-tease">The game says so, keeps what matters, and picks up where it left off.</span></summary>
+          <div class="fold-body">
+            <p>The game always knew when it couldn't reach the server, and it used to play on anyway with nothing on
+              screen, losing everything since the last save without a word. Now, after 25 seconds (two missed checks,
+              since one is normal), a strip says the connection is lost, and the game checks every 5 seconds so it
+              clears soon after the server is back. At 90 seconds, long enough for a laptop lid, a lift or a router
+              restart, it goes back to the login screen and says why, with a countdown on screen for the last 65.</p>
+            <p><strong>What can't be lost.</strong> Gold, loot and trades are the server's own requests, so a dropped
+              connection can't lose them. A kill made while the server is down pays nothing on either side, so the
+              game and the server never disagree.</p>
+            <p><strong>Tested against the real server.</strong> I took it down for 15, 30 and 100 seconds, and closed
+              a browser tab 0.2 seconds after a change, which still landed. It found a bug: a bag change made during an
+              outage was refused as out of date when the server came back, and lost. Now it lands, and a test holds
+              it.</p>
+            <p><strong>In a party.</strong> If the leader drops, the server hands the monsters to the next in line,
+              where they stand and at their health, and the fight carries on. The live link tries again on its own,
+              after 2, 5 and 10 seconds and then every 30, while the game plays on.</p>
+          </div>
+        </details>
+
         <details class="fold about-fold" id="backups">
           <summary><span class="eyebrow">Backups</span><h2 class="fold-title">A backup never restored is a rumour</h2><span class="b-tease">Every night's copy checks itself, and a drill proves one can be brought back.</span></summary>
           <div class="fold-body">
@@ -460,6 +503,9 @@ check("a teleport-sized step is a jump: a strike, and written down",
                 isn't limited to that player, and a test sends somebody else's id to every route.</li>
               <li><strong>The page can't drift from the code.</strong> Each rule on the security page names its test,
                 and a test fails if one doesn't exist.</li>
+              <li><strong>Taken apart safely.</strong> The API was one file of about 20,000 lines. In three days it
+                became 39 packages, one area at a time, each move held to the route lock, the database lock and that
+                area's own tests, so nothing changed for a player.</li>
             </ul>
             <p>Over 70 test suites run side by side on every push.</p>
           </div>
@@ -505,6 +551,25 @@ check("a teleport-sized step is a jump: a strike, and written down",
     <p>© 2026 Elusion RPG &middot; ElusionRPG &middot; elusionrpg.com. All rights reserved.</p>
   </footer>
 
+  <script>
+    /* A link to a folded part (the resume's, or a case study's) opens it
+       first, so it lands on words, not on a closed heading. */
+    (function () {
+      function openFor(hash) {
+        if (!hash || hash.length < 2) return;
+        var el = document.getElementById(decodeURIComponent(hash.slice(1)));
+        if (!el) return;
+        var d = el.closest("details");
+        while (d) { d.open = true; d = d.parentElement && d.parentElement.closest("details"); }
+      }
+      openFor(location.hash);
+      window.addEventListener("hashchange", function () { openFor(location.hash); });
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (a) openFor(a.getAttribute("href"));
+      });
+    })();
+  </script>
   <script src="script.js"></script>
   <script src="visits.js"></script>
 </body>

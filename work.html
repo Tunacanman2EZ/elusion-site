@@ -7,7 +7,7 @@
   <!-- SEARCH AND SHARING: what Google and link previews show. The canonical
        address and the sitemap.xml entry are the same URL; test_seo.mjs
        holds them together. -->
-  <meta name="description" content="Eight Elusion RPG problems, measured and solved: a self-audit of its own API, a race condition, a red-team bot, a profiler and 10,000 slimes." />
+  <meta name="description" content="Nine Elusion RPG problems, measured and solved: a self-audit of its own API, a race condition, a red-team bot, tail latency, a profiler and 10,000 slimes." />
   <link rel="canonical" href="https://elusionrpg.com/work.html" />
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png" />
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Elusion RPG" />
   <meta property="og:title" content="Case studies • Elusion RPG" />
-  <meta property="og:description" content="Eight Elusion RPG problems, measured and solved: a self-audit of its own API, a race condition, a red-team bot, a profiler and 10,000 slimes." />
+  <meta property="og:description" content="Nine Elusion RPG problems, measured and solved: a self-audit of its own API, a race condition, a red-team bot, tail latency, a profiler and 10,000 slimes." />
   <meta property="og:url" content="https://elusionrpg.com/work.html" />
   <meta property="og:image" content="https://elusionrpg.com/images/social-card.png" />
   <meta property="og:image:width" content="1200" />
@@ -41,7 +41,7 @@
           <a href="resume.html">Resume<span>Who I am and what I've built</span></a>
           <a href="systems.html">Systems design<span>Economy, combat and difficulty</span></a>
           <a href="built.html">Backend<span>The server and its security</span></a>
-          <a href="work.html" class="active" aria-current="page">Case studies<span>Eight problems, measured and solved</span></a>
+          <a href="work.html" class="active" aria-current="page">Case studies<span>Nine problems, measured and solved</span></a>
       </div>
     </details>
     <a href="about.html">About me</a>
@@ -77,18 +77,19 @@
 
     <!-- CASE STUDIES (3 Dec): the write-ups and nothing else. The three
          server ones lead (from SECURITY_NOTES.md, test_concurrency.py and the
-         security bot's notes), then the game's, the profiler first
+         security bot's notes) and the crowd of 128 (API
+         CLAUDE.md, swarm.py), then the game's, the profiler first
          (perfoverlay.gd, shaderwarm.gd 0.156.0, limitsweep.gd). The thesis is the page's point. -->
     <section class="w-intro">
-      <p class="w-thesis">Eight problems, measured and solved.</p>
+      <p class="w-thesis">Nine problems, measured and solved.</p>
       <p class="w-lede">Each one the same way: prove the problem first, change one thing, then prove the fix the
         same way.</p>
     </section>
 
     <!-- THE WRITE-UPS: each led by its result, in the game's own type. -->
-    <section class="w-section" aria-label="The eight case studies">
+    <section class="w-section" aria-label="The nine case studies">
 
-      <article class="w-case">
+      <article class="w-case" id="audit">
         <p class="w-figure"><span class="w-num">26</span><span class="w-unit">findings from attacking my own API, 23 closed</span></p>
         <div class="w-body">
           <h3>Attacking my own server</h3>
@@ -106,7 +107,7 @@
         </div>
       </article>
 
-      <article class="w-case">
+      <article class="w-case" id="race">
         <p class="w-figure"><span class="w-num">99 of 676</span><span class="w-unit">XP saved from six kills sent at once, before the fix</span></p>
         <div class="w-body">
           <h3>Requests that arrive together</h3>
@@ -123,7 +124,7 @@
         </div>
       </article>
 
-      <article class="w-case">
+      <article class="w-case" id="redteam">
         <p class="w-figure"><span class="w-num">3</span><span class="w-unit">attacks that could never have failed</span></p>
         <div class="w-body">
           <h3>A test that can't fail is worse than none</h3>
@@ -138,6 +139,27 @@
             wrong shape, one was refused for a different reason before it reached the check it meant to test, and one
             named a slot the server works out for itself. All three were fixed, and now each reopened finding turns
             its own attack red.</p>
+        </div>
+      </article>
+
+      <article class="w-case" id="p99">
+        <p class="w-figure"><span class="w-num">457&thinsp;&rarr;&thinsp;104&nbsp;ms</span><span class="w-unit">the slowest 1 in 100 moves, with 128 players in one area</span></p>
+        <div class="w-body">
+          <h3>The slowest moves, not the average</h3>
+          <p><strong>The problem.</strong> An average hides the moves that stutter. Other players are drawn
+            200&nbsp;ms behind, so any move slower than that is a hitch someone sees, and the number to watch is the
+            p99: the slowest 1 in 100. A bot swarm of 128 players fighting in one area, held to one processor core
+            like the live server, found it at 133 to 457&nbsp;ms. Requests reached 52&nbsp;ms at p99, and as the crowd
+            walked in, the server dropped 10 or 11 party leaders, one after another.</p>
+          <p><strong>What I did.</strong> I fixed what the swarm found, measuring each change. A leader answering a
+            new arrival no longer counts as flooding the server. Attacks ride the server's tick, ten a second, in one
+            message per player instead of one per attack, which took 29,000 to 34,000 messages a second down to
+            3,200. The tick keeps its beat instead of running late, and the API keeps its database connection open
+            between requests.</p>
+          <p><strong>The result.</strong> No leader is dropped. A move's p99 is 104&nbsp;ms, and 100 of that is the
+            tick itself; requests are 6 to 9&nbsp;ms, on less than half the processor. At 256 players it's
+            118&nbsp;ms, still under the 200 that would stutter, and the live server shows every route's p50, p95 and
+            p99 on my Health tab.</p>
         </div>
       </article>
 
@@ -163,7 +185,7 @@
         </div>
       </article>
 
-      <article class="w-case">
+      <article class="w-case" id="horde">
         <p class="w-figure"><span class="w-num">10,000</span><span class="w-unit">slimes in one horde</span></p>
         <div class="w-body">
           <h3>A horde of thousands, for a party of four</h3>
@@ -179,22 +201,24 @@
         </div>
       </article>
 
-      <article class="w-case">
+      <article class="w-case" id="heal">
         <p class="w-figure"><span class="w-num">504&thinsp;&rarr;&thinsp;52</span><span class="w-unit">a false heal, trimmed by the server</span></p>
         <div class="w-body">
           <h3>A server that doesn't believe the game</h3>
-          <p><strong>The problem.</strong> Anyone can edit their own copy of a game. In an online game, that means
-            every number the game reports could be a lie.</p>
-          <p><strong>What I did.</strong> The server keeps everything worth having: level and XP, gold in a
-            double-entry ledger, every loot roll, every bag. A kill pays only if the server's own count of that
-            fight agrees, and a heal it can't explain is trimmed back to what regeneration could honestly give.</p>
-          <p><strong>The result.</strong> In September a bug of my own healed characters on the player's machine.
-            The server caught it every time, trimming 504 health back to 52 with a line in the log, until I read the
-            log and fixed the game. 50+ security rules are written down, and each names the test that proves it.</p>
+          <p><strong>The problem.</strong> Anyone can edit their own copy of a game, so every number the game
+            reports could be a lie, even its health. Then the liar was me: in September a bug of my own made the
+            game heal characters on the player's machine instead of asking the server.</p>
+          <p><strong>What I did.</strong> Health is one of the numbers the server checks rather than takes on trust.
+            It works out what regeneration could honestly have given since the last report, and a heal past that is
+            trimmed back, with a line in the log saying so. Everything else the server keeps for itself is on the
+            <a href="built.html">Backend</a> page.</p>
+          <p><strong>The result.</strong> The server caught my bug every time, trimming 504 health back to 52,
+            until I read the log and fixed the game. That's the point of the rule: it doesn't care whether the lie
+            comes from a cheater or from me.</p>
         </div>
       </article>
 
-      <article class="w-case">
+      <article class="w-case" id="bigfield">
         <p class="w-figure"><span class="w-num">170&nbsp;ms</span><span class="w-unit">faster into the biggest area</span></p>
         <div class="w-body">
           <h3>The Big Field, faster to arrive and to leave</h3>
@@ -208,7 +232,7 @@
         </div>
       </article>
 
-      <article class="w-case">
+      <article class="w-case" id="zoom">
         <p class="w-figure"><span class="w-num">17&thinsp;&rarr;&thinsp;0.8&nbsp;ms</span><span class="w-unit">per notch of the zoom</span></p>
         <div class="w-body">
           <h3>Zooming without the stutter</h3>
