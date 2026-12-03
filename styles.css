@@ -2794,3 +2794,12 @@ footer > p { margin: 0; color: #8c8376; font-size: 0.85rem; }
 .home-stats + .h-fold, .home-stats ~ .h-fold:first-of-type { margin-top: 10px; }
 .h-fold + .section:not(.h-fold) { border-top: 1px solid rgba(218, 179, 99, 0.16); padding-top: 34px; }
 .home-follow-line { text-align: center; color: #c2bfbc; margin: 34px 0 16px; }
+
+/* THE SKY, SMALLER (3 Dec, the owner: "reduce size on this"): the home
+   banner about two thirds of its old height, the name and the button in
+   step, so the game's own panel shows sooner. The picture still covers the
+   width, the knight and the temple kept in view. */
+.sky-banner { height: min(36vw, 46vh); min-height: 220px; background-position: center 38%; }
+.sky-banner .sky-title { padding-top: clamp(14px, 4vh, 40px); }
+.sky-banner h1 { font-size: clamp(2.2rem, 5.6vw, 4.4rem); }
+.sky-play { margin-top: 14px; }
