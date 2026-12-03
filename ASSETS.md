@@ -69,12 +69,12 @@ owner's study app (https://github.com/Tunacanman2EZ/Student-notes), and
 `images/resume/notesvault.webp` a still from it. They show the app and its
 lesson notes, and no art from the game.
 
-## The boss sheet on the resume page
+## The slime sheet on the resume page
 
-`images/resume/crowned.png` is the front view of Elusion's crowned boss
-(`art/enemy/boss2.png` in the game), drawn by Ahvassa, commissioned, rights
-assigned to Elusion Studios, shown at twice its size. All rights reserved, like
-the rest of `images/`.
+`images/resume/poisonslime.png` is the small poison slime's side-facing attack
+(from `art/enemy/slime2.png` in the game), drawn by Ahvassa, commissioned,
+rights assigned to Elusion Studios, shown at three times its size. All rights
+reserved, like the rest of `images/`.
 
 ## The Pong video on the resume page
 
