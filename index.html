@@ -84,8 +84,8 @@
       <p class="tagline">A top-down action RPG set beyond a mysterious portal: four classes,
         seven elemental bosses, and a fight that only gets harder the deeper you go.</p>
       <div class="cta-row">
-        <a class="btn primary" href="resume.html">See my portfolio</a>
-        <a class="btn ghost" href="https://github.com/Tunacanman2EZ/Elusion_RPG" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="btn primary" href="https://play.elusionrpg.com">Play in browser</a>
+        <a class="btn ghost" href="resume.html">See my portfolio</a>
       </div>
     </div>
 
@@ -179,42 +179,22 @@
     <li class="stat-tile"><span class="n">14,000+</span><span class="l">automated tests behind every fight</span></li>
   </ul>
 
-  <!-- ===== THE TEAM: the two of us, the way the game shows us - the owner's
-       crown and the co-owner's badge, in the owner's gold ===== -->
-  <section class="section wide">
-    <div class="section-head">
-      <p class="eyebrow">The team</p>
-      <h2>Two old friends, one world</h2>
-      <p>More than ten years of friendship, and the two names that wear gold in the game.</p>
-    </div>
-    <!-- No boxes (25 Nov, the owner: "improve the way this looks"): the two
-         of us side by side, a gold line between, each under the mark the
-         game gives us; the real name and the role right under the handle. -->
-    <div class="team-grid">
-      <div class="team-card">
-        <div class="team-mark"><img src="images/crown.png" alt="The owner's crown" width="78" height="45" /></div>
-        <h3 class="team-name">Tunacan</h3>
-        <p class="team-who">Robert A. Clear &middot; owner and creator</p>
-        <p>Built Elusion from zero coding experience: the code, the design and the server.</p>
-      </div>
-      <div class="team-card">
-        <div class="team-mark"><span class="team-badge">CO&#8209;OWNER</span></div>
-        <h3 class="team-name">AllMind</h3>
-        <p class="team-who">Charles E. Clemmey Jr. &middot; co-owner</p>
-        <p>A self-taught coder, five years in. He helped with Elusion's first push and built its first working
-          inventory. <a href="about.html">His story</a> &middot;
-          <a href="https://allmind.dev/" target="_blank" rel="noopener">allmind.dev</a></p>
-      </div>
-    </div>
-  </section>
 
+
+
+
+
+
+
+
+  <!-- THE HOME PAGE, FOLDED (3 Dec, the owner: "make home screen
+       collapsable and clean it up"): for players first - the world, the
+       minigames, the elements, the latest pushes, then the team - each
+       closed until clicked, its eyebrow, title and one line the way in.
+       Go deeper and the ending stay open. -->
   <!-- ===== FEATURES ===== -->
-  <section class="section wide">
-    <div class="section-head">
-      <p class="eyebrow">The game</p>
-      <h2>What's in the world</h2>
-      <p>More than a boss fight: a full run from town, through the portal, and back.</p>
-    </div>
+  <details class="section wide h-fold">
+    <summary class="section-head h-fold-head"><span class="eyebrow">The game</span><h2>What's in the world</h2><span class="h-tease">More than a boss fight: a full run from town, through the portal, and back.</span></summary>
     <div class="feature-grid">
       <div class="feature-card">
         <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l15.5 15.5M13 17l4-4M20 4L4.5 19.5M7 13l4 4"/></svg></span>
@@ -247,7 +227,7 @@
         <p>Every coin and item lives on the server, so a modified game gets nothing for it.</p>
       </div>
     </div>
-  </section>
+  </details>
 
   <!-- ===== MINIGAMES (4 Nov): the game's Minigames card, as a section -
        the eight games (six open, two in testing since 3 Dec's count), their tags as the card says them (OPEN, DAILY,
@@ -255,12 +235,8 @@
        Endless, the class it is built for for the rest (images/minigames/,
        their walk cut from the game's own sheets), and the healer's orb for
        Cut the Cloth, as the card has it (14 Nov). ===== -->
-  <section class="section wide" id="minigames">
-    <div class="section-head">
-      <p class="eyebrow">Minigames</p>
-      <h2>Eight ways to play between fights</h2>
-      <p>Press <strong>Minigames</strong> on the bar and pick one. Six are open to everyone; two are in testing.</p>
-    </div>
+  <details class="section wide h-fold" id="minigames">
+    <summary class="section-head h-fold-head"><span class="eyebrow">Minigames</span><h2>Eight ways to play between fights</h2><span class="h-tease">Press <strong>Minigames</strong> on the bar and pick one. Six are open to everyone; two are in testing.</span></summary>
     <div class="explore-grid three">
       <a class="explore-card" href="guide.html#endless">
         <span class="explore-art" aria-hidden="true"><img src="images/enemies/slime.gif" alt="" width="92" height="78" /></span>
@@ -335,21 +311,16 @@
         </span>
       </a>
     </div>
-  </section>
+  </details>
 
   <!-- ===== THE SEVEN ELEMENTS =====
        Not seven places: one Big Field, with a wing for each element's
        monsters round the Crossroads (0.94.0).
        The lore page's row, in the game's own element colours
        (src/shared/element.gd; dark lifted a shade to show on black). -->
-  <section class="section wide">
-    <div class="section-head">
-      <p class="eyebrow">The world</p>
-      <h2>Seven elements, gentlest to deepest</h2>
-      <p>Every monster past the portal belongs to one of seven elements, from light, the gentlest,
-        to dark, the deepest, each with its own wing of the Big Field. The deeper the element, the
-        better the gear, and every few hours the least-hunted land wakes, hitting harder and dropping more.</p>
-    </div>
+  <details class="section wide h-fold">
+    <summary class="section-head h-fold-head"><span class="eyebrow">The world</span><h2>Seven elements, gentlest to deepest</h2><span class="h-tease">Light is the gentlest, dark the deepest, and each has its own wing of the Big Field.</span></summary>
+    <p class="h-fold-lead">Every monster past the portal belongs to one of seven elements, from light, the gentlest, to dark, the deepest, each with its own wing of the Big Field. The deeper the element, the better the gear, and every few hours the least-hunted land wakes, hitting harder and dropping more.</p>
     <div class="home-lands">
       <div class="land-depth" aria-hidden="true"><span>Gentlest</span><span>Deepest</span></div>
       <ol class="land-row" aria-label="The seven elements, gentlest to deepest">
@@ -363,7 +334,56 @@
       </ol>
       <p class="home-lands-more"><a href="lore.html">The whole story is on the Lore page&nbsp;&rarr;</a></p>
     </div>
-  </section>
+  </details>
+
+  <!-- ===== THE LATEST PUSHES (24 Oct): the newest three of the owner's
+       log. The whole log is on updates.html - add a
+       push there first, then copy it here and drop the oldest of these.
+       Every row is signed under its version: <span class="update-by">Tunacan</span>
+       (25 Nov, the owner: every push is his). ===== -->
+  <details class="section wide h-fold">
+    <summary class="section-head h-fold-head"><span class="eyebrow">Owner log</span><h2>The latest pushes</h2><span class="h-tease">The road to launch, one build at a time. Now on v0.176.6.</span></summary>
+    <div class="updates updates-short">
+      <div class="update-row latest">
+        <div class="update-when"><time datetime="2026-12-02">Dec 2, 2026</time><span class="update-version">v0.176.6</span><span class="update-by">Tunacan</span></div>
+        <p>Pinball's bumpers freeze when a ball gets stuck on them. After three quick taps in a row, a bumper turns to ice (no kick, just a soft bounce) so the ball drops free, and it thaws two seconds later. The screen no longer dims while you play a minigame on the keys: after two minutes of only flipper keys, the game thought nobody was there. And the Forge's Start panel now shows only on the way in, not over the island after every run.</p>
+      </div>
+      <div class="update-row">
+        <div class="update-when"><time datetime="2026-12-02">Dec 2, 2026</time><span class="update-version">v0.176.5</span><span class="update-by">Tunacan</span></div>
+        <p>The tank gets health and mana back while walking again, like every other class. Its walk was still stopping regeneration, so it only recovered standing still. And in the Forge, holding interact at the anvil no longer opens the smith's crafting window over the forge.</p>
+      </div>
+      <div class="update-row">
+        <div class="update-when"><time datetime="2026-12-02">Dec 2, 2026</time><span class="update-version">v0.176.4</span><span class="update-by">Tunacan</span></div>
+        <p>The Endless's ladder asks before you leave. Stepping on it now puts up a card: "Leave the Endless?", and if your chest still holds loot it says so, since your next Go would empty it. Only its Leave button takes you up to town; Stay, or stepping off the ladder, keeps you in. And the arena's door says why it will not open: from inside the arena it only opens one way, and while it is locked it says so. And the Endless's Start panel now shows only on the way in. It no longer pops up over you and your chest after a fall. To go again, walk back through the door.</p>
+      </div>
+    </div>
+    <p class="updates-more"><a href="updates.html">Read every push in full&nbsp;&rarr;</a></p>
+  </details>
+
+  <!-- ===== THE TEAM: the two of us, the way the game shows us - the owner's
+       crown and the co-owner's badge, in the owner's gold ===== -->
+  <details class="section wide h-fold">
+    <summary class="section-head h-fold-head"><span class="eyebrow">The team</span><h2>Two old friends, one world</h2><span class="h-tease">More than ten years of friendship, and the two names that wear gold in the game.</span></summary>
+    <!-- No boxes (25 Nov, the owner: "improve the way this looks"): the two
+         of us side by side, a gold line between, each under the mark the
+         game gives us; the real name and the role right under the handle. -->
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-mark"><img src="images/crown.png" alt="The owner's crown" width="78" height="45" /></div>
+        <h3 class="team-name">Tunacan</h3>
+        <p class="team-who">Robert A. Clear &middot; owner and creator</p>
+        <p>Built Elusion from zero coding experience: the code, the design and the server.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-mark"><span class="team-badge">CO&#8209;OWNER</span></div>
+        <h3 class="team-name">AllMind</h3>
+        <p class="team-who">Charles E. Clemmey Jr. &middot; co-owner</p>
+        <p>A self-taught coder, five years in. He helped with Elusion's first push and built its first working
+          inventory. <a href="about.html">His story</a> &middot;
+          <a href="https://allmind.dev/" target="_blank" rel="noopener">allmind.dev</a></p>
+      </div>
+    </div>
+  </details>
 
   <!-- ===== GO DEEPER: the rest of the site, each with its own picture ===== -->
   <section class="section wide">
@@ -444,36 +464,10 @@
     </div>
   </section>
 
-  <!-- ===== THE LATEST PUSHES (24 Oct): the newest three of the owner's
-       log. The whole log is on updates.html - add a
-       push there first, then copy it here and drop the oldest of these.
-       Every row is signed under its version: <span class="update-by">Tunacan</span>
-       (25 Nov, the owner: every push is his). ===== -->
-  <section class="section wide">
-    <div class="section-head">
-      <p class="eyebrow">Owner log</p>
-      <h2>The latest pushes</h2>
-      <p>The road to launch, one build at a time. Now on v0.176.6.</p>
-    </div>
-    <div class="updates updates-short">
-      <div class="update-row latest">
-        <div class="update-when"><time datetime="2026-12-02">Dec 2, 2026</time><span class="update-version">v0.176.6</span><span class="update-by">Tunacan</span></div>
-        <p>Pinball's bumpers freeze when a ball gets stuck on them. After three quick taps in a row, a bumper turns to ice (no kick, just a soft bounce) so the ball drops free, and it thaws two seconds later. The screen no longer dims while you play a minigame on the keys: after two minutes of only flipper keys, the game thought nobody was there. And the Forge's Start panel now shows only on the way in, not over the island after every run.</p>
-      </div>
-      <div class="update-row">
-        <div class="update-when"><time datetime="2026-12-02">Dec 2, 2026</time><span class="update-version">v0.176.5</span><span class="update-by">Tunacan</span></div>
-        <p>The tank gets health and mana back while walking again, like every other class. Its walk was still stopping regeneration, so it only recovered standing still. And in the Forge, holding interact at the anvil no longer opens the smith's crafting window over the forge.</p>
-      </div>
-      <div class="update-row">
-        <div class="update-when"><time datetime="2026-12-02">Dec 2, 2026</time><span class="update-version">v0.176.4</span><span class="update-by">Tunacan</span></div>
-        <p>The Endless's ladder asks before you leave. Stepping on it now puts up a card: "Leave the Endless?", and if your chest still holds loot it says so, since your next Go would empty it. Only its Leave button takes you up to town; Stay, or stepping off the ladder, keeps you in. And the arena's door says why it will not open: from inside the arena it only opens one way, and while it is locked it says so. And the Endless's Start panel now shows only on the way in. It no longer pops up over you and your chest after a fall. To go again, walk back through the door.</p>
-      </div>
-    </div>
-    <p class="updates-more"><a href="updates.html">Read every push in full&nbsp;&rarr;</a></p>
-  </section>
-
-  <!-- ===== THE PORTAL IS OPEN ===== -->
-  <section class="section wide">
+  <!-- ===== THE ENDING (3 Dec, the owner: "clean it up"): the portal and
+       the community were two goodbyes; now one - play, then follow along,
+       then the thanks. ===== -->
+  <section class="section wide home-end">
     <div class="portal-cta">
       <img src="images/portal.gif" alt="" width="128" height="128" />
       <div class="t">
@@ -487,15 +481,7 @@
         <a class="btn ghost" href="lore.html">Read the lore</a>
       </div>
     </div>
-  </section>
-
-  <!-- ===== COMMUNITY ===== -->
-  <section class="section wide">
-    <div class="section-head">
-      <p class="eyebrow">Community</p>
-      <h2>Follow the journey</h2>
-      <p>Dev logs, updates, and the road to launch. Come say hi.</p>
-    </div>
+    <p class="home-follow-line">Follow the journey: dev logs, updates and the road to launch. Come say hi.</p>
     <!-- Each service's own icon, from its brand page, unchanged (25 Nov,
          the owner). Credited in ASSETS.md. Facebook removed 27 Nov. -->
     <div class="follow-grid-home">
@@ -518,6 +504,13 @@
     <p class="home-thanks">Thanks for being here. It genuinely means a lot. <span>Robert</span></p>
   </section>
 
+
+
+
+
+
+
+
   <footer>
     <!-- ONE FOOTER ON EVERY PAGE (3 Dec): the portfolio's ways in, the
          pages that are read once, and how to reach me. -->
@@ -532,6 +525,25 @@
     <p>© 2026 Elusion RPG &middot; ElusionRPG &middot; elusionrpg.com. All rights reserved.</p>
   </footer>
 
+  <script>
+    /* A link to a folded part (the guide's "Minigames", say) opens it
+       first, so it lands on words, not on a closed heading. */
+    (function () {
+      function openFor(hash) {
+        if (!hash || hash.length < 2) return;
+        var el = document.getElementById(decodeURIComponent(hash.slice(1)));
+        if (!el) return;
+        var d = el.closest("details");
+        while (d) { d.open = true; d = d.parentElement && d.parentElement.closest("details"); }
+      }
+      openFor(location.hash);
+      window.addEventListener("hashchange", function () { openFor(location.hash); });
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (a) openFor(a.getAttribute("href"));
+      });
+    })();
+  </script>
   <script src="script.js"></script>
   <script src="visits.js"></script>
 </body>

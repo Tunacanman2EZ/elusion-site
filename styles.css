@@ -2766,3 +2766,31 @@ footer > p { margin: 0; color: #8c8376; font-size: 0.85rem; }
   .resume-page .r-fold > .r-fold-body.r-right,
   .resume-page .r-fold-body > .r-right { margin-left: 0; }
 }
+
+/* THE HOME PAGE, FOLDED (3 Dec, the owner: "make home screen collapsable
+   and clean it up"): each middle section keeps its own head - the eyebrow,
+   the gold title and one line - as the way in, with a gold arrow under it;
+   closed until clicked, parted by a hairline. */
+.h-fold { border-top: 1px solid rgba(218, 179, 99, 0.16); padding-top: 26px; padding-bottom: 26px; }
+.h-fold > summary { list-style: none; cursor: pointer; margin-bottom: 0; }
+.h-fold > summary::-webkit-details-marker { display: none; }
+.h-fold > summary .eyebrow { display: block; }
+.h-fold > summary h2 { transition: color 0.15s ease; }
+.h-fold > summary .h-tease {
+  display: block; max-width: 640px; margin: 0 auto; color: #c2bfbc; line-height: 1.55;
+}
+.h-fold > summary::after {
+  content: ""; display: block; margin: 14px auto 0; width: 10px; height: 10px;
+  border-right: 2px solid #dab363; border-bottom: 2px solid #dab363; transform: rotate(45deg);
+}
+.h-fold[open] > summary { margin-bottom: 24px; }
+.h-fold[open] > summary::after { margin-top: 18px; transform: rotate(-135deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .h-fold > summary::after { transition: transform 0.15s ease; }
+}
+.h-fold > summary:hover h2 { color: #f0d08a; }
+.h-fold > summary:focus-visible { outline: 2px solid #dab363; outline-offset: 6px; border-radius: 10px; }
+.h-fold-lead { max-width: 680px; margin: 0 auto 20px; text-align: center; color: #c2bfbc; line-height: 1.6; }
+.home-stats + .h-fold, .home-stats ~ .h-fold:first-of-type { margin-top: 10px; }
+.h-fold + .section:not(.h-fold) { border-top: 1px solid rgba(218, 179, 99, 0.16); padding-top: 34px; }
+.home-follow-line { text-align: center; color: #c2bfbc; margin: 34px 0 16px; }
