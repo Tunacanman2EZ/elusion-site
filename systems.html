@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Systems design in Elusion • Elusion RPG</title>
+  <!-- SEARCH AND SHARING: what Google and link previews show. The canonical
+       address and the sitemap.xml entry are the same URL; test_seo.mjs
+       holds them together. -->
+  <meta name="description" content="How Robert Clear designed Elusion RPG's systems: a fair economy, combat that warns first, a difficulty curve you can check, and tuning with data." />
+  <link rel="canonical" href="https://elusionrpg.com/systems.html" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png" />
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+  <meta name="theme-color" content="#211c17" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Elusion RPG" />
+  <meta property="og:title" content="Systems design in Elusion • Elusion RPG" />
+  <meta property="og:description" content="How Robert Clear designed Elusion RPG's systems: a fair economy, combat that warns first, a difficulty curve you can check, and tuning with data." />
+  <meta property="og:url" content="https://elusionrpg.com/systems.html" />
+  <meta property="og:image" content="https://elusionrpg.com/images/social-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Elusion RPG: the Crowned Beholder standing in its crypt arena, beside the game's name" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <p class="visit-line" id="visit-line" hidden><span class="visit-count" id="visit-count"></span> <span id="visit-word">visits</span></p>
+
+  <nav class="main-nav">
+    <a href="index.html">Home</a>
+    <a href="guide.html">Guide</a>
+    <a href="lore.html">Lore</a>
+    <a href="updates.html">Updates</a>
+    <a href="contribute.html">Free to play</a>
+    <a href="join.html">Join the Team</a>
+    <a href="simulator.html">Boss Sim</a>
+    <a href="about.html">About</a>
+    <a href="work.html" class="active">Work</a>
+    <a href="https://play.elusionrpg.com">Play</a>
+  </nav>
+
+  <header class="sky-strip sky-signpost">
+    <div class="sky-title">
+      <h1>Systems design</h1>
+    </div>
+  </header>
+
+  <!-- THE SYSTEMS PAGE (3 Dec): from the talk on design portfolios the owner
+       watched - "need a systems design portfolio and a systems designer
+       page". Named for the work, not a job title (he is unsure of the
+       title). Every number here is from the game's code as of 0.176.6:
+       gameconstants.gd (the revive), gamedata.json (pet odds, the shop's 5%,
+       the trade tax), statuseffects.gd (the effects), bossenemy.gd
+       scale_for() (bosses), endlessrun.gd (the Endless's curve, the party,
+       the phone crowd), the class scripts' CLASS_SPEED. The two charts are
+       drawn by the script at the end from the tables under them, so each
+       number is written once. -->
+  <main class="work-page resume-page systems-page">
+
+    <section class="w-intro s-hero">
+      <p class="r-role">By Robert Clear, for Elusion RPG</p>
+      <p class="w-thesis">The rules and numbers behind a multiplayer RPG, each one checked in the game.</p>
+      <p class="w-lede">Elusion is my free multiplayer RPG. I designed how its economy works, how its fights stay
+        fair, how hard it gets and who it's for, then measured each one in play. Every section has a clip from the
+        game and the real numbers from its code.</p>
+      <div class="w-actions">
+        <a class="btn primary" href="https://play.elusionrpg.com"><svg class="r-ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Play Elusion</a>
+        <a class="btn ghost" href="resume.html">Back to my resume</a>
+      </div>
+    </section>
+
+    <nav class="r-jump" aria-label="On this page">
+      <a href="#economy">Economy</a>
+      <a href="#combat">Combat</a>
+      <a href="#difficulty">Difficulty</a>
+      <a href="#data">Tuning with data</a>
+      <a href="#players">Players</a>
+    </nav>
+
+    <!-- ECONOMY. The death screen clip is spending_lusions.mp4 (2 Dec);
+         4,800 is 80% of the 6,000 gold that character held. The Coffers
+         still is from the same recording; most of its numbers are the
+         owner's own testing (he is "1st of 7"), so the page says so and
+         charts none of them. -->
+    <section class="w-section w-split" aria-labelledby="economy">
+      <h2 id="economy" class="w-heading">Economy</h2>
+      <div class="w-prose">
+        <figure class="r-clip s-clip">
+          <video src="images/systems/revive.mp4" poster="images/systems/revive.webp" width="1024" height="502"
+                 controls muted loop playsinline preload="none" data-autoplay
+                 aria-label="Elusion's death screen: revive for 20 lusions or for gold, or return to character select. The player pays lusions and is back in town."></video>
+          <figcaption>The death screen: revive for 20 lusions, or for 4,800 gold (80% of the 6,000 this character
+            owns), or take the full death.</figcaption>
+        </figure>
+        <p>Elusion is free, with nothing to buy. Gold is earned, traded and spent. Lusions, the rare currency, are
+          earned in play, never sold, and shared by all of an account's characters.</p>
+        <ul class="r-design">
+          <li><strong>Death costs something, and you choose what.</strong> A full death takes your bag and everything
+            you wear; the bank is safe. A revive keeps it all. The gold revive is a share, not a price, so a death
+            stings the same at level 3 and at level 30.</li>
+          <li><strong>Gold leaves the world, and everyone can see it.</strong> Gold paid to revive is destroyed, not
+            moved. The shop buys at 5% of an item's worth, trades pay a 5% tax, and guilds cost gold to found. The
+            Kingdom's Coffers counts every coin taken out, and giving gold earns a title under your name.</li>
+          <li><strong>Rare means rare.</strong> A pet drops 1 in 1,296 from the weakest monsters and 1 in 27 from the
+            strongest. A pet you already own turns into 20 lusions: exactly one revive.</li>
+          <li><strong>No farming a run.</strong> The server can't see a run in the Endless, so it holds the kills a
+            game reports to what the run's schedule could have sent by then. A changed game can't fill its own
+            chest.</li>
+        </ul>
+
+        <figure class="s-flow">
+          <div class="s-flow-cols">
+            <div>
+              <h3>Comes in</h3>
+              <ul>
+                <li>Monsters<span>gold, gear and materials, rolled by the server</span></li>
+                <li>Minigames<span>gold, paid when you leave</span></li>
+                <li>Selling<span>the shop pays 5% of an item's worth</span></li>
+                <li class="s-lu">A pet you already own<span>20 lusions</span></li>
+              </ul>
+            </div>
+            <svg class="s-flow-arrow" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false"><path d="M6 14h14M14 7l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg>
+            <div>
+              <h3>Yours</h3>
+              <ul>
+                <li>Purse and bag<span>a full death takes them, and what you wear</span></li>
+                <li>Bank<span>no death can touch it</span></li>
+                <li class="s-lu">Lusions<span>shared by your characters, never sold</span></li>
+              </ul>
+            </div>
+            <svg class="s-flow-arrow" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false"><path d="M6 14h14M14 7l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg>
+            <div>
+              <h3>Leaves the world</h3>
+              <ul>
+                <li>Lost by the dead</li>
+                <li>Paid to cheat death<span>80% of all your gold</span></li>
+                <li class="s-lu">Revives<span>20 lusions each</span></li>
+                <li>Merchants</li>
+                <li>Guilds founded</li>
+                <li>Trade tax<span>5% of a trade</span></li>
+                <li>Gifts to the kingdom<span>for a title</span></li>
+              </ul>
+            </div>
+          </div>
+          <p class="s-key"><span><i class="s-key-gold"></i>Gold</span><span><i class="s-key-lu"></i>Lusions</span></p>
+          <figcaption>Where Elusion's two currencies come from, where they're kept, and every way they leave the
+            world.</figcaption>
+        </figure>
+
+        <figure class="s-proof">
+          <img src="images/systems/coffers.webp" width="520" height="574" loading="lazy"
+               alt="The Kingdom's Coffers in Elusion: 117K gold taken from the world for good, split into lost by the dead, paid to cheat death, spent with merchants, given as gifts, spent founding guilds and trade tax, with buttons to give 100, 1,000 or 10,000 gold" />
+          <figcaption>The Kingdom's Coffers, in the game: every coin taken out of the world, by where it went, and the
+            title your gifts have earned. Most of these numbers are from my own testing.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- COMBAT. Telegraphs in four kinds of game: the boss spikes clip (top),
+         the Healer's Run, the Watchtower and the Forge. The effects are
+         statuseffects.gd's own table; the boss rule is scale_for(). -->
+    <section class="w-section w-split" aria-labelledby="combat">
+      <h2 id="combat" class="w-heading">Combat</h2>
+      <div class="w-prose">
+        <figure class="r-clip s-clip">
+          <video src="images/systems/spikes.mp4" poster="images/systems/spikes.webp" width="1280" height="624"
+                 controls muted loop playsinline preload="none" data-autoplay
+                 aria-label="A boss fight in Elusion: red rings appear on the floor, then spikes rise from them"></video>
+          <figcaption>A boss's spikes: red rings mark the floor before they rise.</figcaption>
+        </figure>
+        <p>Two rules run through every fight: big attacks warn first, and every effect is a challenge you can
+          clear.</p>
+
+        <h3 class="s-sub">The same rule in three other games</h3>
+        <div class="r-games s-three">
+          <figure>
+            <video src="images/games/healersrun.mp4" poster="images/games/healersrun.webp" width="1000" height="716"
+                   controls muted loop playsinline preload="none" data-autoplay
+                   aria-label="The Healer's Run: rings mark where the Earth keeper's rocks will land"></video>
+            <figcaption><strong>The Healer's Run</strong> Rings show where the Earth keeper's rocks will land.</figcaption>
+          </figure>
+          <figure>
+            <video src="images/games/watchtower.mp4" poster="images/games/watchtower.webp" width="1280" height="710"
+                   controls muted loop playsinline preload="none" data-autoplay
+                   aria-label="The Watchtower: the sniper in the wall aims a red line at the paddle, then fires"></video>
+            <figcaption><strong>The Watchtower</strong> The sniper aims a red line at your paddle, then shoots.</figcaption>
+          </figure>
+          <figure>
+            <video src="images/games/forge.mp4" poster="images/games/forge.webp" width="1024" height="502"
+                   controls muted loop playsinline preload="none" data-autoplay
+                   aria-label="The Forge: a red wedge warns of the lava, then that slice of the island floods"></video>
+            <figcaption><strong>The Forge</strong> A red wedge, then that slice of the island floods with lava.</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="s-sub">Each land's effect, held to one rule: clearable</h3>
+        <table class="s-table">
+          <thead><tr><th scope="col">Land</th><th scope="col">Effect</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td>Ice</td><td>Chill</td><td>20% slower a hit, 40% at two; a third hit freezes you for a second</td></tr>
+            <tr><td>Fire</td><td>Burn</td><td>Damage over time; another hit refreshes it, never stacks it</td></tr>
+            <tr><td>Water</td><td>Soaked</td><td>Your defence halved</td></tr>
+            <tr><td>Wind</td><td>Shove</td><td>Knocked back along the hit</td></tr>
+            <tr><td>Earth</td><td>Root</td><td>Held where you stand, but you can still attack</td></tr>
+            <tr><td>Light</td><td>Dazzle</td><td>A flash, and the edges of the screen go dark</td></tr>
+            <tr><td>Dark</td><td>Wither</td><td>Healing halved and damage taken doubled, for 2 seconds</td></tr>
+          </tbody>
+        </table>
+        <p class="s-note">Nothing slows you more than 40%. Nothing can hold you twice in a row. Nothing lasts over 3
+          seconds.</p>
+
+        <ul class="r-design">
+          <li><strong>The server checks every hit.</strong> Each hit a game reports is weighed against what that
+            character can deal, so a changed game can't kill a boss faster or claim a kill it didn't make.</li>
+          <li><strong>Bosses scale with who is fighting them.</strong> A level-22 warrior killed the Light boss in
+            under ten seconds. Now each fighter counts 1, plus a fifth for every level above the boss's band (5 at
+            most), the boss takes the average, then 60% more health for each fighter after the first. That warrior
+            alone now faces 4.6 times the health. The final boss starts at 2.5 times. Someone joining raises a boss
+            mid-fight; someone leaving never lowers it.</li>
+        </ul>
+
+        <figure class="s-chart-fig">
+          <h3 class="s-sub">A boss's health, times its normal amount</h3>
+          <p class="s-legend"><span><i style="background:#b8913f"></i>Fighters at the boss's level</span><span><i style="background:#4f8fdc"></i>Fighters 10 levels above it</span></p>
+          <div class="s-chart" id="boss-chart" data-x="Players" role="img"
+               aria-label="Line chart: a boss's health multiplier for 1 to 8 players. At the boss's level it grows from 1 to 5.2; with fighters 10 levels above, from 3 to 15.6."></div>
+          <details class="s-data">
+            <summary>See the numbers</summary>
+            <table class="s-table s-num" id="boss-data">
+              <thead><tr><th scope="col">Players</th><th scope="col">At its level</th><th scope="col">10 levels above</th></tr></thead>
+              <tbody>
+            <tr><td>1</td><td>1.0</td><td>3.0</td></tr>
+            <tr><td>2</td><td>1.6</td><td>4.8</td></tr>
+            <tr><td>3</td><td>2.2</td><td>6.6</td></tr>
+            <tr><td>4</td><td>2.8</td><td>8.4</td></tr>
+            <tr><td>5</td><td>3.4</td><td>10.2</td></tr>
+            <tr><td>6</td><td>4.0</td><td>12.0</td></tr>
+            <tr><td>7</td><td>4.6</td><td>13.8</td></tr>
+            <tr><td>8</td><td>5.2</td><td>15.6</td></tr>
+              </tbody>
+            </table>
+          </details>
+          <figcaption>From the game's own rule, up to 8 players (it counts up to 16).</figcaption>
+        </figure>
+
+        <h3 class="s-sub">Bosses that change the fight</h3>
+        <div class="r-games s-two">
+          <figure>
+            <video src="images/systems/bosses2.mp4" poster="images/systems/bosses2.webp" width="1024" height="502"
+                   controls muted loop playsinline preload="none" data-autoplay
+                   aria-label="Two of Elusion's bosses fighting at once, each with its own element"></video>
+            <figcaption><strong>Two at once</strong> Two lands' bosses in one fight, their attacks mixed.</figcaption>
+          </figure>
+          <figure>
+            <video src="images/systems/bosses3.mp4" poster="images/systems/bosses3.webp" width="1024" height="500"
+                   controls muted loop playsinline preload="none" data-autoplay
+                   aria-label="Fire joins the fight: a third boss arrives"></video>
+            <figcaption><strong>Fire joins the fight</strong> A third boss arrives mid-fight.</figcaption>
+          </figure>
+          <figure>
+            <video src="images/systems/crowned.mp4" poster="images/systems/crowned.webp" width="1024" height="500"
+                   controls muted loop playsinline preload="none" data-autoplay
+                   aria-label="The Crowned, the final boss, in five crowns: water, light, fire, dark, then the crowns set free"></video>
+            <figcaption><strong>The Crowned</strong> The final boss wears each land's crown in turn.</figcaption>
+          </figure>
+          <figure>
+            <video src="images/systems/forgefinale.mp4" poster="images/systems/forgefinale.webp" width="1024" height="502"
+                   controls muted loop playsinline preload="none" data-autoplay
+                   aria-label="The Forge's finale: the volcano throws its heart and a giant rock lands on the island"></video>
+            <figcaption><strong>The Forge's finale</strong> The volcano throws its heart, and nowhere on the island is
+              safe.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIFFICULTY. endlessrun.gd: stage_crowd(), stage_health(),
+         stage_speed() (STAGE_SECONDS 60), elites_at(), elite_gap(),
+         ELITES_ALIVE, BOSS_EVERY, the party_*() table, wake_for(). The
+         walks are each class's CLASS_SPEED; a sprint is 1.5 times. -->
+    <section class="w-section w-split" aria-labelledby="difficulty">
+      <h2 id="difficulty" class="w-heading">Difficulty</h2>
+      <div class="w-prose">
+        <figure class="s-chart-fig s-first">
+          <h3 class="s-sub">The Endless, a stage a minute</h3>
+          <div class="s-multi" id="endless-chart" role="img"
+               aria-label="Three charts of the Endless over stages 1 to 20. The crowd grows from 60 to 5,000 at stage 18 and stops. A new slime's health grows 22% a stage, from 24 to 1,050. Slime speed grows from 56 to 170, passing the healer's walk at stage 16, the tank's at 19 and the mage's at 20, and never reaching the warrior's.">
+            <div class="s-panel"><h4>Slimes in the arena</h4><div class="s-plot" data-col="2"></div></div>
+            <div class="s-panel"><h4>A new slime's health</h4><div class="s-plot" data-col="3"></div></div>
+            <div class="s-panel"><h4>Slime speed, against each class's walk</h4><div class="s-plot" data-col="4"></div></div>
+          </div>
+          <details class="s-data">
+            <summary>See the numbers</summary>
+            <table class="s-table s-num" id="endless-data">
+              <thead><tr><th scope="col">Stage</th><th scope="col">Land</th><th scope="col">Slimes</th><th scope="col">Health</th><th scope="col">Speed</th></tr></thead>
+              <tbody>
+            <tr><td>1</td><td>Light</td><td>60</td><td>24</td><td>56</td></tr>
+            <tr><td>2</td><td>Wind</td><td>162</td><td>29</td><td>62</td></tr>
+            <tr><td>3</td><td>Water</td><td>288</td><td>36</td><td>68</td></tr>
+            <tr><td>4</td><td>Ice</td><td>438</td><td>44</td><td>74</td></tr>
+            <tr><td>5</td><td>Earth (boss)</td><td>612</td><td>53</td><td>80</td></tr>
+            <tr><td>6</td><td>Fire</td><td>810</td><td>65</td><td>86</td></tr>
+            <tr><td>7</td><td>Dark</td><td>1,032</td><td>79</td><td>92</td></tr>
+            <tr><td>8</td><td>Light</td><td>1,278</td><td>97</td><td>98</td></tr>
+            <tr><td>9</td><td>Wind</td><td>1,548</td><td>118</td><td>104</td></tr>
+            <tr><td>10</td><td>Water (boss)</td><td>1,842</td><td>144</td><td>110</td></tr>
+            <tr><td>11</td><td>Ice</td><td>2,160</td><td>175</td><td>116</td></tr>
+            <tr><td>12</td><td>Earth</td><td>2,502</td><td>214</td><td>122</td></tr>
+            <tr><td>13</td><td>Fire</td><td>2,868</td><td>261</td><td>128</td></tr>
+            <tr><td>14</td><td>Dark</td><td>3,258</td><td>318</td><td>134</td></tr>
+            <tr><td>15</td><td>Light (boss)</td><td>3,672</td><td>388</td><td>140</td></tr>
+            <tr><td>16</td><td>Wind</td><td>4,110</td><td>474</td><td>146</td></tr>
+            <tr><td>17</td><td>Water</td><td>4,572</td><td>578</td><td>152</td></tr>
+            <tr><td>18</td><td>Ice</td><td>5,000</td><td>705</td><td>158</td></tr>
+            <tr><td>19</td><td>Earth</td><td>5,000</td><td>860</td><td>164</td></tr>
+            <tr><td>20</td><td>Fire (boss)</td><td>5,000</td><td>1,050</td><td>170</td></tr>
+              </tbody>
+            </table>
+          </details>
+          <figcaption>One player, stages 1 to 20. Walks: healer 140, tank 160, mage 165, warrior 200.</figcaption>
+        </figure>
+        <p>The Endless is a horde that gets harder every minute. I wrote its curve as formulas so I can check it
+          against the game: the game's readout showed 4,572 slimes at stage 17 and 5,000 at stage 18, the same as the
+          formula.</p>
+        <ul class="r-design">
+          <li><strong>Three dials, not one.</strong> The crowd grows fast, then stops at 5,000. A slime's health rises
+            22% a stage, so it keeps climbing after that. Speed rises 6 a stage, up to 175.</li>
+          <li><strong>You can always run.</strong> Slimes catch the healer's walk from stage 16, the tank's from 19 and
+            the mage's from 20, but never the warrior's walk or anyone's sprint.</li>
+          <li><strong>Elites and bosses.</strong> Waves of elites come sooner each stage and grow (1 plus half the
+            stage), with at most 40 alive. Every fifth stage brings a land's boss.</li>
+          <li><strong>Each land feels different.</strong> The lands take turns, and a slime's touch carries its land's
+            effect: water soaks, ice chills, dark withers. In wind, paths of spikes rise across the floor and shove
+            you three times if you stay in them.</li>
+        </ul>
+
+        <figure class="r-clip s-clip">
+          <video src="images/systems/softfall.mp4" poster="images/systems/softfall.webp" width="1280" height="630"
+                 controls muted loop playsinline preload="none" data-autoplay
+                 aria-label="The Endless: the tank falls, wakes by the chest with an arrow saying grab your loot, and takes the loot"></video>
+          <figcaption>A fall in the Endless isn't a death. You wake by your chest on 1 health with everything kept,
+            and an arrow points to the loot you earned. In a party, the run goes on while anyone still fights.</figcaption>
+        </figure>
+
+        <h3 class="s-sub">Built for 1 to 4 players</h3>
+        <table class="s-table s-num">
+          <thead><tr><th scope="col">Players</th><th scope="col">Crowd</th><th scope="col">Slime health</th><th scope="col">Elites a wave</th><th scope="col">Boss health</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>&times;1</td><td>&times;1</td><td>+0</td><td>&times;1</td></tr>
+            <tr><td>2</td><td>&times;1.5</td><td>&times;1.2</td><td>+1</td><td>&times;1.75</td></tr>
+            <tr><td>3</td><td>&times;2</td><td>&times;1.4</td><td>+2</td><td>&times;2.5</td></tr>
+            <tr><td>4</td><td>&times;2.5</td><td>&times;1.6</td><td>+3</td><td>&times;3.25</td></tr>
+          </tbody>
+        </table>
+        <p class="s-note">Each game in a party draws the same slimes from one shared seed. Only hits are sent, never
+          where 5,000 slimes stand.</p>
+      </div>
+    </section>
+
+    <!-- TUNING WITH DATA. The readout screenshot is perf_5000.png (2 Dec,
+         stage 18, Ice). The meter and the fight log are 0.81.0-0.82.0; the
+         pinball probe is 0.176.6's; the load test is swarm.py's 128 bots;
+         the 8x numbers are CLAUDE.md's "A crowd waits its turn" (0.73.0),
+         measured in the container. -->
+    <section class="w-section w-split" aria-labelledby="data">
+      <h2 id="data" class="w-heading">Tuning with data</h2>
+      <div class="w-prose">
+        <figure class="s-shot">
+          <img src="images/systems/perf5000.webp" width="1180" height="600" loading="lazy"
+               alt="Elusion's performance readout during stage 18 of the Endless, with 5,000 slimes in the arena: 100 frames a second, 7 frames over 25 ms, and the cause of the worst frames" />
+          <figcaption>Stage 18, 5,000 slimes, 100 frames a second. Of 55,608 frames, 7 ran over 25 ms, and the readout
+            says why: 19 spike sets and 9 pools landing at once.</figcaption>
+        </figure>
+        <p>I don't tune by feel alone. I measure first, change one thing, and measure again.</p>
+        <ul class="r-design">
+          <li><strong>A readout built into the game.</strong> Frames over budget, with physics, scripts and drawing
+            timed apart, and the cause of the worst frame named.</li>
+          <li><strong>A damage meter and a fight log.</strong> Damage a second for each player, live. The last 10
+            fights are kept, and I compare up to three: on one clock, in a table of what changed, or player by
+            player, with each one's best 5 seconds, uptime and steadiness.</li>
+          <li><strong>Pinball, measured.</strong> Of 132 balls dropped round the bumpers, the worst rattled 11 kicks in
+            a row. Counting each bumper's hits: still 11. Counting each ball's taps and freezing the bumpers after
+            three: 4.</li>
+          <li><strong>A load test with 128 players.</strong> In one area on one processor core, the processor had room
+            to spare, but network data grew with the square of the crowd. Data became the limit I design around.</li>
+          <li><strong>Eight times the monsters.</strong> On a test machine, frames in the crypt hall went from 145 ms
+            to 7.5 ms once monsters stuck in a jam learned to wait their turn instead of pushing.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PLAYERS. The four class games, the phone crowd (PHONE_CROWD,
+         any_phone()), fewer clicks (0.93.3), the ladder card (0.176.4). -->
+    <section class="w-section w-split" aria-labelledby="players">
+      <h2 id="players" class="w-heading">Players</h2>
+      <div class="w-prose">
+        <figure class="r-clip s-clip">
+          <video src="images/systems/lessfriction.mp4" poster="images/systems/lessfriction.webp" width="1280" height="628"
+                 controls muted loop playsinline preload="none" data-autoplay
+                 aria-label="A double-click takes an item out of the bank, then a double-click in the bag sells an Iron Sword to the shop"></video>
+          <figcaption>Fewer clicks: a double-click takes an item out of the bank, and another sells one to the
+            shop.</figcaption>
+        </figure>
+        <p>I design for people who don't play like me.</p>
+        <ul class="r-design">
+          <li><strong>A game for each class.</strong> The healer dodges in a shooter, the mage holds a gate, the
+            warrior dives a dungeon of trade-offs, and the tank holds an island as it floods. Each plays to what its
+            class does.</li>
+          <li><strong>Risk you choose.</strong> The mage can claim a fallen star with three meteors and drop it when
+            the horde is thickest. The warrior's boons each cost something: Berserk deals 40% more and takes 20%
+            more.</li>
+          <li><strong>Phones get a fair fight.</strong> On a phone the Endless's crowd stops at 1,000. If anyone in a
+            party is on a phone, everyone plays at that size, since every game draws the same slimes.</li>
+          <li><strong>Fewer clicks.</strong> A double-click in the bag sends an item where it's needed: the shop, the
+            bank or a trade. Deposit with nothing typed banks everything. Withdraw never takes it all, because a stray
+            press would put the whole bank where a full death can take it.</li>
+          <li><strong>Mistakes forgiven.</strong> I walked up the Endless's ladder by accident with my loot still in
+            the chest. Now the ladder asks first, with buttons only, so the key you press at the chest beside it can't
+            say Leave.</li>
+        </ul>
+        <div class="r-games s-two">
+          <figure>
+            <video src="images/games/magesstand.mp4" poster="images/games/magesstand.webp" width="1280" height="716"
+                   controls muted loop playsinline preload="none" data-autoplay
+                   aria-label="The Mage's Stand: a star falls, three meteors claim it, and the mage drops it on the horde"></video>
+            <figcaption><strong>The Mage's Stand</strong> Claim the star, then pick the moment to drop it.</figcaption>
+          </figure>
+          <figure>
+            <video src="images/games/descent.mp4" poster="images/games/descent.webp" width="1280" height="686"
+                   controls muted loop playsinline preload="none" data-autoplay
+                   aria-label="The Descent: a room cleared, a choice of three boons, and the next room of the Shining Vault"></video>
+            <figcaption><strong>The Descent</strong> After each room, pick one of three boons.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="w-section w-split w-contact" aria-labelledby="s-talk">
+      <h2 id="s-talk" class="w-heading">Questions about a system?</h2>
+      <div class="w-prose">
+        <p><a class="w-mail" href="mailto:elusionrpg@gmail.com">elusionrpg@gmail.com</a></p>
+        <p class="r-updated">Or <a href="resume.html">go back to my resume</a> &middot; page last updated December
+          2026</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Elusion RPG &middot; ElusionRPG &middot; elusionrpg.com. All rights reserved. · <a href="built.html">How it's built</a> · <a href="privacy.html">Privacy</a></p>
+  </footer>
+
+  <script>
+    /* THE CHARTS, drawn from the tables under them (the numbers are written
+       once, in the page). One axis each; small multiples where the scales
+       differ; a crosshair and a tip on hover or tap; the tables are the view
+       for anyone without the picture. Gold #b8913f and blue #4f8fdc, checked
+       for colour-blind readers on this page's #211c17. */
+    (function () {
+      var NS = "http://www.w3.org/2000/svg";
+      var GOLD = "#b8913f", BLUE = "#4f8fdc", RULE = "#3b342c", INK = "#211c17";
+      function svgEl(tag, attrs, parent) {
+        var n = document.createElementNS(NS, tag);
+        for (var k in attrs) n.setAttribute(k, attrs[k]);
+        if (parent) parent.appendChild(n);
+        return n;
+      }
+      function num(text) { return Number(String(text).replace(/[^0-9.]/g, "")); }
+      function fmt(v) { return v >= 100 ? Math.round(v).toLocaleString("en-US") : String(v); }
+      function rows(id) {
+        return Array.prototype.map.call(document.querySelectorAll("#" + id + " tbody tr"), function (tr) {
+          return Array.prototype.map.call(tr.children, function (td) { return td.textContent.trim(); });
+        });
+      }
+
+      /* One plot: a line (or two) over x, with gridlines, ticks, labels and
+         a hover layer. Returns a handle the group uses to move the hover. */
+      function plot(box, o) {
+        box.textContent = "";
+        var W = Math.max(260, box.clientWidth), H = o.height;
+        var m = { l: 46, r: o.right || 14, t: 12, b: 26 };
+        var svg = svgEl("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, "aria-hidden": "true" }, box);
+        var n = o.x.length, iw = W - m.l - m.r, ih = H - m.t - m.b;
+        function X(i) { return m.l + (n === 1 ? 0 : iw * i / (n - 1)); }
+        function Y(v) { return m.t + ih - ih * v / o.yMax; }
+        o.yTicks.forEach(function (t) {
+          svgEl("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: t === 0 ? "#5c4832" : RULE, "stroke-width": 1 }, svg);
+          var tx = svgEl("text", { x: m.l - 8, y: Y(t) + 4, "text-anchor": "end", "class": "s-tick" }, svg);
+          tx.textContent = o.yFmt && t ? o.yFmt(t) : fmt(t);
+        });
+        o.x.forEach(function (xv, i) {
+          if (o.xTick && !o.xTick(xv)) return;
+          var tx = svgEl("text", { x: X(i), y: H - 8, "text-anchor": "middle", "class": "s-tick" }, svg);
+          tx.textContent = xv;
+        });
+        (o.refs || []).forEach(function (r) {
+          svgEl("line", { x1: m.l, x2: W - m.r, y1: Y(r.v), y2: Y(r.v), stroke: "#8c8376", "stroke-width": 1, "stroke-dasharray": "3 4" }, svg);
+          if (!r.text) return;
+          var tx = svgEl("text", { x: m.l + 8, y: Y(r.v) + (r.below ? 13 : -5), "class": "s-ref" }, svg);
+          tx.textContent = r.text;
+        });
+        o.series.forEach(function (s) {
+          var d = s.values.map(function (v, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); }).join("");
+          svgEl("path", { d: d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+          if (s.dots) s.values.forEach(function (v, i) {
+            svgEl("circle", { cx: X(i), cy: Y(v), r: 4, fill: s.color, stroke: INK, "stroke-width": 2 }, svg);
+          });
+        });
+        (o.marks || []).forEach(function (k) {
+          var s = o.series[k.s || 0], v = s.values[k.i];
+          svgEl("circle", { cx: X(k.i), cy: Y(v), r: 4, fill: s.color, stroke: INK, "stroke-width": 2 }, svg);
+          var tx = svgEl("text", { x: X(k.i) + (k.dx || 0), y: Y(v) + (k.dy || -10), "text-anchor": k.anchor || "middle", "class": "s-mark" }, svg);
+          tx.textContent = k.text;
+        });
+        var cross = svgEl("line", { y1: m.t, y2: m.t + ih, stroke: "#c8c0b4", "stroke-width": 1, visibility: "hidden" }, svg);
+        var dots = o.series.map(function (s) {
+          return svgEl("circle", { r: 5, fill: s.color, stroke: INK, "stroke-width": 2, visibility: "hidden" }, svg);
+        });
+        return {
+          svg: svg, X: X, n: n, m: m, W: W,
+          show: function (i) {
+            if (i < 0) { cross.setAttribute("visibility", "hidden"); dots.forEach(function (d) { d.setAttribute("visibility", "hidden"); }); return; }
+            cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("visibility", "visible");
+            dots.forEach(function (d, k) {
+              d.setAttribute("cx", X(i)); d.setAttribute("cy", Y(o.series[k].values[i])); d.setAttribute("visibility", "visible");
+            });
+          },
+          index: function (px) { return Math.max(0, Math.min(n - 1, Math.round((px - m.l) / (iw / (n - 1))))); }
+        };
+      }
+
+      /* Hover for a group of plots sharing one x: the crosshair on every
+         plot, one tip beside the pointer. */
+      function hover(wrap, plots, tipHtml) {
+        var old = wrap.querySelector(":scope > .s-tip");
+        if (old) old.remove();
+        var tip = document.createElement("div");
+        tip.className = "s-tip"; tip.hidden = true;
+        wrap.appendChild(tip);
+        plots.forEach(function (p) {
+          p.svg.addEventListener("pointermove", function (e) {
+            var r = p.svg.getBoundingClientRect(), i = p.index(e.clientX - r.left);
+            plots.forEach(function (q) { q.show(i); });
+            tip.innerHTML = tipHtml(i); tip.hidden = false;
+            var wr = wrap.getBoundingClientRect(), x = r.left - wr.left + p.X(i) + 14, y = e.clientY - wr.top - 20;
+            if (x + tip.offsetWidth > wr.width) x = r.left - wr.left + p.X(i) - tip.offsetWidth - 14;
+            tip.style.left = Math.max(0, x) + "px"; tip.style.top = Math.max(0, y) + "px";
+          });
+          p.svg.addEventListener("pointerleave", function () {
+            plots.forEach(function (q) { q.show(-1); }); tip.hidden = true;
+          });
+        });
+      }
+
+      function swatch(c) { return '<i style="background:' + c + '"></i>'; }
+
+      function drawEndless() {
+        var wrap = document.getElementById("endless-chart");
+        if (!wrap) return;
+        var r = rows("endless-data");
+        var stages = r.map(function (c) { return c[0]; });
+        var crowd = r.map(function (c) { return num(c[2]); });
+        var health = r.map(function (c) { return num(c[3]); });
+        var speed = r.map(function (c) { return num(c[4]); });
+        var every5 = function (s) { return s === "1" || Number(s) % 5 === 0; };
+        var boxes = wrap.querySelectorAll(".s-plot");
+        var plots = [
+          plot(boxes[0], { x: stages, height: 150, yMax: 5800, yTicks: [0, 2500, 5000], xTick: every5,
+            series: [{ values: crowd, color: GOLD }],
+            marks: [{ i: 17, text: "5,000 at stage 18", anchor: "end", dx: -8, dy: -8 }] }),
+          plot(boxes[1], { x: stages, height: 150, yMax: 1100, yTicks: [0, 500, 1000], xTick: every5,
+            series: [{ values: health, color: GOLD }],
+            marks: [{ i: 19, text: "1,050", anchor: "end", dx: -10, dy: -4 }] }),
+          plot(boxes[2], { x: stages, height: 170, yMax: 220, yTicks: [0, 100, 200], xTick: every5,
+            series: [{ values: speed, color: GOLD }],
+            refs: [{ v: 200, text: "Warrior 200" }, { v: 165, text: "Mage 165, tank 160" }, { v: 160, text: "" },
+                   { v: 140, text: "Healer 140", below: true }] })
+        ];
+        hover(wrap, plots, function (i) {
+          return "<b>Stage " + r[i][0] + "</b> &middot; " + r[i][1] + "<br>" +
+            r[i][2] + " slimes<br>" + r[i][3] + " health<br>speed " + r[i][4];
+        });
+      }
+
+      function drawBoss() {
+        var box = document.getElementById("boss-chart");
+        if (!box) return;
+        var r = rows("boss-data");
+        var p = plot(box, { x: r.map(function (c) { return c[0]; }), height: 220, yMax: 16, yTicks: [0, 4, 8, 12, 16],
+          yFmt: function (t) { return "×" + t; }, right: 56,
+          series: [{ values: r.map(function (c) { return num(c[1]); }), color: GOLD, dots: true },
+                   { values: r.map(function (c) { return num(c[2]); }), color: BLUE, dots: true }],
+          marks: [{ i: 7, s: 0, text: "×5.2", anchor: "start", dx: 10, dy: 4 },
+                  { i: 7, s: 1, text: "×15.6", anchor: "start", dx: 10, dy: 4 }] });
+        var wrap = box.parentNode;
+        hover(wrap, [p], function (i) {
+          return "<b>" + r[i][0] + (r[i][0] === "1" ? " player" : " players") + "</b><br>" +
+            swatch(GOLD) + "×" + r[i][1] + " at its level<br>" + swatch(BLUE) + "×" + r[i][2] + " 10 levels above";
+        });
+      }
+
+      function drawAll() { drawEndless(); drawBoss(); }
+      drawAll();
+      var last = window.innerWidth, timer = null;
+      window.addEventListener("resize", function () {
+        if (window.innerWidth === last) return;
+        last = window.innerWidth; clearTimeout(timer); timer = setTimeout(drawAll, 150);
+      });
+    })();
+  </script>
+  <!-- The clips play themselves while on screen (clips.js). -->
+  <script src="clips.js"></script>
+  <script src="script.js"></script>
+  <script src="visits.js"></script>
+</body>
+</html>

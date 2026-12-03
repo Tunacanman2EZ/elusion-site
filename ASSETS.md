@@ -20,7 +20,7 @@ social card.
 with rights assigned to Elusion Studios, plus original work by Robert Ashley
 Clear. The arena is built from the game's own floor and crypt art. Nothing on
 this site comes from the purchased Clockwork Raven pack, except what may show
-in the horde video on the resume page, below.
+in the recordings of the game on the resume and systems pages, below.
 
 It may **not** be used, copied, redistributed, or put into other projects -
 commercial or non-commercial - without written permission from Robert Ashley
@@ -51,16 +51,24 @@ its logos only with its permission, so it is a plain shape drawn in the page.
 Each name sits beside or under its icon (Discord asks for that). Don't put them anywhere
 else, into Elusion's own logo, or on merchandise.
 
-## The video on the resume page
+## Recordings of the game, on the resume and systems pages
 
-`images/resume/horde.mp4` is a recording of Elusion running: the horde filling
-to 10,000 slimes in the Endless's Testing Ground, recorded on the owner's PC.
-`images/resume/horde.webp` is a still from it, shown before it plays. They show
-the game's art as the game draws it, which can include tiles from the Clockwork
-Raven pack: art by Caio Carlos of Clockwork
-Raven Studios (https://www.clockworkravenstudios.com/), used in the game under
-their asset licence and credited in the game's `assetlicense.md`. They are
-pictures of the game, not the assets, and none of it is offered for reuse.
+These are recordings and screenshots of Elusion running, made by the owner on
+his PC, each `.webp` beside a video a still from it:
+
+- `images/resume/horde.mp4` and `images/resume/hero.mp4` (a crop of the same
+  kind of recording): the horde filling to 10,000 slimes in the Endless's
+  Testing Ground; `images/resume/bumpers.webp`, the pinball table's bumpers
+- `images/games/`: the minigames - the Healer's Run, the Mage's Stand, the
+  Descent, the Forge, the Beholder's Table, the Watchtower, the Windworn Map
+- `images/systems/`: boss fights, the Crowned, the Endless, the death screen,
+  the bank and the shop, the Kingdom's Coffers and the performance readout
+
+They show the game's art as the game draws it, which can include tiles and
+items from the Clockwork Raven pack: art by Caio Carlos of Clockwork Raven
+Studios (https://www.clockworkravenstudios.com/), used in the game under their
+asset licence and credited in the game's `assetlicense.md`. They are pictures
+of the game, not the assets, and none of it is offered for reuse.
 
 ## The Notes Vault video on the resume page
 

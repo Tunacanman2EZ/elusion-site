@@ -46,6 +46,9 @@ const REQUIRED = [
 	// Resume (26 Nov): the owner's portfolio on his own site, from the Work
 	// page's "Full portfolio & resume" - it used to open on claude.ai.
 	"resume.html",
+	// Systems design in Elusion (3 Dec): the design detail behind the resume -
+	// the economy, combat, the Endless's curve, tuning with data, players.
+	"systems.html",
 	// For AI assistants (13 Nov): what the game is called, every way it is
 	// written, and its pages - the owner: "ai has a hard time finding my website".
 	"llms.txt",
@@ -54,6 +57,8 @@ const REQUIRED = [
 	"styles.css",
 	"script.js",
 	"visits.js",
+	// The resume and systems pages' clips play while on screen (3 Dec).
+	"clips.js",
 	"contribute.js",
 	"contribute-data.js",
 	"join.js",
