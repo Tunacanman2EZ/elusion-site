@@ -7,7 +7,7 @@
   <!-- SEARCH AND SHARING: what Google and link previews show. The canonical
        address and the sitemap.xml entry are the same URL; test_seo.mjs
        holds them together. -->
-  <meta name="description" content="Seven Elusion RPG problems, measured and solved: a self-audit of its own API, a race condition, a red-team bot, and a horde of 10,000 slimes." />
+  <meta name="description" content="Eight Elusion RPG problems, measured and solved: a self-audit of its own API, a race condition, a red-team bot, a profiler and 10,000 slimes." />
   <link rel="canonical" href="https://elusionrpg.com/work.html" />
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png" />
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Elusion RPG" />
   <meta property="og:title" content="Case studies • Elusion RPG" />
-  <meta property="og:description" content="Seven Elusion RPG problems, measured and solved: a self-audit of its own API, a race condition, a red-team bot, and a horde of 10,000 slimes." />
+  <meta property="og:description" content="Eight Elusion RPG problems, measured and solved: a self-audit of its own API, a race condition, a red-team bot, a profiler and 10,000 slimes." />
   <meta property="og:url" content="https://elusionrpg.com/work.html" />
   <meta property="og:image" content="https://elusionrpg.com/images/social-card.png" />
   <meta property="og:image:width" content="1200" />
@@ -41,7 +41,7 @@
           <a href="resume.html">Resume<span>Who I am and what I've built</span></a>
           <a href="systems.html">Systems design<span>Economy, combat and difficulty</span></a>
           <a href="built.html">Backend<span>The server and its security</span></a>
-          <a href="work.html" class="active" aria-current="page">Case studies<span>Seven problems, measured and solved</span></a>
+          <a href="work.html" class="active" aria-current="page">Case studies<span>Eight problems, measured and solved</span></a>
       </div>
     </details>
     <a href="about.html">About me</a>
@@ -77,15 +77,16 @@
 
     <!-- CASE STUDIES (3 Dec): the write-ups and nothing else. The three
          server ones lead (from SECURITY_NOTES.md, test_concurrency.py and the
-         security bot's notes), then the game's. The thesis is the page's point. -->
+         security bot's notes), then the game's, the profiler first
+         (perfoverlay.gd, shaderwarm.gd 0.156.0, limitsweep.gd). The thesis is the page's point. -->
     <section class="w-intro">
-      <p class="w-thesis">Seven problems, measured and solved.</p>
+      <p class="w-thesis">Eight problems, measured and solved.</p>
       <p class="w-lede">Each one the same way: prove the problem first, change one thing, then prove the fix the
         same way.</p>
     </section>
 
     <!-- THE WRITE-UPS: each led by its result, in the game's own type. -->
-    <section class="w-section" aria-label="The seven case studies">
+    <section class="w-section" aria-label="The eight case studies">
 
       <article class="w-case">
         <p class="w-figure"><span class="w-num">26</span><span class="w-unit">findings from attacking my own API, 23 closed</span></p>
@@ -137,6 +138,28 @@
             wrong shape, one was refused for a different reason before it reached the check it meant to test, and one
             named a slot the server works out for itself. All three were fixed, and now each reopened finding turns
             its own attack red.</p>
+        </div>
+      </article>
+
+      <article class="w-case" id="profiler">
+        <p class="w-figure"><span class="w-num">3,243&nbsp;ms</span><span class="w-unit">a frozen frame on my phone, traced to its cause</span></p>
+        <div class="w-body">
+          <h3>A profiler that tells the truth</h3>
+          <p><strong>The problem.</strong> To fix a slow frame, you have to know what was in it. Godot's own numbers
+            couldn't say. A frame's clock stops at 100&nbsp;ms, so a 267&nbsp;ms freeze arrived as 100, and its timings
+            are the worst of the last second, set once a second, so a spike's own cost wasn't in them yet.</p>
+          <p><strong>What I did.</strong> I built a profiler into the game that times every frame with its own clock,
+            split into physics, scripts, drawing and waiting. It's tuned to how Elusion runs: it updates five times a
+            second so it doesn't slow what it measures, judges a phone against the phone's 30 frames a second, and
+            doesn't count a loading screen or a tab you left as slow. The game marks what it does, like a boss's
+            spikes rising, so a slow frame names its cause. And Find the limit adds monsters until a frame uses 80% of
+            its budget, for all 51 monsters, and writes down what each one costs.</p>
+          <p><strong>The result.</strong> A boss fight on my phone froze for 3,243&nbsp;ms, all of it waiting: the
+            graphics card, not the game's code. Measured on my test machine, the card was preparing each effect the
+            first time it was drawn, 4 to 7 times in the middle of every fight. Now every effect is drawn once, faint
+            and out of sight, as the first area loads: 58 before a fight and none during it, for every class and every
+            boss. A test fails if a new effect is left off the list. It even caught
+            itself: most of the 209 draw calls it showed were its own panel, so now it counts only the game's.</p>
         </div>
       </article>
 

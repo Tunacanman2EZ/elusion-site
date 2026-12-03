@@ -2649,3 +2649,8 @@ footer > p { margin: 0; color: #8c8376; font-size: 0.85rem; }
 .b-run-section .fold-body ul { padding-left: 1.2em; }
 .b-run-section .fold-body li { margin: 0 0 10px; }
 .b-run-section .fold-body li::marker { color: #dab363; }
+
+/* SYSTEMS PROSE LINKS (3 Dec): a link inside a fold reads in the gold, as
+   the backend page's folds do. */
+.s-fold .w-prose a { color: #dab363; text-underline-offset: 3px; }
+.s-fold .w-prose a:hover { color: #f0d08a; }

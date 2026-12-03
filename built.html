@@ -41,7 +41,7 @@
           <a href="resume.html">Resume<span>Who I am and what I've built</span></a>
           <a href="systems.html">Systems design<span>Economy, combat and difficulty</span></a>
           <a href="built.html" class="active" aria-current="page">Backend<span>The server and its security</span></a>
-          <a href="work.html">Case studies<span>Seven problems, measured and solved</span></a>
+          <a href="work.html">Case studies<span>Eight problems, measured and solved</span></a>
       </div>
     </details>
     <a href="about.html">About me</a>
@@ -403,7 +403,8 @@ check("a teleport-sized step is a jump: a strike, and written down",
     </section>
 
     <!-- RUNNING IT (3 Dec, from RUNBOOK.md, ARCHITECTURE.md "The guards",
-         LAUNCH_ONE_WAY_DOORS.md and SECURITY_NOTES.md E-24): what keeps the
+         LAUNCH_ONE_WAY_DOORS.md, SECURITY_NOTES.md E-24 and the game's
+         tools/ship.ps1 and deploy_web.ps1; never the server's address): what keeps the
          server safe after it ships. Closed to start; each a fold. -->
     <section class="section b-run-section">
       <div class="section-head">
@@ -411,6 +412,25 @@ check("a teleport-sized step is a jump: a strike, and written down",
         <h2>Kept safe after it ships</h2>
       </div>
       <div class="folds b-code-folds">
+
+        <details class="fold about-fold" id="shipping">
+          <summary><span class="eyebrow">Shipping</span><h2 class="fold-title">One command ships it all</h2><span class="b-tease">Four repositories, the server and the web build, in the right order, with the checks a person skips at midnight.</span></summary>
+          <div class="fold-body">
+            <p>It exists because of one night. On 17 October I thought everything was shipped, and it wasn't: three
+              versions sat uncommitted in all three repositories, the server ran an older API, and the web build was
+              a version behind. Nothing had failed. There were just too many steps done by hand, in an order I had to
+              remember.</p>
+            <p>Now one command does them in order: the API, then the server's update, then the art, the game, the
+              web build and this website. The API goes first so a new game never meets an old server. Before anything
+              is committed it shows the files and asks, and it refuses outright to commit a database, a file of
+              secrets, a key, a build, or anything over 50&nbsp;MB.</p>
+            <p>The web build goes up under a new name, so nothing half-copied is ever live. The server reports a
+              fingerprint of every file it already has, and only the files that changed travel: 14&nbsp;MB of a
+              52&nbsp;MB build on a recent run, where the 38&nbsp;MB engine alone used to take a quarter of an hour on
+              a slow line. Every file is checked against my PC before the swap, the old build stays beside the new
+              one, the page is asked to answer, and one command puts the old build back.</p>
+          </div>
+        </details>
 
         <details class="fold about-fold" id="backups">
           <summary><span class="eyebrow">Backups</span><h2 class="fold-title">A backup never restored is a rumour</h2><span class="b-tease">Every night's copy checks itself, and a drill proves one can be brought back.</span></summary>
