@@ -73,26 +73,34 @@
     <a href="work.html" aria-current="page">Case studies</a>
   </nav>
 
-  <main class="work-page">
+  <!-- CASE STUDIES (3 Dec, the owner: "upgrade /work also"): the Systems
+       design and Backend frame - each case closed until clicked, its result
+       at the left, its name in the game's type and one line of what happened
+       at the right - in two groups, the server's and the game's. Sources:
+       SECURITY_NOTES.md, test_concurrency.py, the security bot's notes, the
+       API's CLAUDE.md and swarm.py (the crowd of 128), then the game's:
+       perfoverlay.gd, shaderwarm.gd 0.156.0, limitsweep.gd, the horde, the
+       Big Field and the zoom. -->
+  <main class="work-page resume-page systems-page cases-page">
 
-    <!-- CASE STUDIES (3 Dec): the write-ups and nothing else. The three
-         server ones lead (from SECURITY_NOTES.md, test_concurrency.py and the
-         security bot's notes) and the crowd of 128 (API
-         CLAUDE.md, swarm.py), then the game's, the profiler first
-         (perfoverlay.gd, shaderwarm.gd 0.156.0, limitsweep.gd). The thesis is the page's point. -->
-    <section class="w-intro">
+    <section class="w-intro s-hero">
+      <p class="r-role">By Robert Clear, for Elusion RPG</p>
       <p class="w-thesis">Nine problems, measured and solved.</p>
       <p class="w-lede">Each one the same way: prove the problem first, change one thing, then prove the fix the
         same way.</p>
+      <div class="w-actions">
+        <a class="btn primary" href="https://play.elusionrpg.com"><svg class="r-ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Play Elusion</a>
+        <a class="btn ghost" href="resume.html">Back to my resume</a>
+      </div>
     </section>
 
-    <!-- THE WRITE-UPS: each led by its result, in the game's own type. -->
-    <section class="w-section" aria-label="The nine case studies">
-
-      <article class="w-case" id="audit">
-        <p class="w-figure"><span class="w-num">26</span><span class="w-unit">findings from attacking my own API, 23 closed</span></p>
-        <div class="w-body">
-          <h3>Attacking my own server</h3>
+    <div class="b-group">
+      <p class="b-group-name">On the server</p>
+      <p class="b-group-line">Attacks, races and load, each proven against a running server.</p>
+    </div>
+    <details class="w-section s-fold c-fold" id="audit">
+      <summary class="s-fold-head c-head"><span class="c-fig"><span class="w-num">26</span><span class="w-unit">findings from attacking my own API, 23 closed</span></span><h2 class="c-name">Attacking my own server</h2><span class="s-tease">I attacked my own API as a logged-in player running a modified game.</span></summary>
+      <div class="w-prose fold-body">
           <p><strong>The problem.</strong> Tests show a server does what it's asked. They don't show what a player
             can get away with. So I attacked my own API as a normal, logged-in player with a modified game.</p>
           <p><strong>What I did.</strong> The first try worked: one request put 99 ember swords, among the best
@@ -104,13 +112,11 @@
             player set their own gold, because no test attacked it head-on; now one does. And four fixes marked
             closed were quietly switched off in production with every test green; now a test checks each one is on,
             and the server says so when it starts if one isn't.</p>
-        </div>
-      </article>
-
-      <article class="w-case" id="race">
-        <p class="w-figure"><span class="w-num">99 of 676</span><span class="w-unit">XP saved from six kills sent at once, before the fix</span></p>
-        <div class="w-body">
-          <h3>Requests that arrive together</h3>
+      </div>
+    </details>
+    <details class="w-section s-fold c-fold" id="race">
+      <summary class="s-fold-head c-head"><span class="c-fig"><span class="w-num">99 of 676</span><span class="w-unit">XP saved from six kills sent at once, before the fix</span></span><h2 class="c-name">Requests that arrive together</h2><span class="s-tease">Two kills sent at once, and one kill's XP never arrived.</span></summary>
+      <div class="w-prose fold-body">
           <p><strong>The problem.</strong> Found by playing: one swing killed two monsters, the game reported both
             kills at once, and one kill's XP never arrived. Both requests read the character before either wrote it,
             so the second write replaced the first. Six kills sent together saved 99 of the 676 XP they promised, and
@@ -121,13 +127,11 @@
             luck.</p>
           <p><strong>The result.</strong> Every XP point is saved, a loot cell taken twice pays once, and a purse
             deposited twice at once is paid once and refused once. Take the lock out and four tests fail.</p>
-        </div>
-      </article>
-
-      <article class="w-case" id="redteam">
-        <p class="w-figure"><span class="w-num">3</span><span class="w-unit">attacks that could never have failed</span></p>
-        <div class="w-body">
-          <h3>A test that can't fail is worse than none</h3>
+      </div>
+    </details>
+    <details class="w-section s-fold c-fold" id="redteam">
+      <summary class="s-fold-head c-head"><span class="c-fig"><span class="w-num">3</span><span class="w-unit">attacks that could never have failed</span></span><h2 class="c-name">A test that can't fail is worse than none</h2><span class="s-tease">A bot that attacks the running server, tested by breaking the server.</span></summary>
+      <div class="w-prose fold-body">
           <p><strong>The problem.</strong> A security test that can't fail looks like coverage and protects nothing.
             I also wanted something that attacks the running server the way an outsider would, to catch a bad deploy
             that tests on the code can't see.</p>
@@ -139,13 +143,11 @@
             wrong shape, one was refused for a different reason before it reached the check it meant to test, and one
             named a slot the server works out for itself. All three were fixed, and now each reopened finding turns
             its own attack red.</p>
-        </div>
-      </article>
-
-      <article class="w-case" id="p99">
-        <p class="w-figure"><span class="w-num">457&thinsp;&rarr;&thinsp;104&nbsp;ms</span><span class="w-unit">the slowest 1 in 100 moves, with 128 players in one area</span></p>
-        <div class="w-body">
-          <h3>The slowest moves, not the average</h3>
+      </div>
+    </details>
+    <details class="w-section s-fold c-fold" id="p99">
+      <summary class="s-fold-head c-head"><span class="c-fig"><span class="w-num">457&thinsp;&rarr;&thinsp;104&nbsp;ms</span><span class="w-unit">the slowest 1 in 100 moves, with 128 players in one area</span></span><h2 class="c-name">The slowest moves, not the average</h2><span class="s-tease">A swarm of 128 players found moves that stuttered and leaders dropped.</span></summary>
+      <div class="w-prose fold-body">
           <p><strong>The problem.</strong> An average hides the moves that stutter. Other players are drawn
             200&nbsp;ms behind, so any move slower than that is a hitch someone sees, and the number to watch is the
             p99: the slowest 1 in 100. A bot swarm of 128 players fighting in one area, held to one processor core
@@ -160,13 +162,30 @@
             tick itself; requests are 6 to 9&nbsp;ms, on less than half the processor. At 256 players it's
             118&nbsp;ms, still under the 200 that would stutter, and the live server shows every route's p50, p95 and
             p99 on my Health tab.</p>
-        </div>
-      </article>
-
-      <article class="w-case" id="profiler">
-        <p class="w-figure"><span class="w-num">3,243&nbsp;ms</span><span class="w-unit">a frozen frame on my phone, traced to its cause</span></p>
-        <div class="w-body">
-          <h3>A profiler that tells the truth</h3>
+      </div>
+    </details>
+    <details class="w-section s-fold c-fold" id="heal">
+      <summary class="s-fold-head c-head"><span class="c-fig"><span class="w-num">504&thinsp;&rarr;&thinsp;52</span><span class="w-unit">a false heal, trimmed by the server</span></span><h2 class="c-name">A server that doesn't believe the game</h2><span class="s-tease">A bug of mine healed players, and the server caught it every time.</span></summary>
+      <div class="w-prose fold-body">
+          <p><strong>The problem.</strong> Anyone can edit their own copy of a game, so every number the game
+            reports could be a lie, even its health. Then the liar was me: in September a bug of my own made the
+            game heal characters on the player's machine instead of asking the server.</p>
+          <p><strong>What I did.</strong> Health is one of the numbers the server checks rather than takes on trust.
+            It works out what regeneration could honestly have given since the last report, and a heal past that is
+            trimmed back, with a line in the log saying so. Everything else the server keeps for itself is on the
+            <a href="built.html">Backend</a> page.</p>
+          <p><strong>The result.</strong> The server caught my bug every time, trimming 504 health back to 52,
+            until I read the log and fixed the game. That's the point of the rule: it doesn't care whether the lie
+            comes from a cheater or from me.</p>
+      </div>
+    </details>
+    <div class="b-group">
+      <p class="b-group-name">In the game</p>
+      <p class="b-group-line">Frames, crowds and loading, each timed before and after.</p>
+    </div>
+    <details class="w-section s-fold c-fold" id="profiler">
+      <summary class="s-fold-head c-head"><span class="c-fig"><span class="w-num">3,243&nbsp;ms</span><span class="w-unit">a frozen frame on my phone, traced to its cause</span></span><h2 class="c-name">A profiler that tells the truth</h2><span class="s-tease">Godot couldn't say what was in a slow frame, so I built a profiler that can.</span></summary>
+      <div class="w-prose fold-body">
           <p><strong>The problem.</strong> To fix a slow frame, you have to know what was in it. Godot's own numbers
             couldn't say. A frame's clock stops at 100&nbsp;ms, so a 267&nbsp;ms freeze arrived as 100, and its timings
             are the worst of the last second, set once a second, so a spike's own cost wasn't in them yet.</p>
@@ -182,13 +201,11 @@
             and out of sight, as the first area loads: 58 before a fight and none during it, for every class and every
             boss. A test fails if a new effect is left off the list. It even caught
             itself: most of the 209 draw calls it showed were its own panel, so now it counts only the game's.</p>
-        </div>
-      </article>
-
-      <article class="w-case" id="horde">
-        <p class="w-figure"><span class="w-num">10,000</span><span class="w-unit">slimes in one horde</span></p>
-        <div class="w-body">
-          <h3>A horde of thousands, for a party of four</h3>
+      </div>
+    </details>
+    <details class="w-section s-fold c-fold" id="horde">
+      <summary class="s-fold-head c-head"><span class="c-fig"><span class="w-num">10,000</span><span class="w-unit">slimes in one horde</span></span><h2 class="c-name">A horde of thousands, for a party of four</h2><span class="s-tease">Thousands of slimes on a phone, for four players at once.</span></summary>
+      <div class="w-prose fold-body">
           <p><strong>The problem.</strong> The Endless is a survival minigame where the crowd keeps growing. As
             ordinary monsters, each one an object with its own physics, a few hundred is already heavy, and I wanted
             thousands, on a phone, for four players at once.</p>
@@ -198,30 +215,11 @@
             from a shared seed, so no slime's position is ever sent over the network.</p>
           <p><strong>The result.</strong> The Testing Ground holds 10,000. A step of 3,000 takes under 7&nbsp;ms on my
             test machine, and phones keep the crowd at 1,000.</p>
-        </div>
-      </article>
-
-      <article class="w-case" id="heal">
-        <p class="w-figure"><span class="w-num">504&thinsp;&rarr;&thinsp;52</span><span class="w-unit">a false heal, trimmed by the server</span></p>
-        <div class="w-body">
-          <h3>A server that doesn't believe the game</h3>
-          <p><strong>The problem.</strong> Anyone can edit their own copy of a game, so every number the game
-            reports could be a lie, even its health. Then the liar was me: in September a bug of my own made the
-            game heal characters on the player's machine instead of asking the server.</p>
-          <p><strong>What I did.</strong> Health is one of the numbers the server checks rather than takes on trust.
-            It works out what regeneration could honestly have given since the last report, and a heal past that is
-            trimmed back, with a line in the log saying so. Everything else the server keeps for itself is on the
-            <a href="built.html">Backend</a> page.</p>
-          <p><strong>The result.</strong> The server caught my bug every time, trimming 504 health back to 52,
-            until I read the log and fixed the game. That's the point of the rule: it doesn't care whether the lie
-            comes from a cheater or from me.</p>
-        </div>
-      </article>
-
-      <article class="w-case" id="bigfield">
-        <p class="w-figure"><span class="w-num">170&nbsp;ms</span><span class="w-unit">faster into the biggest area</span></p>
-        <div class="w-body">
-          <h3>The Big Field, faster to arrive and to leave</h3>
+      </div>
+    </details>
+    <details class="w-section s-fold c-fold" id="bigfield">
+      <summary class="s-fold-head c-head"><span class="c-fig"><span class="w-num">170&nbsp;ms</span><span class="w-unit">faster into the biggest area</span></span><h2 class="c-name">The Big Field, faster to arrive and to leave</h2><span class="s-tease">The largest map, timed part by part before anything changed.</span></summary>
+      <div class="w-prose fold-body">
           <p><strong>The problem.</strong> The Big Field is the largest map: 4,555 wall pieces, each a small scene
             of four or five objects, and a floor of 136,000 tiles that was being kept twice.</p>
           <p><strong>What I did.</strong> I timed arriving and leaving part by part before changing anything. The
@@ -229,29 +227,26 @@
             about 4,600, and the floor is now kept once, with the map's picture made ahead of time.</p>
           <p><strong>The result.</strong> About 170&nbsp;ms faster to arrive and 150&nbsp;ms faster to leave on my test
             machine, and nothing looks different: the floor and the map match the old ones to the pixel.</p>
-        </div>
-      </article>
-
-      <article class="w-case" id="zoom">
-        <p class="w-figure"><span class="w-num">17&thinsp;&rarr;&thinsp;0.8&nbsp;ms</span><span class="w-unit">per notch of the zoom</span></p>
-        <div class="w-body">
-          <h3>Zooming without the stutter</h3>
+      </div>
+    </details>
+    <details class="w-section s-fold c-fold" id="zoom">
+      <summary class="s-fold-head c-head"><span class="c-fig"><span class="w-num">17&thinsp;&rarr;&thinsp;0.8&nbsp;ms</span><span class="w-unit">per notch of the zoom</span></span><h2 class="c-name">Zooming without the stutter</h2><span class="s-tease">Every notch of the wheel searched 16,700 objects for one camera.</span></summary>
+      <div class="w-prose fold-body">
           <p><strong>The problem.</strong> Zooming in and out felt heavy. Each notch of the mouse wheel took up to
             17&nbsp;ms in the Big Field, a stutter you could feel.</p>
           <p><strong>What I did.</strong> I measured it first: almost all of that time was the game searching all
             16,700 objects in the map to find its one camera. Now it remembers each camera as it appears.</p>
           <p><strong>The result.</strong> 0.3 to 0.8&nbsp;ms a notch, most of it saving the setting, and a test makes
             sure the search can't come back.</p>
-        </div>
-      </article>
-    </section>
+      </div>
+    </details>
 
-
-    <!-- CONTACT -->
     <section class="w-section w-split w-contact" aria-labelledby="w-talk">
       <h2 id="w-talk" class="w-heading">Want to talk?</h2>
       <div class="w-prose">
         <p><a class="w-mail" href="mailto:elusionrpg@gmail.com">elusionrpg@gmail.com</a></p>
+        <p class="r-updated">Or <a href="resume.html">go back to my resume</a> &middot; page last updated December
+          2026</p>
       </div>
     </section>
 
@@ -271,6 +266,25 @@
     <p>© 2026 Elusion RPG &middot; ElusionRPG &middot; elusionrpg.com. All rights reserved.</p>
   </footer>
 
+  <script>
+    /* A link to a case (from the other pages) opens it first, so it lands on
+       words, not on a closed heading. */
+    (function () {
+      function openFor(hash) {
+        if (!hash || hash.length < 2) return;
+        var el = document.getElementById(decodeURIComponent(hash.slice(1)));
+        if (!el) return;
+        var d = el.closest("details");
+        while (d) { d.open = true; d = d.parentElement && d.parentElement.closest("details"); }
+      }
+      openFor(location.hash);
+      window.addEventListener("hashchange", function () { openFor(location.hash); });
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (a) openFor(a.getAttribute("href"));
+      });
+    })();
+  </script>
   <script src="script.js"></script>
   <script src="visits.js"></script>
 </body>

@@ -2682,3 +2682,36 @@ footer > p { margin: 0; color: #8c8376; font-size: 0.85rem; }
 .backend-page .fold-body li::marker { color: var(--w-gold); }
 .backend-page .about-story p, .backend-page .about-next p { margin: 0; }
 .backend-page .w-contact .btn { margin-top: 4px; }
+
+/* CASE STUDIES, LIKE SYSTEMS DESIGN (3 Dec, the owner: "upgrade /work
+   also"): each case a fold, its result at the left in gold, its name in
+   the game's type and one line of what happened at the right; closed
+   until clicked, in two groups named in gold as on the Backend page. */
+.cases-page .s-fold > .w-prose.fold-body { padding: 0; color: var(--w-text); line-height: 1.7; }
+.cases-page .b-group { padding: 56px 0 18px; }
+.cases-page .w-intro + .b-group { padding-top: 12px; }
+.cases-page .b-group-name {
+  margin: 0; color: var(--w-gold);
+  font-family: "Pixelify Sans", -apple-system, "Segoe UI", sans-serif; font-size: 1.2rem; letter-spacing: 0.02em;
+}
+.cases-page .b-group-line { margin: 6px 0 0; color: var(--w-muted); font-size: 0.98rem; line-height: 1.5; }
+.cases-page .c-head { grid-template-rows: auto 1fr; row-gap: 10px; align-items: start; }
+.cases-page .c-fig { grid-column: 1; grid-row: 1 / span 2; }
+.cases-page .c-fig .w-unit { margin-top: 8px; }
+.cases-page .c-name {
+  grid-column: 2; grid-row: 1; margin: 2px 0 0; color: var(--w-head);
+  font-family: "Pixelify Sans", -apple-system, "Segoe UI", sans-serif;
+  font-weight: 500; font-size: 1.45rem; line-height: 1.25; letter-spacing: 0.01em;
+}
+.cases-page .c-head .s-tease { grid-column: 2; grid-row: 2; }
+.cases-page .c-fold[open] .s-tease { display: none; }
+.cases-page .s-fold-head:hover .c-name { color: var(--w-gold); }
+.cases-page .s-fold-head::after { top: 22px; transform: rotate(45deg); }
+.cases-page .s-fold[open] > .s-fold-head::after { transform: translateY(40%) rotate(-135deg); }
+.cases-page .c-fold > .w-prose { margin-top: 16px; }
+.cases-page .w-case { scroll-margin-top: 16px; }
+@media (max-width: 760px) {
+  .cases-page .c-head { grid-template-columns: 1fr; }
+  .cases-page .c-fig, .cases-page .c-name, .cases-page .c-head .s-tease { grid-column: 1; grid-row: auto; }
+  .cases-page .c-fig .w-num { font-size: 1.9rem; }
+}
