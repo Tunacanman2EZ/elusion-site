@@ -74,41 +74,39 @@
     <a href="work.html">Case studies</a>
   </nav>
 
-  <div class="page-wrapper">
+  <!-- THE BACKEND PAGE (3 Dec, the owner: "make backend pretty like system
+       design also"): the Systems design page's frame - a heading at the left
+       in the game's type, one line of what each part holds, every part
+       closed until clicked - in three groups: how it works, in code, and
+       running it. -->
+  <main class="work-page resume-page systems-page backend-page">
 
-    <section class="hero about-hero">
-      <div class="hero-text">
-        <p class="tagline">A game on your machine, a server that doesn't believe it.</p>
-        <p class="sub">Two programs: the <strong>game</strong>, made in Godot, on your PC, phone or browser, and the
-          <strong>server</strong>, which keeps everything worth having. Here is how they fit, and why a player who
-          edits their copy of the game gets nothing for it.</p>
-        <div class="cta-row">
-          <a class="btn primary" href="https://github.com/Tunacanman2EZ/Elusion_RPG" target="_blank" rel="noopener">The game on GitHub</a>
-          <a class="btn ghost" href="work.html">Case studies</a>
-        </div>
+    <section class="w-intro s-hero">
+      <p class="r-role">By Robert Clear, for Elusion RPG</p>
+      <p class="w-thesis">A game on your machine, a server that doesn't believe it.</p>
+      <p class="w-lede">Two programs: the game, made in Godot, on your PC, phone or browser, and the server,
+        which keeps everything worth having. Here is how they fit, and why a player who edits their copy of the
+        game gets nothing for it.</p>
+      <div class="w-actions">
+        <a class="btn primary" href="https://github.com/Tunacanman2EZ/Elusion_RPG" target="_blank" rel="noopener">The game on GitHub</a>
+        <a class="btn ghost" href="work.html">Case studies</a>
       </div>
-
-      <div class="game-screen stats-screen">
-        <div class="stat-tiles">
-          <div class="stat-tile"><div class="n">14,000+</div><div class="l">automated checks</div></div>
-          <div class="stat-tile"><div class="n">39</div><div class="l">server areas</div></div>
-          <div class="stat-tile"><div class="n">26</div><div class="l">audit findings</div></div>
-          <div class="stat-tile"><div class="n">1</div><div class="l">small server</div></div>
-        </div>
-        <div class="playbar">
-          <span><span class="dot"></span>Measured, not guessed</span>
-          <span class="playbar-quiet">Dec 2026</span>
-        </div>
-      </div>
+      <dl class="w-facts">
+        <div><dt>Automated checks</dt><dd>14,000+</dd></div>
+        <div><dt>Server areas</dt><dd>39</dd></div>
+        <div><dt>Audit findings</dt><dd>26</dd></div>
+        <div><dt>Runs on</dt><dd>1 small server</dd></div>
+      </dl>
     </section>
 
-    <!-- ===== THE PIECES ===== -->
-    <section class="section">
-      <div class="section-head">
-        <p class="eyebrow">The pieces</p>
-        <h2>What runs where</h2>
-        <p>Six parts, most of them on one small rented server. Each has one job.</p>
-      </div>
+    <div class="b-group">
+      <p class="b-group-name">How it works</p>
+      <p class="b-group-line">The pieces, one fight through them, and what keeps it honest.</p>
+    </div>
+
+    <details class="w-section s-fold b-wide" id="runs">
+      <summary class="s-fold-head"><h2 class="w-heading">Architecture</h2><span class="s-tease">Six parts, most of them on one small rented server. Each has one job.</span></summary>
+      <div class="w-prose fold-body">
       <!-- WHAT RUNS WHERE, as a drawing (3 Dec, the owner: "make this into a
            graph"): shapes drawn in code, one wide and one tall for phones. -->
       <figure class="bw-map">
@@ -194,14 +192,12 @@
 </svg>
         <figcaption>Everything reaches the server through Caddy at one address. The API keeps the rules, the presence server keeps the live world, and both share one database. The website lives on Netlify, apart from the game&#x27;s server.</figcaption>
       </figure>
-    </section>
-
-    <!-- ===== HOW THEY TALK ===== -->
-    <section class="section">
-      <div class="section-head">
-        <p class="eyebrow">How they talk</p>
-        <h2>One fight, end to end</h2>
       </div>
+    </details>
+
+    <details class="w-section s-fold" id="fight">
+      <summary class="s-fold-head"><h2 class="w-heading">One fight</h2><span class="s-tease">From signing in to picking up loot: what the server checks at each step.</span></summary>
+      <div class="w-prose fold-body">
       <ol class="built-flow">
         <li><strong>You sign in.</strong> The server gives you a session it keeps itself: log out, get banned or
           sign in somewhere else, and it's gone.</li>
@@ -214,17 +210,15 @@
         <li><strong>You pick up the loot.</strong> Items move by requests the server carries out. Your game never
           writes its own bag.</li>
       </ol>
-    </section>
+      </div>
+    </details>
 
-    <!-- ===== THE SECURITY MODEL, a part each, folded like the About page
-         (3 Dec, the owner: "when you click on them it opens"): the first open. ===== -->
-    <div class="about-chapters folds">
-
-      <details class="fold about-fold" id="hostile" open>
-        <summary><span class="eyebrow">Security</span><h2 class="fold-title">The player's machine is hostile</h2></summary>
-        <div class="about-main fold-body">
-          <p>The whole server is built on that sentence. The attacker I plan for is a <strong>real player, logged
-            in properly, running a modified copy of the game</strong>. Anything the game works out, they can fake.
+    <details class="w-section s-fold" id="hostile">
+      <summary class="s-fold-head"><h2 class="w-heading">Security</h2><span class="s-tease">The player's machine is hostile, so the server keeps everything worth having.</span></summary>
+      <div class="w-prose fold-body">
+          <p><strong>The player's machine is hostile</strong>: the whole server is built on that sentence. The
+            attacker I plan for is a <strong>real player, logged in properly, running a modified copy of the
+            game</strong>. Anything the game works out, they can fake.
             So the question is always: <strong>how much can a real player lie to the server?</strong></p>
           <div class="about-story">
             <p class="eyebrow">What the server keeps for itself</p>
@@ -234,12 +228,13 @@
               anyone the owner. And a login is bound to the copy of the game that made it, so the same token from
               anywhere else is treated as stolen and every session on the account ends.</p>
           </div>
-        </div>
-      </details>
+        
+      </div>
+    </details>
 
-      <details class="fold about-fold">
-        <summary><span class="eyebrow">Proof</span><h2 class="fold-title">Every rule names its test</h2></summary>
-        <div class="about-main fold-body">
+    <details class="w-section s-fold" id="proof">
+      <summary class="s-fold-head"><h2 class="w-heading">Proof</h2><span class="s-tease">Every rule names its test, and 14,000 checks run on every push.</span></summary>
+      <div class="w-prose fold-body">
           <p>The server's security page lists <strong>50+ rules</strong> (a ban ends every session at
             once, two requests sent together can't both spend the same gold) and each one names the checks
             that prove it. A separate test fails if any named check doesn't exist, so the page and the tests can't
@@ -250,24 +245,26 @@
             a <a href="work.html#redteam"><strong>red-team bot</strong></a> that attacks a running server to prove
             money, items and stats can't be forged; and a <a href="work.html#audit"><strong>self-audit</strong></a>
             of my own API: 26 findings, 23 closed.</p>
-        </div>
-      </details>
+        
+      </div>
+    </details>
 
-      <details class="fold about-fold">
-        <summary><span class="eyebrow">Honest limits</span><h2 class="fold-title">What isn't solved yet</h2></summary>
-        <div class="about-main fold-body">
+    <details class="w-section s-fold" id="limits">
+      <summary class="s-fold-head"><h2 class="w-heading">Honest limits</h2><span class="s-tease">What isn't solved yet, named in the open.</span></summary>
+      <div class="w-prose fold-body">
           <p>The security page also lists what is still open. Two examples: an area's monsters are run by one
             player's game. The server holds every move to a monster's top speed and the map, and a game that breaks
             that loses the monsters to the next player, but inside those limits a modified game can still move
             them oddly. It can't touch anyone's health, bag or gold. And a minigame is played on your machine, so a
             modified game can claim a better run, but only as good as the time allows, and never past one
             day's gold allowance. The full fix for both is the same: the server running more of the game itself.</p>
-        </div>
-      </details>
+        
+      </div>
+    </details>
 
-      <details class="fold about-fold">
-        <summary><span class="eyebrow">Limits, measured</span><h2 class="fold-title">What one small server holds</h2></summary>
-        <div class="about-main fold-body">
+    <details class="w-section s-fold" id="load">
+      <summary class="s-fold-head"><h2 class="w-heading">Under load</h2><span class="s-tease">What one small server holds, measured with a swarm of bots.</span></summary>
+      <div class="w-prose fold-body">
           <p>I measure instead of guessing. A bot swarm plays against a test copy of the server: <strong>128
             players fighting in one area</strong> used about an eighth of one processor core, and 256 about a
             quarter. The real limit is the network, which grows with the square of a crowd, so each game is only
@@ -281,25 +278,22 @@
             <p>The live world can move to its own machine the day one isn't enough, and the server will run more of
               each fight itself.</p>
           </div>
-        </div>
-      </details>
-    </div>
+        
+      </div>
+    </details>
 
     <!-- IN CODE (3 Dec, the owner: "add backend on my portfolio ... make
          collapsable also do one for my gold and ledger"): real lines from
          the API, trimmed where "# ..." says, from the commit that shipped
-         them, so the links never drift. Gold open to start. -->
-    <section class="section b-code-section">
-      <div class="section-head">
-        <p class="eyebrow">In code</p>
-        <h2>Two rules, start to finish</h2>
-        <p>Real lines from the server, each with the test that proves it.</p>
-      </div>
-      <div class="folds b-code-folds">
+         them, so the links never drift. -->
+    <div class="b-group">
+      <p class="b-group-name">In code</p>
+      <p class="b-group-line">Real lines from the server, each with the test that proves it.</p>
+    </div>
 
-        <details class="fold about-fold" id="code-gold" open>
-          <summary><span class="eyebrow">Gold</span><h2 class="fold-title">One way in, one way out</h2><span class="b-tease">Every coin made or destroyed goes through one function and leaves a receipt.</span></summary>
-          <div class="fold-body">
+    <details class="w-section s-fold b-wide" id="code-gold">
+      <summary class="s-fold-head"><h2 class="w-heading">Gold</h2><span class="s-tease">One way in, one way out: every coin goes through one function.</span></summary>
+      <div class="w-prose fold-body">
             <p>Gold changes in exactly one place, <code>gold_delta()</code>. The <code>gold + ? &gt;= 0</code> in its
               WHERE makes the database check the balance at the moment it writes, so a purse never goes below zero,
               even with two requests at once. The same transaction writes a row to the ledger, so the gold and its
@@ -351,12 +345,13 @@ check("drift is the exact amount injected", s["drift"] == 5000, s)</code></pre>
               <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/SECURITY.md#L72-L75" target="_blank" rel="noopener">Security rule 4</a> &middot;
               <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/app.py#L2553-L2632" target="_blank" rel="noopener">The whole rule</a> &middot;
               <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/test_economy.py#L292-L311" target="_blank" rel="noopener">Its tests</a></p>
-          </div>
-        </details>
+          
+      </div>
+    </details>
 
-        <details class="fold about-fold" id="code-monsters">
-          <summary><span class="eyebrow">Monsters</span><h2 class="fold-title">No monster moves faster than a monster can</h2><span class="b-tease">The server holds every move a leader's game reports to how a monster could walk.</span></summary>
-          <div class="fold-body">
+    <details class="w-section s-fold b-wide" id="code-monsters">
+      <summary class="s-fold-head"><h2 class="w-heading">Monster moves</h2><span class="s-tease">No monster moves faster than a monster can.</span></summary>
+      <div class="w-prose fold-body">
             <p>The leader's game says where every monster stands ten times a second, and the server holds each move
               to this check. 175 is the fastest monster's 115 a second, plus the half again a stirring land adds.</p>
             <figure class="b-code-fig">
@@ -397,26 +392,22 @@ check("a teleport-sized step is a jump: a strike, and written down",
               <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/SECURITY.md#L501-L512" target="_blank" rel="noopener">Security rule 50</a> &middot;
               <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/combatbook.py#L526-L572" target="_blank" rel="noopener">The whole check</a> &middot;
               <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/test_combatbook.py#L1106-L1227" target="_blank" rel="noopener">All 12 tests</a></p>
-          </div>
-        </details>
-
+          
       </div>
-    </section>
+    </details>
 
     <!-- RUNNING IT (3 Dec, from RUNBOOK.md, ARCHITECTURE.md "The guards",
          LAUNCH_ONE_WAY_DOORS.md, SECURITY_NOTES.md E-24 and the game's
-         tools/ship.ps1 and deploy_web.ps1; never the server's address): what keeps the
-         server safe after it ships. Closed to start; each a fold. -->
-    <section class="section b-run-section">
-      <div class="section-head">
-        <p class="eyebrow">Running it</p>
-        <h2>Kept safe after it ships</h2>
-      </div>
-      <div class="folds b-code-folds">
+         tools/ship.ps1 and deploy_web.ps1; never the server's address): what
+         keeps the server safe after it ships. -->
+    <div class="b-group">
+      <p class="b-group-name">Running it</p>
+      <p class="b-group-line">What keeps it safe after it ships.</p>
+    </div>
 
-        <details class="fold about-fold" id="shipping">
-          <summary><span class="eyebrow">Shipping</span><h2 class="fold-title">One command ships it all</h2><span class="b-tease">Four repositories, the server and the web build, in the right order, with the checks a person skips at midnight.</span></summary>
-          <div class="fold-body">
+    <details class="w-section s-fold" id="shipping">
+      <summary class="s-fold-head"><h2 class="w-heading">Shipping</h2><span class="s-tease">One command, in order, with the checks a person skips at midnight.</span></summary>
+      <div class="w-prose fold-body">
             <p>It exists because of one night. On 17 October I thought everything was shipped, and it wasn't: three
               versions sat uncommitted in all three repositories, the server ran an older API, and the web build was
               a version behind. Nothing had failed. There were just too many steps done by hand, in an order I had to
@@ -430,12 +421,13 @@ check("a teleport-sized step is a jump: a strike, and written down",
               52&nbsp;MB build on a recent run, where the 38&nbsp;MB engine alone used to take a quarter of an hour on
               a slow line. Every file is checked against my PC before the swap, the old build stays beside the new
               one, the page is asked to answer, and one command puts the old build back.</p>
-          </div>
-        </details>
+          
+      </div>
+    </details>
 
-        <details class="fold about-fold" id="saving">
-          <summary><span class="eyebrow">Saving</span><h2 class="fold-title">Nothing lost, nothing given twice</h2><span class="b-tease">A save survives a crash, and any character can be put back as it was.</span></summary>
-          <div class="fold-body">
+    <details class="w-section s-fold" id="saving">
+      <summary class="s-fold-head"><h2 class="w-heading">Saving</h2><span class="s-tease">A save survives a crash, and any character can be put back.</span></summary>
+      <div class="w-prose fold-body">
             <p>The game first saved to a file on the player's machine, the safe way: write a new copy beside the
               old one, keep a backup, then swap it in, so a crash in the middle never left a broken save. Now the
               server holds every save, each one written in a single database transaction.</p>
@@ -451,12 +443,13 @@ check("a teleport-sized step is a jump: a strike, and written down",
               minutes and none when nothing changed, plus one before anything I do to a character. A restore asks
               twice, takes a snapshot first so it can itself be undone, and moves gold through the ledger. An item
               moved to the bank or another character since is held back, so it isn't given twice.</p>
-          </div>
-        </details>
+          
+      </div>
+    </details>
 
-        <details class="fold about-fold" id="connection">
-          <summary><span class="eyebrow">Connection</span><h2 class="fold-title">When the connection drops</h2><span class="b-tease">The game says so, keeps what matters, and picks up where it left off.</span></summary>
-          <div class="fold-body">
+    <details class="w-section s-fold" id="connection">
+      <summary class="s-fold-head"><h2 class="w-heading">Connection</h2><span class="s-tease">When the connection drops, the game says so and keeps what matters.</span></summary>
+      <div class="w-prose fold-body">
             <p>The game always knew when it couldn't reach the server, and it used to play on anyway with nothing on
               screen, losing everything since the last save without a word. Now, after 25 seconds (two missed checks,
               since one is normal), a strip says the connection is lost, and the game checks every 5 seconds so it
@@ -472,12 +465,13 @@ check("a teleport-sized step is a jump: a strike, and written down",
             <p><strong>In a party.</strong> If the leader drops, the server hands the monsters to the next in line,
               where they stand and at their health, and the fight carries on. The live link tries again on its own,
               after 2, 5 and 10 seconds and then every 30, while the game plays on.</p>
-          </div>
-        </details>
+          
+      </div>
+    </details>
 
-        <details class="fold about-fold" id="backups">
-          <summary><span class="eyebrow">Backups</span><h2 class="fold-title">A backup never restored is a rumour</h2><span class="b-tease">Every night's copy checks itself, and a drill proves one can be brought back.</span></summary>
-          <div class="fold-body">
+    <details class="w-section s-fold" id="backups">
+      <summary class="s-fold-head"><h2 class="w-heading">Backups</h2><span class="s-tease">A backup never restored is a rumour, so every night's copy checks itself.</span></summary>
+      <div class="w-prose fold-body">
             <p>Every night the server copies its database while players are on, opens the copy, checks it from end
               to end, reads a real row, and reports a failure if any of that goes wrong. It keeps the last 14, takes
               one more before every update, and only its owner can read them. Copies also live off the machine.</p>
@@ -487,12 +481,13 @@ check("a teleport-sized step is a jump: a strike, and written down",
               database runs in a mode that keeps two side files, and the copy kept the mode, so just opening a backup
               to check it made two more. Now each copy is switched out of that mode before it closes, a check refuses
               one that isn't, and a test holds it.</p>
-          </div>
-        </details>
+          
+      </div>
+    </details>
 
-        <details class="fold about-fold" id="guards">
-          <summary><span class="eyebrow">Change</span><h2 class="fold-title">Nothing changes by accident</h2><span class="b-tease">Every route's rules and the database's shape are locked, so loosening one shows up.</span></summary>
-          <div class="fold-body">
+    <details class="w-section s-fold" id="guards">
+      <summary class="s-fold-head"><h2 class="w-heading">Change</h2><span class="s-tease">Every route's rules and the database's shape are locked.</span></summary>
+      <div class="w-prose fold-body">
             <ul>
               <li><strong>Every route, locked.</strong> One line per route: whether it needs a login, the lowest rank
                 allowed, whether it asks for the password again. A change that drops or loosens any of that shows up
@@ -508,34 +503,34 @@ check("a teleport-sized step is a jump: a strike, and written down",
                 area's own tests, so nothing changed for a player.</li>
             </ul>
             <p>Over 70 test suites run side by side on every push.</p>
-          </div>
-        </details>
+          
+      </div>
+    </details>
 
-        <details class="fold about-fold" id="launch">
-          <summary><span class="eyebrow">Launch</span><h2 class="fold-title">Built before it was needed</h2><span class="b-tease">The gate that turns away an old game shipped switched off.</span></summary>
-          <div class="fold-body">
+    <details class="w-section s-fold" id="launch">
+      <summary class="s-fold-head"><h2 class="w-heading">Launch</h2><span class="s-tease">Built before it was needed: the gate that turns away an old game.</span></summary>
+      <div class="w-prose fold-body">
             <p>Before launch I wrote down what gets harder once players arrive, the one-way doors, and closed the ones
               only code could close. The biggest: telling an old copy of the game from a new one. Every request now
               carries the game's build, and the server can turn an old one away with <strong>426 Upgrade
               Required</strong>, naming the version it needs.</p>
             <p>It shipped switched off. A number typed wrong months early can't lock out the first players, and
               turning it on is one request on the day it's needed.</p>
-          </div>
-        </details>
+          
+      </div>
+    </details>
 
+    <section class="w-section w-split w-contact" aria-labelledby="b-talk">
+      <h2 id="b-talk" class="w-heading">Found something?</h2>
+      <div class="w-prose">
+        <p>Please don't post it publicly. <em>Report a vulnerability</em> on GitHub reaches me privately.</p>
+        <p><a class="btn primary" href="https://github.com/Tunacanman2EZ/Elusion_RPG/security" target="_blank" rel="noopener">Report privately</a></p>
+        <p class="r-updated">Or <a href="resume.html">go back to my resume</a> &middot; page last updated December
+          2026</p>
       </div>
     </section>
 
-    <section class="section">
-      <div class="sim-callout about-callout">
-        <div class="t">
-          <h3>Found something?</h3>
-          <p>Please don't post it publicly. <em>Report a vulnerability</em> on GitHub reaches me privately.</p>
-        </div>
-        <a class="btn primary" href="https://github.com/Tunacanman2EZ/Elusion_RPG/security" target="_blank" rel="noopener">Report privately</a>
-      </div>
-    </section>
-  </div>
+  </main>
 
   <footer>
     <!-- ONE FOOTER ON EVERY PAGE (3 Dec): the portfolio's ways in, the

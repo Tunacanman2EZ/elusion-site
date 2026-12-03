@@ -2662,3 +2662,23 @@ footer > p { margin: 0; color: #8c8376; font-size: 0.85rem; }
 .s-fold .s-note a:hover { color: #f0d08a; }
 .w-body a { color: #dab363; text-underline-offset: 3px; }
 .w-body a:hover { color: #f0d08a; }
+
+/* BACKEND, LIKE SYSTEMS DESIGN (3 Dec, the owner: "make backend pretty
+   like system design also"): the same folds, a heading in the game's type
+   at the left and one line of what each holds, in three groups, each named
+   in gold. The drawing and the code take the page's whole width. */
+.backend-page .s-fold > .w-prose.fold-body { padding: 0; color: var(--w-text); line-height: 1.7; }
+.backend-page .s-fold.b-wide > .w-prose { margin: 24px 0 0; }
+.backend-page .b-group { padding: 56px 0 18px; }
+.backend-page .w-intro + .b-group { padding-top: 12px; }
+.backend-page .b-group-name {
+  margin: 0; color: var(--w-gold);
+  font-family: "Pixelify Sans", -apple-system, "Segoe UI", sans-serif; font-size: 1.2rem; letter-spacing: 0.02em;
+}
+.backend-page .b-group-line { margin: 6px 0 0; color: var(--w-muted); font-size: 0.98rem; line-height: 1.5; }
+.backend-page .built-flow { margin: 0; max-width: none; }
+.backend-page .fold-body ul { padding-left: 1.2em; }
+.backend-page .fold-body li { margin: 0 0 10px; }
+.backend-page .fold-body li::marker { color: var(--w-gold); }
+.backend-page .about-story p, .backend-page .about-next p { margin: 0; }
+.backend-page .w-contact .btn { margin-top: 4px; }
