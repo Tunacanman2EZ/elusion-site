@@ -1908,6 +1908,17 @@ footer a:hover { color: #f0d08a; }
   border: 1px solid var(--w-rule); border-radius: 6px;
 }
 .r-clip figcaption { margin-top: 8px; color: var(--w-muted); font-size: 0.85rem; line-height: 1.5; }
+/* How I design: the principles as a list, and the artist's sheet on a light
+   ground (the sprites are black and would vanish on the page's dark), drawn
+   with hard pixels at no more than twice its size. */
+.r-design { margin: 0 0 22px; padding-left: 1.2em; max-width: 64ch; display: grid; gap: 10px;
+  font-size: 1.05rem; line-height: 1.65; }
+.r-design strong { color: var(--w-head); font-weight: 600; }
+.r-art { max-width: 660px; }
+.r-art img {
+  display: block; width: 100%; height: auto; image-rendering: pixelated;
+  background: #e8e3d9; padding: 10px; box-sizing: border-box; border-radius: 6px;
+}
 /* Label left, words right, a hairline between rows. */
 .r-rows { margin: 32px 0 0; }
 .r-rows div {

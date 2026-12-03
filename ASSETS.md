@@ -69,6 +69,13 @@ owner's study app (https://github.com/Tunacanman2EZ/Student-notes), and
 `images/resume/notesvault.webp` a still from it. They show the app and its
 lesson notes, and no art from the game.
 
+## The boss sheet on the resume page
+
+`images/resume/crowned.png` is the front view of Elusion's crowned boss
+(`art/enemy/boss2.png` in the game), drawn by Ahvassa, commissioned, rights
+assigned to Elusion Studios, shown at twice its size. All rights reserved, like
+the rest of `images/`.
+
 ## The Pong video on the resume page
 
 `images/resume/pong.mp4` is a screen recording of the owner's Pong chip design
