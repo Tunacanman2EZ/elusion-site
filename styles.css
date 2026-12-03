@@ -2727,3 +2727,42 @@ footer > p { margin: 0; color: #8c8376; font-size: 0.85rem; }
 @media (max-width: 760px) {
   .r-skill-cols.r-skill-four { grid-template-columns: 1fr; }
 }
+
+/* THE RESUME, FOLDED (3 Dec, the owner: "make everything on portfolio
+   collapsable also"): each section a fold, as on the other three pages -
+   the heading in the game's type at the left, one line of what it holds
+   at the right, closed until clicked; a jump link opens its fold. The
+   words sit beside the heading where they did, the wide parts (the cards,
+   the games, the skills) take the page's width. Go deeper and the contact
+   stay open: they are the way on. */
+.resume-page .r-fold { display: block; padding: 26px 0; }
+.resume-page .r-fold[open] { padding-bottom: 56px; }
+.resume-page .r-fold > .s-fold-head {
+  list-style: none; cursor: pointer; position: relative; padding-right: 40px;
+  display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 40px; align-items: center;
+}
+.resume-page .r-fold > .s-fold-head::-webkit-details-marker { display: none; }
+.resume-page .r-fold > .s-fold-head::after {
+  content: ""; position: absolute; right: 10px; top: 50%; width: 10px; height: 10px;
+  border-right: 2px solid var(--w-gold); border-bottom: 2px solid var(--w-gold);
+  transform: translateY(-75%) rotate(45deg);
+}
+.resume-page .r-fold[open] > .s-fold-head::after { transform: translateY(-25%) rotate(-135deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .resume-page .r-fold > .s-fold-head::after { transition: transform 0.15s ease; }
+}
+.resume-page .r-fold > .s-fold-head:hover .w-heading { color: var(--w-gold); }
+.resume-page .r-fold > .s-fold-head:focus-visible { outline: 2px solid var(--w-gold); outline-offset: 6px; border-radius: 6px; }
+.resume-page .r-fold .s-tease { color: var(--w-muted); font-size: 1.02rem; line-height: 1.55; max-width: 60ch; }
+.resume-page .r-fold[open] > .s-fold-head .s-tease { visibility: hidden; }
+.resume-page .r-fold > .r-fold-body { margin: 24px 0 0; }
+.resume-page .r-fold > .r-fold-body.r-right,
+.resume-page .r-fold-body > .r-right { margin-left: 340px; }
+.resume-page .r-fold-facts { margin-bottom: 8px; }
+.resume-page .r-jump + .r-fold { padding-top: 34px; }
+@media (max-width: 760px) {
+  .resume-page .r-fold > .s-fold-head { grid-template-columns: 1fr; row-gap: 8px; }
+  .resume-page .r-fold[open] > .s-fold-head .s-tease { display: none; }
+  .resume-page .r-fold > .r-fold-body.r-right,
+  .resume-page .r-fold-body > .r-right { margin-left: 0; }
+}
