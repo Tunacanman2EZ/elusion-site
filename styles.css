@@ -2301,3 +2301,110 @@ footer a:hover { color: #f0d08a; }
   .s-table { font-size: 0.86rem; }
 }
 .systems-page .r-updated a { color: var(--w-gold); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- THE ABOUT PAGE, WITH ME ON IT (3 Dec): the owner's photo and who he
+   is first, a row for each thing he does (a label, a clip, the way to more),
+   his resume folded part by part, and the story folded below it. The About
+   page's own panels: a hairline border, round corners, the warm gradient. */
+.me-card {
+  display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 40px; align-items: center;
+  max-width: 880px; margin: 40px auto 0; padding: 30px 32px;
+  border: 1px solid #27221d; border-radius: 12px;
+  background: linear-gradient(160deg, #27221c, #1f1a15);
+  box-shadow: 0 0 40px rgba(218, 179, 99, 0.06), inset 0 0 60px rgba(0, 0, 0, 0.5);
+}
+.me-photo {
+  display: block; width: 220px; height: 220px; margin: 8px; border-radius: 50%; object-fit: cover;
+  box-shadow: 0 0 0 3px #110d0a, 0 0 0 6px #b8913f, 0 0 0 9px #110d0a, 0 0 46px rgba(255, 90, 200, 0.22);
+}
+.me-name {
+  margin: 0; color: #efe8dc; line-height: 1.05;
+  font-family: "Pixelify Sans", -apple-system, "Segoe UI", sans-serif; font-weight: 500;
+  font-size: clamp(2.1rem, 4.4vw, 2.9rem);
+}
+.me-role { margin: 8px 0 12px; color: #dab363; font-weight: bold; font-size: 1.05rem; }
+.me-line { margin: 0 0 20px; color: #c2bfbc; line-height: 1.6; max-width: 52ch; }
+.me-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.me-actions .btn, .me-links .btn { padding: 9px 16px; font-size: 0.95rem; }
+
+.me-rows { display: grid; gap: 22px; max-width: 960px; margin: 34px auto 10px; }
+.me-row {
+  display: grid; grid-template-columns: 104px minmax(0, 1fr) 190px; gap: 22px; align-items: stretch;
+  padding: 18px; border: 1px solid #27221d; border-radius: 12px;
+  background: linear-gradient(160deg, #27221c, #1f1a15);
+}
+.me-tag {
+  margin: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font-family: "Pixelify Sans", -apple-system, "Segoe UI", sans-serif; font-weight: 500;
+  font-size: 1.9rem; letter-spacing: 0.02em;
+}
+.me-backend .me-tag { background: #b8913f; color: #1b1611; }
+.me-design .me-tag { background: #7c4ddb; color: #f4efff; }
+.me-clip { margin: 0; }
+.me-clip video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #000;
+  border: 1px solid #3b342c; border-radius: 8px;
+}
+.me-clip figcaption { margin-top: 10px; color: #a6a39f; font-size: 0.88rem; line-height: 1.5; }
+.me-links { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.me-links .btn { text-align: center; }
+
+/* Folding parts: the resume's and the story's. A summary is the heading;
+   the chevron turns when it opens. */
+.me-resume { padding-top: 40px; }
+.me-resume-actions { margin-bottom: 22px; }
+.folds { display: grid; gap: 10px; max-width: 820px; margin: 0 auto; }
+.about-chapters.folds { max-width: 880px; margin-top: 34px; }
+.fold {
+  border: 1px solid #27221d; border-radius: 12px;
+  background: linear-gradient(160deg, #27221c, #1f1a15);
+}
+.fold > summary {
+  list-style: none; cursor: pointer; padding: 16px 20px;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px;
+}
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after {
+  content: ""; margin-left: auto; align-self: center; width: 9px; height: 9px;
+  border-right: 2px solid #dab363; border-bottom: 2px solid #dab363; transform: rotate(45deg);
+}
+.fold[open] > summary::after { transform: rotate(-135deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .fold > summary::after { transition: transform 0.15s ease; }
+}
+.fold > summary:hover .fold-title { color: #f0d08a; }
+.fold > summary:focus-visible { outline: 2px solid #dab363; outline-offset: 2px; border-radius: 12px; }
+.fold-title { margin: 0; color: #dab363; font-size: 1.15rem; font-weight: bold; line-height: 1.3; }
+.about-fold .fold-title { font-size: 1.3rem; }
+.fold > summary .eyebrow { margin: 0; flex-basis: 100%; }
+.fold-body { padding: 0 20px 20px; color: #d6d3d0; line-height: 1.7; }
+.fold-body p { margin: 0 0 12px; }
+.fold-body p:last-child { margin-bottom: 0; }
+.fold-body strong { color: #f5f5f5; }
+.fold-body h3 { margin: 22px 0 2px; color: #f5f5f5; font-size: 1.08rem; }
+.fold-body h3:first-child { margin-top: 2px; }
+.fold-meta { color: #a6a39f; font-size: 0.86rem; margin: 0 0 8px !important; }
+.fold-body ul { margin: 0 0 12px; padding-left: 1.2em; }
+.fold-body li { margin-bottom: 6px; }
+.fold-body a { color: #dab363; text-underline-offset: 3px; }
+.fold-body a:hover { color: #f0d08a; }
+
+@media (max-width: 760px) {
+  .me-card { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 18px; margin-top: 28px; padding: 26px 20px; }
+  .me-photo { width: 180px; height: 180px; }
+  .me-line { margin-left: auto; margin-right: auto; }
+  .me-actions { justify-content: center; }
+  .me-row { grid-template-columns: 1fr; gap: 14px; padding: 14px; }
+  .me-tag { writing-mode: horizontal-tb; transform: none; justify-content: flex-start; padding: 8px 14px; font-size: 1.5rem; }
+  .me-links { flex-direction: row; flex-wrap: wrap; }
+  .me-links .btn { flex: 1 1 auto; }
+  .about-chapters.folds { padding: 0; }
+}
+/* The game's part of the About page starts here: its old hero words, set as
+   the opening of the story, centred above the folded chapters. */
+.story-head { padding-top: 46px; padding-bottom: 0; text-align: center; }
+.story-head .section-head { margin-bottom: 14px; }
+.story-tag { margin: 0 auto 10px; max-width: 44ch; color: #eceae8; font-size: 1.15rem; line-height: 1.5; }
+.story-sub { margin: 0 auto 22px; max-width: 64ch; color: #a6a39f; font-size: 0.98rem; line-height: 1.65; }
+.story-sub strong { color: #d6d3d0; }

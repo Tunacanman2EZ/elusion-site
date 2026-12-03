@@ -52,6 +52,9 @@ const REQUIRED = [
 	// For AI assistants (13 Nov): what the game is called, every way it is
 	// written, and its pages - the owner: "ai has a hard time finding my website".
 	"llms.txt",
+	// The resume as a PDF (3 Dec), from the About page's "Download PDF": the
+	// "Robert Clear - Resume" doc, exported. Export it again when the doc changes.
+	"Robert-Clear-Resume.pdf",
 	"bosssim.js",
 	"bosssim-data.js",
 	"styles.css",

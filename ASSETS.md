@@ -70,6 +70,12 @@ Studios (https://www.clockworkravenstudios.com/), used in the game under their
 asset licence and credited in the game's `assetlicense.md`. They are pictures
 of the game, not the assets, and none of it is offered for reuse.
 
+## The photo on the About page
+
+`images/about/robert.webp` is a photo of Robert Ashley Clear, taken by him. The
+room behind him was taken out and the rainy night behind him now was drawn in
+code. All rights reserved, like the rest of `images/`.
+
 ## The Notes Vault video on the resume page
 
 `images/resume/notesvault.mp4` is a screen recording of Notes Vault, the
