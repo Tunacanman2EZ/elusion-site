@@ -1966,6 +1966,109 @@ footer a:hover { color: #f0d08a; }
 .r-courses .r-now td:first-child { color: var(--w-gold); }
 .r-updated { color: var(--w-muted); font-size: 0.9rem; }
 
+/* ---- THE RESUME, ALIVE (2 Dec): the owner, "bring this page to life we need
+   this to be visually appealing". It borrows the game's look: section titles
+   in Pixelify Sans (big enough to read - the owner found it hard on small
+   numbers, so every number stays in real letters), and frames drawn the way
+   the game draws its own - square corners, a dark outline, a rim, a dark
+   outline again, hard edges and no blur. All shapes in code; no new art. */
+.resume-page {
+  --w-deep: #110d0a;
+  --w-panel: #1b1611;
+  --w-rim: #5c4832;
+  --w-rim-gold: #b8913f;
+}
+.resume-page .w-heading {
+  font-family: "Pixelify Sans", -apple-system, "Segoe UI", sans-serif;
+  font-weight: 500; font-size: 1.8rem; letter-spacing: 0.01em; line-height: 1.15;
+}
+.resume-page .w-heading::after {
+  content: ""; display: block; width: 36px; height: 4px; margin-top: 14px;
+  background: var(--w-gold); box-shadow: 4px 4px 0 var(--w-deep);
+}
+/* The HUD: the three numbers in a game frame, parted by notches. */
+.resume-page .r-hud {
+  margin: 30px 6px 0; padding: 16px 22px; border-top: 0; max-width: 700px;
+  background: linear-gradient(#2a221a, #221b15);
+  box-shadow: 0 0 0 2px var(--w-deep), 0 0 0 4px var(--w-rim-gold), 0 0 0 6px var(--w-deep),
+    8px 8px 0 6px rgba(0, 0, 0, 0.35);
+}
+.r-hud div + div { border-left: 2px solid #3d3125; padding-left: 22px; }
+.r-hud dt { color: var(--w-muted); font-size: 0.82rem; }
+.r-hud dd { color: var(--w-gold); font-size: 1.55rem; font-weight: 700; font-variant-numeric: tabular-nums;
+  white-space: nowrap; }
+.r-count { display: inline-block; text-align: right; font-variant-numeric: tabular-nums; }
+/* What I bring: loot cards, each like an item's tooltip; the first twice as wide. */
+.r-loot {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px;
+  margin: 30px 6px 0;
+}
+.r-card {
+  background: var(--w-panel); padding: 18px 20px 20px;
+  box-shadow: 0 0 0 2px var(--w-deep), 0 0 0 4px var(--w-rim), 0 0 0 6px var(--w-deep);
+}
+.r-card-wide { grid-column: span 2; }
+.r-card-wide { box-shadow: 0 0 0 2px var(--w-deep), 0 0 0 4px var(--w-rim-gold), 0 0 0 6px var(--w-deep); }
+.r-card h3 { margin: 0 0 8px; color: var(--w-gold); font-size: 1.12rem; line-height: 1.3; font-weight: 600; }
+.r-card p { margin: 0; color: var(--w-text); font-size: 0.98rem; line-height: 1.6; }
+.r-card-wide h3 { font-size: 1.3rem; }
+.r-card-wide p { font-size: 1.05rem; max-width: 52ch; }
+/* The horde video wider than the page, in the game frame. */
+.resume-page .r-wide {
+  --wide: min(1280px, calc(100vw - 48px));
+  width: var(--wide); margin-left: calc(50% - var(--wide) / 2);
+}
+.resume-page .r-wide video {
+  border: 0; border-radius: 0;
+  box-shadow: 0 0 0 2px var(--w-deep), 0 0 0 4px var(--w-rim-gold), 0 0 0 6px var(--w-deep);
+}
+.resume-page .r-wide figcaption { max-width: 72ch; margin: 16px auto 0; text-align: center; }
+/* The degree: a cell a course, gold when passed, striped while under way, dark to come. */
+.r-xp {
+  display: grid; grid-template-columns: repeat(22, minmax(0, 1fr)); gap: 3px;
+  max-width: 640px; margin: 6px 4px 10px; padding: 4px; background: var(--w-deep);
+  box-shadow: 0 0 0 2px var(--w-rim);
+}
+.r-xp span { height: 16px; }
+.r-xp .is-done { background: linear-gradient(#f2d488 0 35%, #dab363 35% 100%); }
+.r-xp .is-now { background: repeating-linear-gradient(135deg, #dab363 0 3px, #3d3125 3px 6px); }
+.r-xp .is-next { background: #2a221b; box-shadow: inset 0 0 0 1px #3d3125; }
+.r-courses .r-next td { color: var(--w-muted); }
+.r-courses .r-next td:first-child { color: #9c8456; }
+.r-xp-note { margin: 0 0 18px; color: var(--w-muted); font-size: 0.9rem; }
+.r-all-courses summary {
+  cursor: pointer; color: var(--w-gold); font-weight: 600; width: fit-content;
+  text-decoration: underline; text-decoration-color: rgba(218, 179, 99, 0.4); text-underline-offset: 4px;
+}
+.r-all-courses summary:hover { color: #f0d08a; }
+.r-all-courses summary:focus-visible { outline: 2px solid var(--w-gold); outline-offset: 3px; }
+.r-all-courses[open] summary { margin-bottom: 14px; }
+/* Skills as item tags. */
+.r-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.r-tag {
+  display: inline-block; padding: 3px 10px; background: #2a221b; color: var(--w-head);
+  font-size: 0.9rem; line-height: 1.5; box-shadow: 0 0 0 1px #4a3b2a;
+}
+@media (max-width: 760px) {
+  .r-loot { grid-template-columns: 1fr; gap: 22px; }
+  .r-card-wide { grid-column: auto; }
+  .resume-page .r-hud { padding: 12px 14px; }
+  .r-hud div + div { padding-left: 12px; }
+  .r-hud dd { font-size: 1.1rem; }
+  .resume-page .w-heading { font-size: 1.5rem; }
+}
+/* A phone: the HUD's three stats one under another, label and number on a line. */
+@media (max-width: 560px) {
+  .resume-page .r-hud { grid-template-columns: 1fr; gap: 0; padding: 6px 16px; }
+  .r-hud div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; }
+  .r-hud div + div { border-left: 0; padding-left: 0; border-top: 2px solid #3d3125; }
+  .resume-page .r-hud dd { margin: 0; font-size: 1.2rem; }
+  .resume-page .r-hud dt { font-size: 0.85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r-count { min-width: 0 !important; }
+}
+
 @media (max-width: 760px) {
   .work-page { padding: 0 20px 40px; }
   .w-intro { padding: 40px 0 40px; }

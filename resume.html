@@ -65,10 +65,14 @@
            want"): the job he wants, then the proof, in three numbers. -->
       <p class="r-status"><strong>Looking for a junior backend or test automation role</strong>, in games or any
         other field, internship or full-time, remote or on-site, where I can keep studying. Los Lunas, NM.</p>
-      <dl class="w-facts r-numbers">
-        <div><dt>Largest horde</dt><dd>10,000 slimes</dd></div>
-        <div><dt>Automated checks</dt><dd>14,000+</dd></div>
-        <div><dt>Server cost</dt><dd>$6 a month</dd></div>
+      <!-- The HUD (2 Dec, the owner: "bring this page to life"): the three
+           numbers in a frame like the game's, counting up once on arrival
+           (the script at the end; the full numbers are in the page, so they
+           read the same with no script or with less motion asked for). -->
+      <dl class="w-facts r-numbers r-hud">
+        <div><dt>Largest horde</dt><dd><span class="r-count" data-to="10000">10,000</span> slimes</dd></div>
+        <div><dt>Automated checks</dt><dd><span class="r-count" data-to="14000">14,000</span>+</dd></div>
+        <div><dt>Server cost</dt><dd>$<span class="r-count" data-to="6">6</span> a month</dd></div>
       </dl>
       <div class="w-actions">
         <!-- Icons (26 Nov, the owner): GitHub's and LinkedIn's own files,
@@ -83,21 +87,33 @@
     <!-- WHAT I BRING (2 Dec, the owner: "replace summary with what I bring to
          the table"): what an employer gets, each point with its proof. The red-
          team bot is the API's security_bot.py. -->
-    <section class="w-section w-split" aria-labelledby="r-summary">
+    <!-- As loot cards (2 Dec): each point framed like an item's tooltip in the
+         game, its name in gold; the first, the main one, twice as wide. -->
+    <section class="w-section r-bring" aria-labelledby="r-summary">
       <h2 id="r-summary" class="w-heading">What I bring to the table</h2>
-      <div class="w-prose">
-        <ul class="r-design">
-          <li><strong>Systems that can't be cheated.</strong> I design backends where the server decides.
-            Elusion's server owns every loot roll and coin and checks every hit.</li>
-          <li><strong>Proof, not promises.</strong> 14,000+ automated checks, a 128-player load test, and a
-            red-team bot that attacks my own server the way a modified game would.</li>
-          <li><strong>AI used well.</strong> I design the architecture, direct AI tools to write the code, and test
-            and review every change.</li>
-          <li><strong>A player's eye.</strong> I've played and tested thousands of games, so I notice what breaks
-            and what feels wrong.</li>
-          <li><strong>Staying power.</strong> Seven years at Subway while studying and shipping two live
-            projects.</li>
-        </ul>
+      <div class="r-loot">
+        <div class="r-card r-card-wide">
+          <h3>Systems that can't be cheated</h3>
+          <p>I design backends where the server decides. Elusion's server owns every loot roll and coin and checks
+            every hit.</p>
+        </div>
+        <div class="r-card">
+          <h3>Proof, not promises</h3>
+          <p>14,000+ automated checks, a 128-player load test, and a red-team bot that attacks my own server the way
+            a modified game would.</p>
+        </div>
+        <div class="r-card">
+          <h3>AI used well</h3>
+          <p>I design the architecture, direct AI tools to write the code, and test and review every change.</p>
+        </div>
+        <div class="r-card">
+          <h3>A player's eye</h3>
+          <p>I've played and tested thousands of games, so I notice what breaks and what feels wrong.</p>
+        </div>
+        <div class="r-card">
+          <h3>Staying power</h3>
+          <p>Seven years at Subway while studying and shipping two live projects.</p>
+        </div>
       </div>
     </section>
 
@@ -125,7 +141,7 @@
            his own PC. 14 s, 1440 x 530, H.264, no sound, about 4 MB; the poster
            is a still from its last seconds. Muted and playsinline so phones
            play it; it stays still for anyone who asks for less motion. -->
-      <figure class="r-shot">
+      <figure class="r-shot r-wide">
         <video id="horde-clip" src="images/resume/horde.mp4" poster="images/resume/horde.webp"
                width="1440" height="530" autoplay muted loop playsinline controls preload="metadata"
                aria-label="A horde growing to 10,000 blue slimes round one warrior in Elusion's Testing Ground, the performance readout holding 100 frames a second"></video>
@@ -274,41 +290,54 @@
       <h2 id="r-courses" class="w-heading">Courses at Maestro College</h2>
       <div>
         <p class="r-degree"><strong>Associate of Applied Science, AI Software Engineering</strong><br />
-          In progress &middot; 16 courses passed, expected 2027</p>
-        <table class="r-courses">
-          <thead><tr><th scope="col">Course</th><th scope="col">Name</th></tr></thead>
-          <tbody>
-            <tr><td>PY101</td><td>Introduction to Python programming</td></tr>
-            <tr><td>PY104</td><td>Software engineering principles</td></tr>
-            <tr><td>PSYC100</td><td>General psychology</td></tr>
-            <tr><td>PY102</td><td>Data structures &amp; algorithms</td></tr>
-            <tr><td>HIST200</td><td>American history since World War II</td></tr>
-            <tr><td>PY103</td><td>Object-oriented programming</td></tr>
-            <tr><td>FE101</td><td>Introduction to modern JavaScript &amp; TypeScript</td></tr>
-            <tr><td>ENGL100</td><td>English composition</td></tr>
-            <tr><td>BE101</td><td>Web fundamentals</td></tr>
-            <tr><td>FE102</td><td>Building interactive UIs</td></tr>
-            <tr><td>ENVR200</td><td>Global environmental change</td></tr>
-            <tr><td>BE102</td><td>RESTful API development</td></tr>
-            <tr><td>BE103</td><td>Databases: SQL &amp; NoSQL basics</td></tr>
-            <tr><td>SPCH100</td><td>Essentials of public speaking</td></tr>
-            <tr><td>BE104</td><td>Authentication, authorization &amp; middleware</td></tr>
-            <tr><td>BE105</td><td>Advanced backend concepts &amp; microservices</td></tr>
-            <tr class="r-now"><td>BE106</td><td>Backend project (in progress)</td></tr>
-          </tbody>
-        </table>
+          In progress &middot; 16 of 22 courses passed, finishing May 2027</p>
+        <!-- The degree as a bar (2 Dec): a cell for each of its 22 courses, gold
+             when passed, striped for the one under way, dark for those to come.
+             The owner's course map: BE106 to 29 Nov, then AI101, MATH200, AI102,
+             AI103 and FE103, the last ending 9 May 2027. -->
+        <div class="r-xp" role="img" aria-label="16 of 22 courses passed, 1 in progress, 5 to come"><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-now"></span><span class="is-next"></span><span class="is-next"></span><span class="is-next"></span><span class="is-next"></span><span class="is-next"></span></div>
+        <p class="r-xp-note">16 passed, BE106 in progress, 5 to come</p>
+        <details class="r-all-courses">
+          <summary>See all 22 courses</summary>
+          <table class="r-courses">
+            <thead><tr><th scope="col">Course</th><th scope="col">Name</th></tr></thead>
+            <tbody>
+              <tr><td>PY101</td><td>Introduction to Python programming</td></tr>
+              <tr><td>PY104</td><td>Software engineering principles</td></tr>
+              <tr><td>PSYC100</td><td>General psychology</td></tr>
+              <tr><td>PY102</td><td>Data structures &amp; algorithms</td></tr>
+              <tr><td>HIST200</td><td>American history since World War II</td></tr>
+              <tr><td>PY103</td><td>Object-oriented programming</td></tr>
+              <tr><td>FE101</td><td>Introduction to modern JavaScript &amp; TypeScript</td></tr>
+              <tr><td>ENGL100</td><td>English composition</td></tr>
+              <tr><td>BE101</td><td>Web fundamentals</td></tr>
+              <tr><td>FE102</td><td>Building interactive UIs</td></tr>
+              <tr><td>ENVR200</td><td>Global environmental change</td></tr>
+              <tr><td>BE102</td><td>RESTful API development</td></tr>
+              <tr><td>BE103</td><td>Databases: SQL &amp; NoSQL basics</td></tr>
+              <tr><td>SPCH100</td><td>Essentials of public speaking</td></tr>
+              <tr><td>BE104</td><td>Authentication, authorization &amp; middleware</td></tr>
+              <tr><td>BE105</td><td>Advanced backend concepts &amp; microservices</td></tr>
+              <tr class="r-now"><td>BE106</td><td>Backend project (in progress)</td></tr>
+              <tr class="r-next"><td>AI101</td><td>Introduction to AI concepts &amp; math foundations (coming up)</td></tr>
+              <tr class="r-next"><td>MATH200</td><td>College mathematics (coming up)</td></tr>
+              <tr class="r-next"><td>AI102</td><td>Fundamentals of machine learning (coming up)</td></tr>
+              <tr class="r-next"><td>AI103</td><td>Prompt engineering &amp; working with LLMs (coming up)</td></tr>
+              <tr class="r-next"><td>FE103</td><td>Frontend integration project (coming up)</td></tr>
+            </tbody>
+          </table>
+        </details>
       </div>
     </section>
 
     <section class="w-section w-split" aria-labelledby="r-skills">
       <h2 id="r-skills" class="w-heading">Skills</h2>
       <dl class="r-rows r-compact">
-        <div><dt>Languages</dt><dd>Python, JavaScript, GDScript, HTML, CSS</dd></div>
-        <div><dt>Backend</dt><dd>Flask, SQLAlchemy, SQLite, JWT auth, REST APIs, Node.js, WebSockets, WebRTC</dd></div>
-        <div><dt>Games and audio</dt><dd>Godot, Reaper</dd></div>
-        <div><dt>Streaming</dt><dd>OBS, live motion tracking for a VTuber avatar (VMC protocol)</dd></div>
-        <div><dt>Tools and hosting</dt><dd>Git, GitHub Actions, Netlify, Render, DigitalOcean, Caddy, Cloudflare,
-          PowerShell</dd></div>
+        <div><dt>Languages</dt><dd class="r-tags"><span class="r-tag">Python</span><span class="r-tag">JavaScript</span><span class="r-tag">GDScript</span><span class="r-tag">HTML</span><span class="r-tag">CSS</span></dd></div>
+        <div><dt>Backend</dt><dd class="r-tags"><span class="r-tag">Flask</span><span class="r-tag">SQLAlchemy</span><span class="r-tag">SQLite</span><span class="r-tag">JWT auth</span><span class="r-tag">REST APIs</span><span class="r-tag">Node.js</span><span class="r-tag">WebSockets</span><span class="r-tag">WebRTC</span></dd></div>
+        <div><dt>Games and audio</dt><dd class="r-tags"><span class="r-tag">Godot</span><span class="r-tag">Reaper</span></dd></div>
+        <div><dt>Streaming</dt><dd class="r-tags"><span class="r-tag">OBS</span><span class="r-tag">Live motion tracking for a VTuber avatar (VMC protocol)</span></dd></div>
+        <div><dt>Tools and hosting</dt><dd class="r-tags"><span class="r-tag">Git</span><span class="r-tag">GitHub Actions</span><span class="r-tag">Netlify</span><span class="r-tag">Render</span><span class="r-tag">DigitalOcean</span><span class="r-tag">Caddy</span><span class="r-tag">Cloudflare</span><span class="r-tag">PowerShell</span></dd></div>
       </dl>
     </section>
 
@@ -327,7 +356,7 @@
       <h2 id="r-talk" class="w-heading">Hiring a Software Engineering Intern?</h2>
       <div class="w-prose">
         <p><a class="w-mail" href="mailto:elusionrpg@gmail.com">elusionrpg@gmail.com</a></p>
-        <p class="r-updated">Los Lunas, NM &middot; resume last updated November 2026</p>
+        <p class="r-updated">Los Lunas, NM &middot; resume last updated December 2026</p>
       </div>
     </section>
 
@@ -337,6 +366,29 @@
     <p>© 2026 Elusion RPG &middot; ElusionRPG &middot; elusionrpg.com. All rights reserved. · <a href="built.html">How it's built</a> · <a href="privacy.html">Privacy</a></p>
   </footer>
 
+  <script>
+    /* The HUD counts up once (2 Dec), like a score screen. Skipped when the
+       visitor asks for less motion; the numbers are already in the page. */
+    (function () {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (document.visibilityState !== "visible") return;
+      var nums = document.querySelectorAll(".r-count");
+      var start = null, ms = 1400;
+      nums.forEach(function (el) {
+        el.style.minWidth = el.getBoundingClientRect().width + "px";
+        el.textContent = "0";
+      });
+      function frame(t) {
+        if (start === null) start = t;
+        var k = Math.min(1, (t - start) / ms), e = 1 - Math.pow(1 - k, 3);
+        nums.forEach(function (el) {
+          el.textContent = Math.round(Number(el.getAttribute("data-to")) * e).toLocaleString("en-US");
+        });
+        if (k < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
   <script src="script.js"></script>
   <script src="visits.js"></script>
 </body>
