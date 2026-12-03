@@ -2616,25 +2616,36 @@ footer > p { margin: 0; color: #8c8376; font-size: 0.85rem; }
   .systems-page .s-fold > .w-prose { margin: 18px 0 0; }
 }
 
-/* ONE RULE, IN CODE (3 Dec): the Backend page's code sample. Real lines in
-   a plain block, comments quiet, scrolling sideways on a phone rather than
-   wrapping, so every line reads as it does in the file. */
+/* IN CODE (3 Dec): the Backend page's code samples, each a fold. Real
+   lines in a plain block, comments quiet, scrolling sideways on a phone
+   rather than wrapping, so every line reads as it does in the file. */
 .b-code-section .section-head p { max-width: 62ch; }
-.b-code-fig { margin: 0 auto 18px; max-width: 900px; }
+.b-code-folds { max-width: 960px; }
+.b-tease { display: block; flex-basis: 100%; order: 3; margin-top: 4px; color: #a6a39f; font-size: 0.95rem; line-height: 1.5; }
+.fold[open] > summary .b-tease { display: none; }
+.b-code-folds .fold > summary::after { order: 2; }   /* the arrow stays beside the title, the line under both */
+.b-code-fig { margin: 0 0 16px; }
 .b-code-fig figcaption { margin: 0 0 8px; color: #b2afac; font-size: 0.9rem; }
 .b-code-fig figcaption span { color: #dab363; font-weight: bold; margin-right: 8px; }
 .b-code {
   margin: 0; padding: 16px 18px; overflow-x: auto; -webkit-overflow-scrolling: touch;
   background: #16120e; border: 1px solid #3d352c; border-radius: 8px;
-  font: 0.86rem/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #e8e4de; tab-size: 4;
+  font: 0.84rem/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #e8e4de; tab-size: 4;
 }
 /* Width 0, at least the full row: the long lines scroll inside the block
    instead of widening the page around it on a phone. */
 .b-code { width: 0; min-width: 100%; box-sizing: border-box; }
 .b-code .c { color: #8f877c; }
 .b-code:focus-visible { outline: 2px solid #dab363; outline-offset: 2px; }
-.b-code-after { max-width: 900px; margin: 6px auto 0; color: #d6d3d0; line-height: 1.6; }
+.fold-body p code { font: 0.9em ui-monospace, "Cascadia Mono", Consolas, monospace; color: #f0d08a; }
+.b-code-after { margin: 6px 0 0; color: #d6d3d0; line-height: 1.6; }
 .b-code-after a { color: #dab363; }
 @media (max-width: 600px) {
-  .b-code { font-size: 0.78rem; padding: 12px 14px; }
+  .b-code { font-size: 0.76rem; padding: 12px 14px; }
 }
+
+/* RUNNING IT (3 Dec): the Backend page's ops parts reuse the code folds'
+   look; a list inside a fold keeps its bullets in the gold. */
+.b-run-section .fold-body ul { padding-left: 1.2em; }
+.b-run-section .fold-body li { margin: 0 0 10px; }
+.b-run-section .fold-body li::marker { color: #dab363; }

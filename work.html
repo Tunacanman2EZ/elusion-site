@@ -7,7 +7,7 @@
   <!-- SEARCH AND SHARING: what Google and link previews show. The canonical
        address and the sitemap.xml entry are the same URL; test_seo.mjs
        holds them together. -->
-  <meta name="description" content="The developer behind Elusion RPG: four problems measured and solved, how I build with AI, and proof you can check yourself." />
+  <meta name="description" content="Seven Elusion RPG problems, measured and solved: a self-audit of its own API, a race condition, a red-team bot, and a horde of 10,000 slimes." />
   <link rel="canonical" href="https://elusionrpg.com/work.html" />
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png" />
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Elusion RPG" />
   <meta property="og:title" content="Case studies • Elusion RPG" />
-  <meta property="og:description" content="The developer behind Elusion RPG: four problems measured and solved, how I build with AI, and proof you can check yourself." />
+  <meta property="og:description" content="Seven Elusion RPG problems, measured and solved: a self-audit of its own API, a race condition, a red-team bot, and a horde of 10,000 slimes." />
   <meta property="og:url" content="https://elusionrpg.com/work.html" />
   <meta property="og:image" content="https://elusionrpg.com/images/social-card.png" />
   <meta property="og:image:width" content="1200" />
@@ -41,7 +41,7 @@
           <a href="resume.html">Resume<span>Who I am and what I've built</span></a>
           <a href="systems.html">Systems design<span>Economy, combat and difficulty</span></a>
           <a href="built.html">Backend<span>The server and its security</span></a>
-          <a href="work.html" class="active" aria-current="page">Case studies<span>Four problems, measured and solved</span></a>
+          <a href="work.html" class="active" aria-current="page">Case studies<span>Seven problems, measured and solved</span></a>
       </div>
     </details>
     <a href="about.html">About me</a>
@@ -75,17 +75,70 @@
 
   <main class="work-page">
 
-    <!-- CASE STUDIES (3 Dec): the four write-ups and nothing else. The
-         numbers bar, "How I work" and the list of links went: the resume, the
-         menu and the footer say them. The thesis is the page's point. -->
+    <!-- CASE STUDIES (3 Dec): the write-ups and nothing else. The three
+         server ones lead (from SECURITY_NOTES.md, test_concurrency.py and the
+         security bot's notes), then the game's. The thesis is the page's point. -->
     <section class="w-intro">
-      <p class="w-thesis">Four problems, measured and solved.</p>
-      <p class="w-lede">Each one the same way: time it first, change one thing, then time it again the same
-        way.</p>
+      <p class="w-thesis">Seven problems, measured and solved.</p>
+      <p class="w-lede">Each one the same way: prove the problem first, change one thing, then prove the fix the
+        same way.</p>
     </section>
 
     <!-- THE WRITE-UPS: each led by its result, in the game's own type. -->
-    <section class="w-section" aria-label="The four case studies">
+    <section class="w-section" aria-label="The seven case studies">
+
+      <article class="w-case">
+        <p class="w-figure"><span class="w-num">26</span><span class="w-unit">findings from attacking my own API, 23 closed</span></p>
+        <div class="w-body">
+          <h3>Attacking my own server</h3>
+          <p><strong>The problem.</strong> Tests show a server does what it's asked. They don't show what a player
+            can get away with. So I attacked my own API as a normal, logged-in player with a modified game.</p>
+          <p><strong>What I did.</strong> The first try worked: one request put 99 ember swords, among the best
+            weapons in the game, into a new character's empty bag, and the server kept them. That became the first of
+            26 findings, each written up with what an attacker gets and how it was fixed. Most fixes were the same
+            move: take something the game could write and make it the server's.</p>
+          <p><strong>The result.</strong> 23 are closed, 2 are held to a limit and named in the open, and 1 area
+            came back clean. Two lessons stuck. The gold books balanced across 268 tests while one route still let a
+            player set their own gold, because no test attacked it head-on; now one does. And four fixes marked
+            closed were quietly switched off in production with every test green; now a test checks each one is on,
+            and the server says so when it starts if one isn't.</p>
+        </div>
+      </article>
+
+      <article class="w-case">
+        <p class="w-figure"><span class="w-num">99 of 676</span><span class="w-unit">XP saved from six kills sent at once, before the fix</span></p>
+        <div class="w-body">
+          <h3>Requests that arrive together</h3>
+          <p><strong>The problem.</strong> Found by playing: one swing killed two monsters, the game reported both
+            kills at once, and one kill's XP never arrived. Both requests read the character before either wrote it,
+            so the second write replaced the first. Six kills sent together saved 99 of the 676 XP they promised, and
+            the same race let one loot cell pay out five times.</p>
+          <p><strong>What I did.</strong> Every request that writes now takes the database's write lock before its
+            first read and holds it to the end, so a second one waits and reads what the first wrote. The tests send
+            real requests together on threads and hold the race open 50&nbsp;ms, so it happens every time, not by
+            luck.</p>
+          <p><strong>The result.</strong> Every XP point is saved, a loot cell taken twice pays once, and a purse
+            deposited twice at once is paid once and refused once. Take the lock out and four tests fail.</p>
+        </div>
+      </article>
+
+      <article class="w-case">
+        <p class="w-figure"><span class="w-num">3</span><span class="w-unit">attacks that could never have failed</span></p>
+        <div class="w-body">
+          <h3>A test that can't fail is worse than none</h3>
+          <p><strong>The problem.</strong> A security test that can't fail looks like coverage and protects nothing.
+            I also wanted something that attacks the running server the way an outsider would, to catch a bad deploy
+            that tests on the code can't see.</p>
+          <p><strong>What I did.</strong> A red-team bot starts a real server on a scratch database, signs up fake
+            players, and attacks it over the network: making gold, items and skills from nothing, and healing past the
+            maximum. It checks every attack against the database itself, never the server's own report. Then I
+            tested the bot by breaking the server on purpose, reopening five closed findings one at a time.</p>
+          <p><strong>The result.</strong> Three of its attacks could never have failed: one sent a claim in the
+            wrong shape, one was refused for a different reason before it reached the check it meant to test, and one
+            named a slot the server works out for itself. All three were fixed, and now each reopened finding turns
+            its own attack red.</p>
+        </div>
+      </article>
 
       <article class="w-case">
         <p class="w-figure"><span class="w-num">10,000</span><span class="w-unit">slimes in one horde</span></p>

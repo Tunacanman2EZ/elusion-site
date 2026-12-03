@@ -41,7 +41,7 @@
           <a href="resume.html">Resume<span>Who I am and what I've built</span></a>
           <a href="systems.html">Systems design<span>Economy, combat and difficulty</span></a>
           <a href="built.html" class="active" aria-current="page">Backend<span>The server and its security</span></a>
-          <a href="work.html">Case studies<span>Four problems, measured and solved</span></a>
+          <a href="work.html">Case studies<span>Seven problems, measured and solved</span></a>
       </div>
     </details>
     <a href="about.html">About me</a>
@@ -92,7 +92,7 @@
         <div class="stat-tiles">
           <div class="stat-tile"><div class="n">14,000+</div><div class="l">automated checks</div></div>
           <div class="stat-tile"><div class="n">39</div><div class="l">server areas</div></div>
-          <div class="stat-tile"><div class="n">22</div><div class="l">audit findings</div></div>
+          <div class="stat-tile"><div class="n">26</div><div class="l">audit findings</div></div>
           <div class="stat-tile"><div class="n">1</div><div class="l">small server</div></div>
         </div>
         <div class="playbar">
@@ -247,7 +247,7 @@
             7,000 more inside a real copy of Godot, which
             <a href="https://github.com/Tunacanman2EZ/Elusion_RPG/actions" target="_blank" rel="noopener">run on every push</a>;
             a <strong>red-team bot</strong> that attacks a running server to prove money, items and stats can't be
-            forged; and a <strong>self-audit</strong> of my own API: 22 findings, 19 closed, 2 held to a bound and
+            forged; and a <strong>self-audit</strong> of my own API: 26 findings, 23 closed, 2 held to a bound and
             named in the open, and 1 area that turned up nothing.</p>
         </div>
       </details>
@@ -271,6 +271,10 @@
             players fighting in one area</strong> used about an eighth of one processor core, and 256 about a
             quarter. The real limit is the network, which grows with the square of a crowd, so each game is only
             sent the players near it, and the server tightens itself before a month's data runs over.</p>
+          <p>The API itself, on a two-core box: a read answers in <strong>under 2&nbsp;ms, about 1,000 a
+            second</strong>, and a kill, the heaviest write, saves <strong>about 560 a second</strong>. Two indexes
+            that leave out what the Kingdom board never asks took its slowest queries from <strong>229 and 484&nbsp;ms
+            to 70 and 66&nbsp;ms</strong> on two million rows.</p>
           <div class="about-next">
             <p class="eyebrow">What comes next</p>
             <p>The live world can move to its own machine the day one isn't enough, and the server will run more of
@@ -280,20 +284,83 @@
       </details>
     </div>
 
-    <!-- ONE RULE, IN CODE (3 Dec, the owner: "add backend on my portfolio"):
-         real lines from the API, trimmed where "# ..." says, from the commit
-         that shipped them, so the links never drift. -->
+    <!-- IN CODE (3 Dec, the owner: "add backend on my portfolio ... make
+         collapsable also do one for my gold and ledger"): real lines from
+         the API, trimmed where "# ..." says, from the commit that shipped
+         them, so the links never drift. Gold open to start. -->
     <section class="section b-code-section">
       <div class="section-head">
         <p class="eyebrow">In code</p>
-        <h2>One rule, start to finish</h2>
-        <p>The rule: no monster moves faster than a monster can. The leader's game says where every monster
-          stands ten times a second, and the server holds each move to this check. 175 is the fastest monster's
-          115 a second, plus the half again a stirring land adds.</p>
+        <h2>Two rules, start to finish</h2>
+        <p>Real lines from the server, each with the test that proves it.</p>
       </div>
-      <figure class="b-code-fig">
-        <figcaption><span>The check</span> combatbook.py</figcaption>
-        <pre class="b-code" tabindex="0"><code>MONSTER_TOP_SPEED = 175.0
+      <div class="folds b-code-folds">
+
+        <details class="fold about-fold" id="code-gold" open>
+          <summary><span class="eyebrow">Gold</span><h2 class="fold-title">One way in, one way out</h2><span class="b-tease">Every coin made or destroyed goes through one function and leaves a receipt.</span></summary>
+          <div class="fold-body">
+            <p>Gold changes in exactly one place, <code>gold_delta()</code>. The <code>gold + ? &gt;= 0</code> in its
+              WHERE makes the database check the balance at the moment it writes, so a purse never goes below zero,
+              even with two requests at once. The same transaction writes a row to the ledger, so the gold and its
+              receipt land together or not at all. Then one query checks the books: everything the ledger says was
+              made, minus everything destroyed, must equal all the gold players hold.</p>
+            <figure class="b-code-fig">
+              <figcaption><span>The rule</span> app.py</figcaption>
+              <pre class="b-code" tabindex="0"><code>def gold_delta(db, user_id, slot, delta, reason, detail=""):
+    <span class="c"># ... THE ONLY WAY GOLD MAY CHANGE: every coin made or destroyed comes through here</span>
+    cur = db.execute(
+        "UPDATE saves SET gold = gold + ?, updated_at = ?"
+        " WHERE user_id = ? AND slot = ? AND gold + ? &gt;= 0",
+        (int(delta), int(time.time()), user_id, slot, int(delta)),
+    )
+    if cur.rowcount == 0:
+        <span class="c"># ... a slot that does not exist returns None</span>
+        raise InsufficientGold(
+            "debit of %d would take slot %s below zero" % (delta, slot))
+
+    db.execute(
+        "INSERT INTO gold_ledger (at, user_id, slot, delta, reason, detail)"
+        " VALUES (?, ?, ?, ?, ?, ?)",
+        (int(time.time()), user_id, slot, int(delta), str(reason), str(detail)[:120]),
+    )
+
+def gold_supply(db):
+    <span class="c"># ...</span>
+    recorded = one("SELECT COALESCE(SUM(delta), 0) FROM gold_ledger")
+    carried = one("SELECT COALESCE(SUM(gold), 0) FROM saves")
+    banked = one("SELECT COALESCE(SUM(bank_gold), 0) FROM accounts")
+    <span class="c"># ...</span>
+        "balanced": held == recorded,</code></pre>
+            </figure>
+            <figure class="b-code-fig">
+              <figcaption><span>Its test</span> test_economy.py: 5,000 gold slipped in behind the ledger's back</figcaption>
+              <pre class="b-code" tabindex="0"><code><span class="c"># An audit that cannot fail proves nothing. This writes gold straight into the</span>
+<span class="c"># balances, which is what a dupe or a forgotten code path looks like from the</span>
+<span class="c"># ledger's point of view, and asserts the invariant notices.</span>
+conn = db_conn()
+conn.execute("UPDATE saves SET gold = gold + 5000 WHERE slot = 0")
+conn.commit()
+conn.close()
+
+s = supply()
+check("injected gold is reported as drift", not s["balanced"], s)
+check("drift is the exact amount injected", s["drift"] == 5000, s)</code></pre>
+            </figure>
+            <p class="b-code-after">A dupe or a forgotten code path shows up as drift, to the coin.
+              <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/SECURITY.md#L72-L75" target="_blank" rel="noopener">Security rule 4</a> &middot;
+              <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/app.py#L2553-L2632" target="_blank" rel="noopener">The whole rule</a> &middot;
+              <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/test_economy.py#L292-L311" target="_blank" rel="noopener">Its tests</a></p>
+          </div>
+        </details>
+
+        <details class="fold about-fold" id="code-monsters">
+          <summary><span class="eyebrow">Monsters</span><h2 class="fold-title">No monster moves faster than a monster can</h2><span class="b-tease">The server holds every move a leader's game reports to how a monster could walk.</span></summary>
+          <div class="fold-body">
+            <p>The leader's game says where every monster stands ten times a second, and the server holds each move
+              to this check. 175 is the fastest monster's 115 a second, plus the half again a stirring land adds.</p>
+            <figure class="b-code-fig">
+              <figcaption><span>The rule</span> combatbook.py</figcaption>
+              <pre class="b-code" tabindex="0"><code>MONSTER_TOP_SPEED = 175.0
 MONSTER_SPEED_SLACK = 2.0
 MONSTER_STEP_JUMP = 400.0
 
@@ -314,20 +381,83 @@ def _moved(self, m, x, y, now):
     if span &gt;= SPEED_WINDOW and m.walked / span &gt; most:
         self._moved_wrong(m, now, "monster_too_quick",
                           "a %s at %d px/s, the most is %d" % (m.enemy_id, m.walked / span, most))</code></pre>
-      </figure>
-      <figure class="b-code-fig">
-        <figcaption><span>Its test</span> test_combatbook.py: a monster that jumps 1,500 px in a tenth of a second</figcaption>
-        <pre class="b-code" tabindex="0"><code>book, lead = moving_field()
+            </figure>
+            <figure class="b-code-fig">
+              <figcaption><span>Its test</span> test_combatbook.py: a monster that jumps 1,500 px in a tenth of a second</figcaption>
+              <pre class="b-code" tabindex="0"><code>book, lead = moving_field()
 book.world(lead, {"snap": [[1, SPOT_A["x"] + 20.0, SPOT_A["y"], "walkright", 100]]}, 1.0)
 book.world(lead, {"snap": [[1, SPOT_A["x"] + 1500.0, SPOT_A["y"], "walkright", 100]]}, 1.1)
 _kills, flags = book.take()
 check("a teleport-sized step is a jump: a strike, and written down",
       kinds(flags) == ["monster_jumped"] and len(book.take_strikes()) == 1, kinds(flags))</code></pre>
-      </figure>
-      <p class="b-code-after">Three strikes in ten minutes and the area's monsters go to the next player's game. This
-        is one of 12 tests for the rule, and every test runs on every push.
-        <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/combatbook.py#L526-L572" target="_blank" rel="noopener">The whole check</a> &middot;
-        <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/test_combatbook.py#L1106-L1227" target="_blank" rel="noopener">All 12 tests</a></p>
+            </figure>
+            <p class="b-code-after">Three strikes in ten minutes and the area's monsters go to the next player's game.
+              This is one of 12 tests for the rule, and every test runs on every push.
+              <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/SECURITY.md#L501-L512" target="_blank" rel="noopener">Security rule 50</a> &middot;
+              <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/combatbook.py#L526-L572" target="_blank" rel="noopener">The whole check</a> &middot;
+              <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/test_combatbook.py#L1106-L1227" target="_blank" rel="noopener">All 12 tests</a></p>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- RUNNING IT (3 Dec, from RUNBOOK.md, ARCHITECTURE.md "The guards",
+         LAUNCH_ONE_WAY_DOORS.md and SECURITY_NOTES.md E-24): what keeps the
+         server safe after it ships. Closed to start; each a fold. -->
+    <section class="section b-run-section">
+      <div class="section-head">
+        <p class="eyebrow">Running it</p>
+        <h2>Kept safe after it ships</h2>
+      </div>
+      <div class="folds b-code-folds">
+
+        <details class="fold about-fold" id="backups">
+          <summary><span class="eyebrow">Backups</span><h2 class="fold-title">A backup never restored is a rumour</h2><span class="b-tease">Every night's copy checks itself, and a drill proves one can be brought back.</span></summary>
+          <div class="fold-body">
+            <p>Every night the server copies its database while players are on, opens the copy, checks it from end
+              to end, reads a real row, and reports a failure if any of that goes wrong. It keeps the last 14, takes
+              one more before every update, and only its owner can read them. Copies also live off the machine.</p>
+            <p>A restore drill brings a copy up as a real server, signs up, logs in, and checks the accounts
+              survived, without touching the live file.</p>
+            <p><strong>When it broke.</strong> The first night left three files where one backup was meant. The live
+              database runs in a mode that keeps two side files, and the copy kept the mode, so just opening a backup
+              to check it made two more. Now each copy is switched out of that mode before it closes, a check refuses
+              one that isn't, and a test holds it.</p>
+          </div>
+        </details>
+
+        <details class="fold about-fold" id="guards">
+          <summary><span class="eyebrow">Change</span><h2 class="fold-title">Nothing changes by accident</h2><span class="b-tease">Every route's rules and the database's shape are locked, so loosening one shows up.</span></summary>
+          <div class="fold-body">
+            <ul>
+              <li><strong>Every route, locked.</strong> One line per route: whether it needs a login, the lowest rank
+                allowed, whether it asks for the password again. A change that drops or loosens any of that shows up
+                line by line, and every route that needs a login is called without one and must refuse.</li>
+              <li><strong>The database, locked.</strong> The database a fresh server builds is checked against a saved
+                copy: every table, column, index and constraint.</li>
+              <li><strong>Every write is the owner's.</strong> A scan of the code fails if a write to a player's data
+                isn't limited to that player, and a test sends somebody else's id to every route.</li>
+              <li><strong>The page can't drift from the code.</strong> Each rule on the security page names its test,
+                and a test fails if one doesn't exist.</li>
+            </ul>
+            <p>Over 70 test suites run side by side on every push.</p>
+          </div>
+        </details>
+
+        <details class="fold about-fold" id="launch">
+          <summary><span class="eyebrow">Launch</span><h2 class="fold-title">Built before it was needed</h2><span class="b-tease">The gate that turns away an old game shipped switched off.</span></summary>
+          <div class="fold-body">
+            <p>Before launch I wrote down what gets harder once players arrive, the one-way doors, and closed the ones
+              only code could close. The biggest: telling an old copy of the game from a new one. Every request now
+              carries the game's build, and the server can turn an old one away with <strong>426 Upgrade
+              Required</strong>, naming the version it needs.</p>
+            <p>It shipped switched off. A number typed wrong months early can't lock out the first players, and
+              turning it on is one request on the day it's needed.</p>
+          </div>
+        </details>
+
+      </div>
     </section>
 
     <section class="section">
