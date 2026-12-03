@@ -145,7 +145,7 @@
       </div>
       <p class="story-tag">One world, two old friends, and a stubborn refusal to stand still.</p>
       <p class="story-sub">I'm <strong>Robert</strong>. I came to Elusion with <strong>zero coding experience</strong>
-          &mdash; no background, no shortcut &mdash; and built it solo up to launch, until it outgrew the setting
+          (no background, no shortcut) and built it solo up to launch, until it outgrew the setting
           it started as and became something <em>complete</em>: not a demo, but a real game with a real server behind
           it. Now my team is back: <strong>AllMind</strong>, a friend of more than ten years, who gave Elusion its
           first push.</p>
@@ -161,13 +161,13 @@
       <details class="fold about-fold" open>
         <summary><span class="eyebrow">The developer</span><h2 class="fold-title">Learning by building</h2></summary>
         <div class="about-main fold-body">
-          <p>I was one of the first to enroll at <strong>Maestro College</strong>, back in September 2025 &mdash;
+          <p>I was one of the first to enroll at <strong>Maestro College</strong>, back in September 2025,
             and I don't just take the lessons, I build with them. Elusion began only a few weeks in, and
             everything I've learned since has gone straight into it, sharpened against a real project instead of
             a worksheet. That's what keeps the work accurate and the pace honest: none of it is learning for its
-            own sake, all of it is load-bearing. And I've tried to bring my classmates with me the whole way &mdash;
+            own sake, all of it is load-bearing. And I've tried to bring my classmates with me the whole way:
             leading from the front by shipping real work, not just talking about it. The more the game
-            grows, the more I go back and rebuild &mdash; and mixing the learning with the building has taught me more
+            grows, the more I go back and rebuild, and mixing the learning with the building has taught me more
             than either could alone.</p>
         </div>
       </details>
@@ -176,10 +176,10 @@
         <summary><span class="eyebrow">The team</span><h2 class="fold-title">Back together</h2></summary>
         <div class="about-main fold-body">
           <p>I met <strong>AllMind</strong> in <strong>Mirage Realms</strong>, where we shared a guild, and we went on
-            to play <strong>Mystera Legacy</strong> and <strong>Darza's Dominion</strong> together &mdash; at least ten
+            to play <strong>Mystera Legacy</strong> and <strong>Darza's Dominion</strong> together: at least ten
             years of friendship, and absolute trust in each other.</p>
           <p>When I first started Elusion, he gave me a push: he helped make some of my UI and the inventory. It
-            wasn't much, but it was enough to give me something solid to carry the game &mdash; even while I changed
+            wasn't much, but it was enough to give me something solid to carry the game, even while I changed
             the code twenty times over just to see how it worked. Then I asked him to let me code alone for a year.
             When I brought him back to see my progress, the results were good, and he's co-owner now: in the game
             he wears the <strong>CO&#8209;OWNER</strong> badge. Every push since that first one has been mine, and
@@ -191,15 +191,15 @@
         <summary><span class="eyebrow">The game</span><h2 class="fold-title">What Elusion is</h2></summary>
         <div class="about-main fold-body">
           <p>Elusion is a top-down action RPG made in <strong>Godot 4</strong> (GDScript), backed by a
-            <strong>Python / Flask</strong> server with a SQLite database. It runs a full loop &mdash; town, combat,
+            <strong>Python / Flask</strong> server with a SQLite database. It runs a full loop (town, combat,
             loot, pets, fishing, cooking, a smith, other players right there with you in parties and guilds, and player-to-player trading
-            over a taxed economy &mdash; from the safe
+            over a taxed economy) from the safe
             streets out through a mysterious portal, into a world that only gets harder the deeper you go.</p>
           <div class="about-next">
             <p class="eyebrow">Where it's headed</p>
-            <p>Right now that's Layer 1 &mdash; six elemental bosses and the Crowned Beholder. Past
+            <p>Right now that's Layer 1: six elemental bosses and the Crowned Beholder. Past
               it, the game goes <strong>down</strong>. The deep is where Elusion stops being a solo climb and
-              becomes <strong>group raids</strong> &mdash; coordinated fights that punish a careless party and pay out
+              becomes <strong>group raids</strong>: coordinated fights that punish a careless party and pay out
               in score for the kingdom. That's the game I'm building toward.</p>
           </div>
         </div>
@@ -211,15 +211,15 @@
           <p>What I care about most is treating it like real software. For a game with a server, that means
             assuming the player is hostile: saves are <strong>server-authoritative</strong>, the gold economy is
             double-entry, and a <strong>red-team bot attacks a live server</strong> to prove money, items, and
-            stats can't be forged. There are over <strong>14,000 automated checks</strong> behind it &mdash; more than 7,000
-            against the server, and 7,000 more running inside a real Godot instance &mdash; and I ran a
-            <strong>security self-audit against my own API</strong> &mdash; twenty-two findings, nineteen closed, the rest
+            stats can't be forged. There are over <strong>14,000 automated checks</strong> behind it (more than 7,000
+            against the server, and 7,000 more running inside a real Godot instance) and I ran a
+            <strong>security self-audit against my own API</strong>: twenty-two findings, nineteen closed, the rest
             named out in the open rather than hidden. <a href="built.html">How it's built</a> has the whole picture.</p>
           <div class="about-story">
             <p class="eyebrow">What the tests are for</p>
             <p>The test count is the least interesting part of that, though, and I'd rather say what it is actually
               for. In September the game healed a character on the player's machine instead of asking the server,
-              and the server caught it &mdash; trimmed the health back to what regeneration could honestly produce, wrote
+              and the server caught it: trimmed the health back to what regeneration could honestly produce, wrote
               a line in the log saying so, and kept doing it every time anyone died until I finally read the log.
               That is the whole idea. The tests and the audit aren't there to make a number go up; they're there so
               the game notices when I am the one who got it wrong.</p>
@@ -230,7 +230,7 @@
       <details class="fold about-fold">
         <summary><span class="eyebrow">How I work</span><h2 class="fold-title">A tool, not the wheel</h2></summary>
         <div class="about-main fold-body">
-          <p>I use AI the way I was trained to in school &mdash; as a tool, not the wheel. Everything starts with an
+          <p>I use AI the way I was trained to in school, as a tool, not the wheel. Everything starts with an
             idea and a few sharp questions; I lean on <strong>Claude</strong> to reinforce my notes and
             pressure-test my thinking, then I read and edit what comes back, fact-check it, and test it more than
             one way before it stays. When my reasoning and the running engine disagree, the engine wins and I
@@ -241,11 +241,11 @@
       <details class="fold about-fold">
         <summary><span class="eyebrow">Why</span><h2 class="fold-title">It's personal</h2></summary>
         <div class="about-main fold-body">
-          <p>Underneath the engineering, Elusion is personal. It comes out of my own life &mdash; the challenges I've
+          <p>Underneath the engineering, Elusion is personal. It comes out of my own life: the challenges I've
             come through, and a real love for art, music, and sound that I want people to feel in every corner of
             it. Coming from where I have, this is the game I'm hoping will lift my life, and the one I want to
             gather the most welcoming, positive community I can around. That's why the standard never drops.</p>
-          <p>Now the school is closing its doors &mdash; but I'm not closing this down. If anything it's pushed me
+          <p>Now the school is closing its doors, but I'm not closing this down. If anything it's pushed me
             harder: I give Elusion everything I've got, every single day, and I keep going because I can't stand
             still. This is what a year of that looks like.</p>
         </div>
@@ -267,8 +267,8 @@
         <div class="artist-card">
           <p class="artist-role">Co-owner</p>
           <h3><a href="https://allmind.dev/" target="_blank" rel="noopener">AllMind</a></h3>
-          <p>A self-taught coder, five years in. Helped with Elusion's first push &mdash; some of the UI and its
-            first working inventory &mdash; and co-owner since, while he builds his own game, Void Simulacrum.</p>
+          <p>A self-taught coder, five years in. Helped with Elusion's first push, some of the UI and its
+            first working inventory, and co-owner since, while he builds his own game, Void Simulacrum.</p>
           <p class="artist-realname">Charles E. Clemmey Jr. &middot;
             <a href="mailto:allmind@allmind.dev">allmind@allmind.dev</a></p>
         </div>
@@ -287,7 +287,7 @@
       <div class="sim-callout about-callout">
         <div class="t">
           <h3>Want to build it with us?</h3>
-          <p>Art, music, writing, testing, code or community &mdash; tell me a little about you.</p>
+          <p>Art, music, writing, testing, code or community: tell me a little about you.</p>
         </div>
         <a class="btn primary" href="join.html">Join the Team</a>
       </div>

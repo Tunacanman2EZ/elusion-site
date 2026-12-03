@@ -63,13 +63,13 @@
     // would make the total quietly disagree with what actually came in, which
     // is the exact thing a ledger exists to prevent.
     var tipRow = el("div", "ledger-row ledger-personal");
-    tipRow.appendChild(el("span", "l", "Hot cocoa — personal, not for art"));
+    tipRow.appendChild(el("span", "l", "Hot cocoa: personal, not for art"));
     tipRow.appendChild(el("span", "n", money(L.currency, tips)));
     mount.appendChild(tipRow);
 
     if (total === 0) {
       mount.appendChild(el("p", "ledger-empty",
-        "Nothing in yet — the first contribution opens it."));
+        "Nothing in yet. The first contribution opens it."));
     }
     if (L.updated) mount.appendChild(el("p", "ledger-updated", "Last updated " + L.updated));
   }

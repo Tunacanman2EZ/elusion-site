@@ -80,26 +80,12 @@
     <p class="lore-opening">Everything a new player asks in the first hour, in one place: what dying costs,
       what drops, what each land does to you, how the Endless works, and the shortcuts that save you clicks.</p>
 
-    <nav class="guide-toc" aria-label="On this page">
-      <a href="#basics">The basics</a>
-      <a href="#classes">Classes and skills</a>
-      <a href="#dying">Falling and dying</a>
-      <a href="#loot">Loot</a>
-      <a href="#lands">The lands</a>
-      <a href="#minigames">Minigames</a>
-      <a href="#endless">The Endless</a>
-      <a href="#healers-run">The Healer's Run</a>
-      <a href="#shop">Shop, bank, trading</a>
-      <a href="#together">Playing together</a>
-      <a href="#keys">Shortcuts</a>
-      <a href="#help">When something goes wrong</a>
-    </nav>
 
     <div class="lore-path guide">
 
-      <section class="lore-chapter" id="basics">
-        <p class="eyebrow">Start here</p>
-        <h2>The basics</h2>
+      <details class="lore-chapter lore-fold" id="basics" open>
+        <summary><span class="eyebrow">Start here</span><h2>The basics</h2></summary>
+        <div class="lore-fold-body">
         <p>Elusion is free to play, and your progress lives on the server, not on your computer. Play in the
           browser at <a href="https://play.elusionrpg.com">play.elusionrpg.com</a> or in the desktop game; the
           same account works in both.</p>
@@ -114,11 +100,12 @@
           <li><strong>A new character starts with potions:</strong> five Tiny Health Potions on hotbar key 1 and five
             Tiny Mana Potions on key 2.</li>
         </ul>
-      </section>
+        </div>
+      </details>
 
-      <section class="lore-chapter" id="classes">
-        <p class="eyebrow">Your character</p>
-        <h2>Classes, skills and levels</h2>
+      <details class="lore-chapter lore-fold" id="classes">
+        <summary><span class="eyebrow">Your character</span><h2>Classes, skills and levels</h2></summary>
+        <div class="lore-fold-body">
         <p>There are four classes, and each trains one skill half again as fast as the others do. Levels come
           from kills; about eight hours of play takes a character to level 22.</p>
         <div class="guide-table-wrap">
@@ -143,11 +130,12 @@
         </ul>
         <p>Gear shows the level it needs. The shop sells a piece to anyone, but you can only wear it once you
           reach that level.</p>
-      </section>
+        </div>
+      </details>
 
-      <section class="lore-chapter" id="dying">
-        <p class="eyebrow">When you fall</p>
-        <h2>Falling and dying</h2>
+      <details class="lore-chapter lore-fold" id="dying">
+        <summary><span class="eyebrow">When you fall</span><h2>Falling and dying</h2></summary>
+        <div class="lore-fold-body">
         <p>When your health reaches zero you choose: pay to revive and keep everything, or return to character
           select and lose what you carried and wore. Your bank is never touched either way.</p>
         <div class="guide-table-wrap">
@@ -169,11 +157,12 @@
           <li><strong>The Endless is different:</strong> falling there is not a death. You wake by your chest on
             1 health, keeping everything (see <a href="#endless">The Endless</a>).</li>
         </ul>
-      </section>
+        </div>
+      </details>
 
-      <section class="lore-chapter" id="loot">
-        <p class="eyebrow">What drops</p>
-        <h2>Loot</h2>
+      <details class="lore-chapter lore-fold" id="loot">
+        <summary><span class="eyebrow">What drops</span><h2>Loot</h2></summary>
+        <div class="lore-fold-body">
         <p>A kill drops a bag only you can open, and it lasts 45 seconds on the ground (5 minutes if it holds a
           mythic). The timer pauses while the bag is open. In a party, everyone who hit the monster gets a bag of
           their own.</p>
@@ -204,11 +193,12 @@
         </div>
         <p>The mythic weapons are the Double Axe (warrior), the Meteorite (mage) and Dynamite (tank); the healer has
           none yet. Finding one off a monster puts a red banner on every player's screen.</p>
-      </section>
+        </div>
+      </details>
 
-      <section class="lore-chapter" id="lands">
-        <p class="eyebrow">The world</p>
-        <h2>The lands and their elements</h2>
+      <details class="lore-chapter lore-fold" id="lands">
+        <summary><span class="eyebrow">The world</span><h2>The lands and their elements</h2></summary>
+        <div class="lore-fold-body">
         <p>The world has seven lands, each with its own element, monsters and boss. Their attacks put effects on
           you, and armour that resists a land's element takes some of its hits away.</p>
         <div class="guide-table-wrap">
@@ -231,34 +221,35 @@
           is told which. Its monsters glow in its colour, hit harder, have more health and move faster, but drop
           loot more often, and your resistance to that land counts for more while it stirs. In the Big Field its
           monsters swell too: two of each stand where one stood (up to four), real ones that pay like any other. The
-          line at the top of your screen says which land stirs and where - "the Fortress, south-east".</p>
-      </section>
+          line at the top of your screen says which land stirs and where: "the Fortress, south-east".</p>
+        </div>
+      </details>
 
-      <section class="lore-chapter" id="minigames">
-        <p class="eyebrow">Between fights</p>
-        <h2>Minigames</h2>
+      <details class="lore-chapter lore-fold" id="minigames">
+        <summary><span class="eyebrow">Between fights</span><h2>Minigames</h2></summary>
+        <div class="lore-fold-body">
         <p>Press <strong>Minigames</strong> on the bar at the bottom of the screen. The card lists every game with
           its tags: how often you may play it, which class it is built for, and whether it is still being tested.
           <strong>Go</strong> starts one; inside, the same button reads <strong>Leave</strong>.</p>
         <ul class="guide-list">
-          <li><strong>The Endless</strong> &mdash; open, once a day, any class, alone or with up to three party
+          <li><strong>The Endless</strong>: open, once a day, any class, alone or with up to three party
             members. A horde that never stops, and a chest of loot (below).</li>
-          <li><strong>The Healer's Run</strong> &mdash; open, three runs a day, for the healer. A shooter up a
+          <li><strong>The Healer's Run</strong>: open, three runs a day, for the healer. A shooter up a
             crypt path that pays gold (below).</li>
-          <li><strong>The Mage's Stand</strong> &mdash; open, for the mage. Hold the wall above the gate with
+          <li><strong>The Mage's Stand</strong>: open, for the mage. Hold the wall above the gate with
             your meteors while the horde comes in waves, and bombers break the wall anywhere. Go with your party
             and up to four of you share one wall, two each side of the gate.</li>
-          <li><strong>The Descent</strong> &mdash; open, any class. A roguelike down seven floors, one for
-            every land, and on into the Deep: pick a door to each next room &mdash; an upgrade, gold, an elite, the
-            keeper, or an Impossible room &mdash; while each floor's keeper throws its hazards at you, the floor itself
+          <li><strong>The Descent</strong>: open, any class. A roguelike down seven floors, one for
+            every land, and on into the Deep: pick a door to each next room (an upgrade, gold, an elite, the
+            keeper, or an Impossible room) while each floor's keeper throws its hazards at you, the floor itself
             fights back with lasers and elemental hazards that react to each other (a spark in poison gas explodes),
             and elements stack on you until they burst. Go down with
             your party and you share one run.</li>
-          <li><strong>The Forge</strong> &mdash; open, once a day, any class, though the tank lasts longest.
+          <li><strong>The Forge</strong>: open, once a day, any class, though the tank lasts longest.
             Hold the anvil while lava floods the island slice by slice; fire sprites drop their loot into your
             chest, the tank's aura pushes the lava back to make paths, and your best time is kept. Go in with
             your party and you share one island: fall, and you wait by the anvil while the rest hold on.</li>
-          <li><strong>Cut the Cloth</strong> &mdash; open, three runs a day, any class, played from town.
+          <li><strong>Cut the Cloth</strong>: open, three runs a day, any class, played from town.
             The healer's shot rides the edge of an old enchanted map and cuts lines through it; close a line and every
             piece with no slime on it dissolves. A slime touching your open line costs a life, and saws ride the edge.
             Each round is a different map with its own trick, every fifth round the Plague Mother must be sealed into
@@ -271,11 +262,12 @@
           floors. A new game is played by the team while it is built, marked
           <strong>in testing</strong> on the card, and opens to everyone when it is ready; the
           <a href="updates.html">updates</a> say when.</p>
-      </section>
+        </div>
+      </details>
 
-      <section class="lore-chapter" id="endless">
-        <p class="eyebrow">The minigame</p>
-        <h2>The Endless</h2>
+      <details class="lore-chapter lore-fold" id="endless">
+        <summary><span class="eyebrow">The minigame</span><h2>The Endless</h2></summary>
+        <div class="lore-fold-body">
         <p>The Endless is a once-a-day horde run, alone or with up to three party members, and its elites and
           bosses fill a chest with loot. Open the <strong>Minigames</strong> button on the bar and press
           <strong>Go</strong>; your day starts the moment you press it.</p>
@@ -303,11 +295,12 @@
           <li><strong>Leaving:</strong> the Minigames card's <strong>Leave</strong>, or the ladder in the corridor.
             With loot still in the chest, both ask twice.</li>
         </ul>
-      </section>
+        </div>
+      </details>
 
-      <section class="lore-chapter" id="healers-run">
-        <p class="eyebrow">The healer's minigame</p>
-        <h2>The Healer's Run</h2>
+      <details class="lore-chapter lore-fold" id="healers-run">
+        <summary><span class="eyebrow">The healer's minigame</span><h2>The Healer's Run</h2></summary>
+        <div class="lore-fold-body">
         <p>A shooter with your healer as the ship: she walks up a crypt path, always firing, and the waves come at
           her. Play your healer, stand in town, open <strong>Minigames</strong> and press <strong>Go</strong> on the
           Healer's Run. You get three runs a day; the card says how many are left.</p>
@@ -315,18 +308,19 @@
           <li><strong>Move to dodge.</strong> You fire on your own; your job is to stay out of the bullets and
             the pillars. Pushed off the bottom of the path, you lose a life.</li>
           <li><strong>Power-ups</strong> drop from kills: more shots (one, then two, four, six and eight, and a laser
-            past that), and a meteor that locks onto the boss or the toughest monster &mdash; press Space to fire it. Potions add a life.</li>
+            past that), and a meteor that locks onto the boss or the toughest monster: press Space to fire it. Potions add a life.</li>
           <li><strong>Lives:</strong> three to start, five at most. A hit costs a life and a step of your shots.</li>
           <li><strong>Gold</strong> counts up on the screen for every wave passed, every boss and the goal, up to
             20,000 for a whole run. It is paid to your character when you press <strong>Leave</strong> (or
             <strong>Again</strong>, which pays and starts the day's next run). Escape is Leave; during a run it
             asks twice.</li>
         </ul>
-      </section>
+        </div>
+      </details>
 
-      <section class="lore-chapter" id="shop">
-        <p class="eyebrow">Money</p>
-        <h2>Shop, bank and trading</h2>
+      <details class="lore-chapter lore-fold" id="shop">
+        <summary><span class="eyebrow">Money</span><h2>Shop, bank and trading</h2></summary>
+        <div class="lore-fold-body">
         <p>The shop sells iron to amethyst gear and buys back almost anything at 5% of its value. The bank is
           shared by every character on the account. Trades between players carry a small tax.</p>
         <h3>The shop</h3>
@@ -354,11 +348,12 @@
           <li><strong>The 48-hour hold:</strong> a mythic or Perfect piece you got from loot or the shop cannot be
             traded for 48 hours.</li>
         </ul>
-      </section>
+        </div>
+      </details>
 
-      <section class="lore-chapter" id="together">
-        <p class="eyebrow">Together</p>
-        <h2>Playing with others</h2>
+      <details class="lore-chapter lore-fold" id="together">
+        <summary><span class="eyebrow">Together</span><h2>Playing with others</h2></summary>
+        <div class="lore-fold-body">
         <p>Everyone in an area sees each other and fights the same monsters, and each player who lands a hit gets
           their own loot bag.</p>
         <ul class="guide-list">
@@ -379,11 +374,12 @@
           <li><strong>Report</strong> a chat line or a player; staff see every report, grouped by player.</li>
           <li>Staff can mute, kick or ban, always with a reason, and every action is logged.</li>
         </ul>
-      </section>
+        </div>
+      </details>
 
-      <section class="lore-chapter" id="keys">
-        <p class="eyebrow">Keys</p>
-        <h2>Handy shortcuts</h2>
+      <details class="lore-chapter lore-fold" id="keys">
+        <summary><span class="eyebrow">Keys</span><h2>Handy shortcuts</h2></summary>
+        <div class="lore-fold-body">
         <p>The rule to remember: with a window open beside your bag, double-clicking an item in the bag sends it to
           that window. Keys can be changed in Controls.</p>
         <div class="guide-table-wrap">
@@ -397,7 +393,7 @@
               <tr><td>1 to 0</td><td>Use the item on that hotbar key</td></tr>
               <tr><td>I</td><td>Your bag</td></tr>
               <tr><td>M</td><td>The map: the whole area, with a mouse wheel to zoom and a drag to look around</td></tr>
-              <tr><td>- and =, or the mouse wheel</td><td>Zoom the camera out and back in</td></tr>
+              <tr><td>Minus and equals, or the mouse wheel</td><td>Zoom the camera out and back in</td></tr>
               <tr><td>H</td><td>The Controls card: every key, each one a button to change it</td></tr>
               <tr><td>Escape</td><td>Close the open window</td></tr>
               <tr><td>Right-click an item</td><td>Use it; on your gear doll, take it off</td></tr>
@@ -410,11 +406,12 @@
         </div>
         <p>On a touch screen, holding a finger on an item does what a right-click or a double-click would. Every
           item's tooltip says how it is used.</p>
-      </section>
+        </div>
+      </details>
 
-      <section class="lore-chapter" id="help">
-        <p class="eyebrow">Help</p>
-        <h2>When something goes wrong</h2>
+      <details class="lore-chapter lore-fold" id="help">
+        <summary><span class="eyebrow">Help</span><h2>When something goes wrong</h2></summary>
+        <div class="lore-fold-body">
         <p>The game tells you when it loses the server, and nothing the server has saved is lost by a dropped
           connection.</p>
         <ul class="guide-list">
@@ -426,19 +423,19 @@
           <li><strong>Maintenance:</strong> a notice counts down before the server closes.</li>
           <li><strong>Bag full:</strong> a take from a loot bag or chest that will not fit stays where it was. Make
             room and take it again; coins and lusions always fit.</li>
-          <li><strong>Bugs and help:</strong> <a href="mailto:elusionrpg@gmail.com">email elusionrpg@gmail.com</a>
-            &mdash; a bug report is worth more than you think. The game also reports its own errors to the team.</li>
+          <li><strong>Bugs and help:</strong> <a href="mailto:elusionrpg@gmail.com">email elusionrpg@gmail.com</a>. A bug report is worth more than you think. The game also reports its own errors to the team.</li>
         </ul>
-      </section>
+        </div>
+      </details>
     </div>
 
-    <p class="lore-footnote">Elusion is still being built, so a number here can change with an update &mdash;
+    <p class="lore-footnote">Elusion is still being built, so a number here can change with an update:
       <a href="updates.html">the updates page</a> says what moved.</p>
 
     <div class="sim-callout lore-callout">
       <div class="t">
         <h3>Ready to try it?</h3>
-        <p>Free, in your browser &mdash; on a PC with a keyboard and mouse, or on a phone held sideways.</p>
+        <p>Free, in your browser: on a PC with a keyboard and mouse, or on a phone held sideways.</p>
       </div>
       <a class="btn primary" href="https://play.elusionrpg.com">Play now</a>
     </div>
@@ -458,6 +455,25 @@
     <p>© 2026 Elusion RPG &middot; ElusionRPG &middot; elusionrpg.com. All rights reserved.</p>
   </footer>
 
+  <script>
+    /* A link to a folded chapter (this page's list, or another page's card)
+       opens it first, so it lands on words, not on a closed heading. */
+    (function () {
+      function openFor(hash) {
+        if (!hash || hash.length < 2) return;
+        var el = document.getElementById(decodeURIComponent(hash.slice(1)));
+        if (!el) return;
+        var d = el.closest("details");
+        while (d) { d.open = true; d = d.parentElement && d.parentElement.closest("details"); }
+      }
+      openFor(location.hash);
+      window.addEventListener("hashchange", function () { openFor(location.hash); });
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (a) openFor(a.getAttribute("href"));
+      });
+    })();
+  </script>
   <script src="script.js"></script>
   <script src="visits.js"></script>
 </body>

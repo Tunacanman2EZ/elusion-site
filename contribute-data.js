@@ -27,7 +27,7 @@ window.CONTRIBUTE = {
   prices: [
     { kind: "A character", price: "$200" },
     { kind: "An enemy",    price: "$200" },
-    { kind: "A prop",      price: "$25–$50" }
+    { kind: "A prop",      price: "$25 to $50" }
   ],
 
   ledger: {

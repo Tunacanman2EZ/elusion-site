@@ -2526,3 +2526,61 @@ footer > p { margin: 0; color: #8c8376; font-size: 0.85rem; }
   .bw-map .bw-wide { display: none; }
   .bw-map .bw-tall { display: block; }
 }
+
+/* THE GUIDE AND THE LORE, FOLDED (3 Dec, the owner: "make the basics page
+   drop downs also ... guide and lore"). Each chapter stays a node on its
+   line, and its eyebrow and title open and close the rest: the first open,
+   a link to one opens it (the script at the foot of each page). */
+.lore-fold { padding: 12px 0 12px; }
+.lore-fold[open] { padding-bottom: 24px; }
+.lore-fold::before { top: 13px; }
+.lore-fold > summary {
+  list-style: none; cursor: pointer; position: relative; padding-right: 34px;
+}
+.lore-fold > summary::-webkit-details-marker { display: none; }
+.lore-fold > summary .eyebrow { display: block; }
+.lore-fold > summary h2 { margin: 0; line-height: 1.3; }
+.lore-fold > summary::after {
+  content: ""; position: absolute; right: 8px; top: 50%; width: 9px; height: 9px;
+  border-right: 2px solid #dab363; border-bottom: 2px solid #dab363;
+  transform: translateY(-75%) rotate(45deg);
+}
+.lore-fold[open] > summary::after { transform: translateY(-25%) rotate(-135deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .lore-fold > summary::after { transition: transform 0.15s ease; }
+}
+.lore-fold > summary:hover h2 { color: #f0d08a; }
+.lore-fold > summary:focus-visible { outline: 2px solid #dab363; outline-offset: 4px; border-radius: 8px; }
+.lore-fold-body { padding-top: 12px; }
+.lore-fold.deep > summary::after { border-color: #a78bfa; }
+.lore-fold.deep > summary:hover h2 { color: #ddd6fe; }
+.lore-fold.deep[open] { padding-bottom: 8px; }
+/* The chapter with a picture: the picture sits beside the words inside the
+   fold, not beside the title. */
+.lore-fold.has-art { display: block; }
+.lore-fold.has-art > .lore-fold-body {
+  display: grid; grid-template-columns: minmax(0, 1fr) 210px; column-gap: 28px; align-items: start;
+}
+.lore-fold.has-art .crown-row { grid-column: 1 / -1; }
+.lore-fold-body .lore-art { margin-top: 0; }
+@media (max-width: 760px) {
+  .lore-fold.has-art > .lore-fold-body { display: block; }
+  .lore-fold-body .lore-art { margin: 0 auto 16px; }
+}
+/* A closed chapter says what is inside in a line of its own words, gone
+   once it is open (its first lines say it there); and each open chapter
+   ends with the way on to the next, which folds this one away. */
+.lore-fold > summary .lore-tease {
+  display: block; margin-top: 4px; color: #a6a39f; font-size: 0.95rem; line-height: 1.5;
+}
+.lore-fold[open] > summary .lore-tease { display: none; }
+.lore-fold.deep > summary .lore-tease { color: #b4a9d6; }
+.lore-fold { scroll-margin-top: 16px; }
+.lore-next-wrap { margin: 6px 0 0 !important; text-align: right; }
+.lore-fold.has-art .lore-next-wrap { grid-column: 1 / -1; }
+.lore-next {
+  display: inline-block; padding: 6px 2px; color: #dab363; font-weight: bold; font-size: 0.95rem;
+  text-decoration: none; border-bottom: 1px solid rgba(218, 179, 99, 0.45);
+}
+.lore-next:hover, .lore-next:focus-visible { color: #f0d08a; border-bottom-color: #f0d08a; }
+.lore-fold.deep .lore-next { color: #c4b5fd; border-bottom-color: rgba(167, 139, 250, 0.5); }

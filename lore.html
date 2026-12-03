@@ -76,9 +76,9 @@
     <!-- ===== THE PORTAL - the home page's hero, for the story ===== -->
     <section class="hero lore-hero">
       <div class="hero-text">
-        <p class="tagline">A brief telling of where Elusion begins &mdash; and how much deeper it goes.</p>
+        <p class="tagline">A brief telling of where Elusion begins, and how much deeper it goes.</p>
         <div class="cta-row">
-          <a class="btn primary" href="https://play.elusionrpg.com">Step through &mdash; play free</a>
+          <a class="btn primary" href="https://play.elusionrpg.com">Step through: play free</a>
           <a class="btn ghost" href="simulator.html">Explore the Boss Sim</a>
         </div>
         <p class="platform-note">Seven elements, four classes, and one great eye waiting at the end of Layer 1.</p>
@@ -89,7 +89,7 @@
       <div class="game-screen portal-screen">
         <div class="screen-media">
           <img src="images/portal.gif" alt="The portal" width="192" height="192" />
-          <span class="caption">The portal &mdash; no one agrees where it goes</span>
+          <span class="caption">The portal: no one agrees where it goes</span>
         </div>
         <div class="playbar">
           <span><span class="dot"></span>The portal is open</span>
@@ -101,28 +101,27 @@
     <!-- Said up front, and again at the end: none of this is final. -->
     <div class="dev-notice" role="note">
       <span class="dev-badge">In development</span>
-      <p>Elusion is still being built. Everything on this page &mdash; the world, the monsters, the gear
-        and every number &mdash; is subject to change.</p>
+      <p>Elusion is still being built. Everything on this page (the world, the monsters, the gear
+        and every number) is subject to change.</p>
     </div>
 
     <p class="lore-opening">It starts in town, where the streets are safe and the coin is honest. Then there's the
-      <strong>portal</strong>. No one agrees on what it is or where it goes &mdash; only that it's open, and
-      that it pulls. Step through, and the world past it does not welcome you: the farther you go, the
-      harder it gets &mdash; stranger ground, meaner things, less room for a single mistake.</p>
+      <strong>portal</strong>. No one agrees on what it is or where it goes, only that it's open, and
+      that it pulls. Step through, and the world past it does not welcome you. The farther you go, the harder it gets: stranger ground, meaner things, less room for a single mistake.</p>
 
     <!-- ===== THE CHAPTERS, down a line that darkens as it goes, the way the
          world does. Each node on it is one chapter. ===== -->
     <div class="lore-path">
 
-      <article class="lore-chapter">
-        <p class="eyebrow">Chapter I</p>
-        <h2>Seven Elements</h2>
+      <details class="lore-chapter lore-fold" id="seven-elements" open>
+        <summary><span class="eyebrow">Chapter I</span><h2>Seven Elements</h2><span class="lore-tease">Everything that lives past the portal belongs to one of seven elements.</span></summary>
+        <div class="lore-fold-body">
         <p>Everything that lives past the portal belongs to one of seven elements, and the Big Field is laid
           out by them, a wing for each round the Crossroads where you arrive. Light and wind are the gentlest,
           the first anyone learns to fight, in the courts to the west. Water and ice come next, in the long halls
           either side of the chasm, then earth in the caverns, then fire behind the fortress walls.
           Deepest of all is <strong>dark</strong>, down the descent, where even the slimes are dangerous. Every element pays
-          back what it costs you &mdash; iron gear from the first two, then jade, cobalt and amethyst, and
+          back what it costs you: iron gear from the first two, then jade, cobalt and amethyst, and
           from the dark, rarely, <strong>ember</strong>.</p>
 
         <!-- The game's own element colours (src/shared/element.gd); dark is lifted
@@ -137,20 +136,21 @@
           <li class="land" style="--el:#FF6A1F"><span class="g">&#128293;</span><span class="n">Fire</span><span class="t">Amethyst</span></li>
           <li class="land" style="--el:#8B5CF6"><span class="g">&#9790;</span><span class="n">Dark</span><span class="t">Rarely ember</span></li>
         </ol>
-      </article>
+          <p class="lore-next-wrap"><a class="lore-next" href="#the-crowned">Next: The Crowned&nbsp;&rarr;</a></p>
+        </div>
+      </details>
 
-      <article class="lore-chapter has-art">
+      <details class="lore-chapter lore-fold has-art" id="the-crowned">
+        <summary><span class="eyebrow">Chapter II</span><h2>The Crowned</h2><span class="lore-tease">One great eye, crowned like a king.</span></summary>
+        <div class="lore-fold-body">
         <div class="lore-text">
-          <p class="eyebrow">Chapter II</p>
-          <h2>The Crowned</h2>
           <p>The first great thing past the portal is the <strong>Crowned Beholder</strong>: one
             great eye crowned like a king, ringed with lesser eyes on restless stalks. It does not chase. It
-            does not need to. It hangs in the air and turns the ground itself against you &mdash; rings of spikes
+            does not need to. It hangs in the air and turns the ground itself against you: rings of spikes
             that erupt where you're about to stand, walls of them that close the room to a single gap.
             Every eye watches a different death. Read the telegraphs and live; miss one and don't. And it
             is only <strong>Layer 1</strong>.</p>
-          <p>It wears seven crowns, one for every element. Six are light, wind, water, ice, earth and fire
-            &mdash; each colors the Beholder's patterns and its patience: the same eye seen through six
+          <p>It wears seven crowns, one for every element. Six are light, wind, water, ice, earth and fire. Each colors the Beholder's patterns and its patience: the same eye seen through six
             different lights. The seventh is bound to the <strong>dark</strong>, and that one is the strongest
             of them.</p>
         </div>
@@ -168,16 +168,17 @@
           <span class="crown seventh" style="--el:#8B5CF6" title="Dark">&#9819;</span>
           <span class="crown-note">Six elements &middot; and the seventh, the dark</span>
         </div>
-      </article>
+          <p class="lore-next-wrap"><a class="lore-next" href="#the-things-between">Next: The Things Between&nbsp;&rarr;</a></p>
+        </div>
+      </details>
 
-      <article class="lore-chapter">
-        <p class="eyebrow">Chapter III</p>
-        <h2>The Things Between</h2>
+      <details class="lore-chapter lore-fold" id="the-things-between">
+        <summary><span class="eyebrow">Chapter III</span><h2>The Things Between</h2><span class="lore-tease">The way down is not empty.</span></summary>
+        <div class="lore-fold-body">
         <p>The way down is not empty. Slimes that split when struck, sprites that spit fire and
           lightning, mages that raise thorns from the dirt, snipers that punish a careless step and
-          skeletons that hold the crypt with the sword &mdash; seven families of them, most in every element. Clear them, and the world gives back: loot, coin, pets
-          that fight at your side, and quiet things to do between fights &mdash; a fishing line, a cook-fire and
-          its recipes, a smith's anvil, a fair trade with another player.</p>
+          skeletons that hold the crypt with the sword: seven families of them, most in every element. Clear them, and the world gives back: loot, coin, pets
+          that fight at your side, and quiet things to do between fights (a fishing line, a cook-fire and its recipes, a smith's anvil, a fair trade with another player).</p>
         <div class="monster-strip six" aria-label="Some of the things between">
           <figure class="monster-tile"><img src="images/enemies/slime.gif" alt="Poison Slime" /><figcaption>Poison Slime</figcaption></figure>
           <figure class="monster-tile"><img src="images/enemies/firesprite.gif" alt="Fire Sprite" /><figcaption>Fire Sprite</figcaption></figure>
@@ -186,16 +187,18 @@
           <figure class="monster-tile"><img src="images/enemies/bushsniper.gif" alt="Bush Sniper" /><figcaption>Bush Sniper</figcaption></figure>
           <figure class="monster-tile"><img src="images/enemies/skeleton.gif" alt="Skeleton Soldier" /><figcaption>Skeleton Soldier</figcaption></figure>
         </div>
-      </article>
+          <p class="lore-next-wrap"><a class="lore-next" href="#what-you-carry-out">Next: What You Carry Out&nbsp;&rarr;</a></p>
+        </div>
+      </details>
 
-      <article class="lore-chapter">
-        <p class="eyebrow">Chapter IV</p>
-        <h2>What You Carry Out</h2>
-        <p>No two pieces of gear are quite alike. Every piece that drops &mdash; and every piece the shop sells &mdash;
+      <details class="lore-chapter lore-fold" id="what-you-carry-out">
+        <summary><span class="eyebrow">Chapter IV</span><h2>What You Carry Out</h2><span class="lore-tease">No two pieces of gear are quite alike.</span></summary>
+        <div class="lore-fold-body">
+        <p>No two pieces of gear are quite alike. Every piece that drops, and every piece the shop sells,
           is rolled when it's made: a little stronger here, a little weaker there. Once in a hundred, a piece
           comes out <strong class="perfect">Perfect</strong>, every number at its best, and it glows gold to prove it.</p>
         <p>Armour carries an element of its own. Every piece is attuned to one of the seven
-          elements and turns aside a share of that element's harm &mdash; and pieces that share an element add up,
+          elements and turns aside a share of that element's harm, and pieces that share an element add up,
           until a full set of fire-touched plate takes half the sting out of a fire sprite's spit. Weapons
           never carry an element. What you hit for is your own strength and your own steel.</p>
         <p>And somewhere out there are the <strong>mythic</strong> weapons: a falling
@@ -208,27 +211,27 @@
           <li><span class="k">Mythic</span><span class="n">Double Axe</span><span class="c">Warrior</span></li>
           <li><span class="k">Mythic</span><span class="n">Dynamite</span><span class="c">Tank</span></li>
         </ul>
-      </article>
+          <p class="lore-next-wrap"><a class="lore-next" href="#coin-and-the-kingdom">Next: Coin and the Kingdom&nbsp;&rarr;</a></p>
+        </div>
+      </details>
 
-      <article class="lore-chapter">
-        <p class="eyebrow">Chapter V</p>
-        <h2>Coin and the Kingdom</h2>
-        <p>Every coin in Elusion is real &mdash; earned, spent, and tracked on a server no client can lie to.
+      <details class="lore-chapter lore-fold" id="coin-and-the-kingdom">
+        <summary><span class="eyebrow">Chapter V</span><h2>Coin and the Kingdom</h2><span class="lore-tease">Every coin in Elusion is real.</span></summary>
+        <div class="lore-fold-body">
+        <p>Every coin in Elusion is real: earned, spent, and tracked on a server no client can lie to.
           Wealth can't be conjured; it comes from somewhere, and it can leave you just as fast. Fall in a
-          fight and accept it, and you lose what you carried &mdash; the gold, the bag, the gear on your back. Only
+          fight and accept it, and you lose what you carried: the gold, the bag, the gear on your back. Only
           what you bank is safe, unless you pay to be brought back. Money you can lose is money that means
           something.</p>
-        <p>And the kingdom takes its cut. Every trade between players is taxed &mdash; but the tax isn't pocketed
-          by anyone, it's <strong>burned</strong>. The gold leaves the world entirely, and that is the whole
+        <p>And the kingdom takes its cut. Every trade between players is taxed, but the tax isn't pocketed by anyone. It's <strong>burned</strong>. The gold leaves the world entirely, and that is the whole
           point: it's the only thing that keeps coin scarce and worth carrying, where a fee that simply
           changed hands would leave the realm exactly as rich as before. The <strong>shops</strong> work the
-          same way &mdash; buy a potion or a blade and the coin doesn't line a merchant's purse, it's gone from the
+          same way: buy a potion or a blade and the coin doesn't line a merchant's purse. It's gone from the
           world for good, the everyday sink that keeps gold flowing out as fast as you earn it. Sell back
-          what you've outgrown and the shop pays a twentieth of its worth &mdash; enough to clear a bag, never
+          what you've outgrown and the shop pays a twentieth of its worth: enough to clear a bag, never
           enough to beat the hunt. The <strong>smith</strong> takes coin the same way: tempering a piece makes every
-          number on it a little stronger, and a Royal Certification lets a smith work the higher tiers &mdash;
-          Journeyman, Artisan, Master, Royal &mdash; and that gold is burned too. So spending isn't loss &mdash;
-          it's a contribution. Give to the crown outright and you earn a patron's title. The
+          number on it a little stronger, and a Royal Certification lets a smith work the higher tiers (Journeyman, Artisan, Master, Royal) and that gold is burned too. So spending isn't loss.
+          It's a contribution. Give to the crown outright and you earn a patron's title. The
           <strong>Kingdom Board</strong> keeps the tally: not what you hoard, but what you've given the realm, ranked
           for all to see. Whoever has fed the kingdom most sits at the top of it.</p>
         <ul class="coin-flow" aria-label="Where the coin goes">
@@ -238,13 +241,15 @@
           <li><span class="k">The smith's work</span><span class="v">Burned</span></li>
           <li><span class="k">The Kingdom Board</span><span class="v">Ranks the giving</span></li>
         </ul>
-      </article>
+          <p class="lore-next-wrap"><a class="lore-next" href="#you-are-not-alone-out-there">Next: You Are Not Alone Out There&nbsp;&rarr;</a></p>
+        </div>
+      </details>
 
-      <article class="lore-chapter">
-        <p class="eyebrow">Chapter VI</p>
-        <h2>You Are Not Alone Out There</h2>
+      <details class="lore-chapter lore-fold" id="you-are-not-alone-out-there">
+        <summary><span class="eyebrow">Chapter VI</span><h2>You Are Not Alone Out There</h2><span class="lore-tease">Other adventurers walk the same fields you do.</span></summary>
+        <div class="lore-fold-body">
         <p>Other adventurers walk the same fields you do. You see them as they move, fight beside them
-          against the same monsters, and each walk away with your own loot &mdash; what you earn is yours, and
+          against the same monsters, and each walk away with your own loot: what you earn is yours, and
           what they earn is theirs. Band together as a party, form a guild, keep your friends close, trade
           what you don't need. And
           the realm keeps count: every monster felled is written down, by name, along with who has felled
@@ -258,13 +263,15 @@
           <span class="element-chip">Trading</span>
           <span class="element-chip">The kill record</span>
         </div>
-      </article>
+          <p class="lore-next-wrap"><a class="lore-next" href="#when-a-land-stirs">Next: When a Land Stirs&nbsp;&rarr;</a></p>
+        </div>
+      </details>
 
-      <article class="lore-chapter">
-        <p class="eyebrow">Chapter VII</p>
-        <h2>When a Land Stirs</h2>
-        <p>The lands are not asleep. Every few hours one of them wakes &mdash; always the one the realm has
-          left alone the longest &mdash; and everyone hears of it. While it stirs its monsters glow in its colour,
+      <details class="lore-chapter lore-fold" id="when-a-land-stirs">
+        <summary><span class="eyebrow">Chapter VII</span><h2>When a Land Stirs</h2><span class="lore-tease">The lands are not asleep.</span></summary>
+        <div class="lore-fold-body">
+        <p>The lands are not asleep. Every few hours one of them wakes (always the one the realm has
+          left alone the longest) and everyone hears of it. While it stirs its monsters glow in its colour,
           hit harder, move faster and take more killing, and they carry more out with them when they fall.
           Armour that resists that land's element is worth more while it lasts. Then it settles, and another
           wakes somewhere else. The hunters who go where the realm is quiet are the ones who come back richest.</p>
@@ -274,16 +281,18 @@
           <span class="element-chip">Harder, faster</span>
           <span class="element-chip">Richer</span>
         </div>
-      </article>
+          <p class="lore-next-wrap"><a class="lore-next" href="#the-endless">Next: The Endless&nbsp;&rarr;</a></p>
+        </div>
+      </details>
 
-      <article class="lore-chapter">
-        <p class="eyebrow">Chapter VIII</p>
-        <h2>The Endless</h2>
+      <details class="lore-chapter lore-fold" id="the-endless">
+        <summary><span class="eyebrow">Chapter VIII</span><h2>The Endless</h2><span class="lore-tease">Under the town, a horde that does not stop.</span></summary>
+        <div class="lore-fold-body">
         <p>Under the town there is a corridor, and at its end a crypt door that only opens one way. Past it
           is a horde that does not stop: slimes by the thousand, faster and tougher with every minute, each
           minute in a different land, with the land's own champions coming in waves and its crowned one at
           every fifth turn. No one is meant to win. The question is how long you last, alone or with three
-          beside you &mdash; and stand still in that crowd and it will tell you. Whoever falls there is not
+          beside you, and stand still in that crowd and it will tell you. Whoever falls there is not
           lost: they wake in the corridor by the chest where every champion they felled has left its spoils.
           The door lets you in once a day.</p>
         <div class="element-row lore-chips">
@@ -292,15 +301,17 @@
           <span class="element-chip">Thousands</span>
           <span class="element-chip">A chest of spoils</span>
         </div>
-      </article>
+          <p class="lore-next-wrap"><a class="lore-next" href="#the-sealing">Next: The Sealing&nbsp;&rarr;</a></p>
+        </div>
+      </details>
 
-      <article class="lore-chapter">
-        <p class="eyebrow">Chapter IX</p>
-        <h2>The Sealing</h2>
+      <details class="lore-chapter lore-fold" id="the-sealing">
+        <summary><span class="eyebrow">Chapter IX</span><h2>The Sealing</h2><span class="lore-tease">The mages held the wall above the gate with everything they had.</span></summary>
+        <div class="lore-fold-body">
         <p>The mages held the wall above the gate with everything they had, raining meteors on the horde. When
           the wall could not hold, they turned their meteors on the mountain itself. Stone upon stone they
           sealed the volcano, every meteor cast to save the land. The moment the final meteor struck, the
-          volcano erupted, devastating everything for miles on end. The monsters triumphed &mdash; and they had
+          volcano erupted, devastating everything for miles on end. The monsters triumphed, and they had
           never been the true threat. Something larger was being conjured: irregular beings, vast, that break
           the rules, bound together by a string of fate across parallel dimensions.</p>
         <div class="element-row lore-chips">
@@ -308,13 +319,15 @@
           <span class="element-chip">A sealed volcano</span>
           <span class="element-chip">Something larger</span>
         </div>
-      </article>
+          <p class="lore-next-wrap"><a class="lore-next" href="#the-smith">Next: The Smith&nbsp;&rarr;</a></p>
+        </div>
+      </details>
 
-      <article class="lore-chapter">
-        <p class="eyebrow">Chapter X</p>
-        <h2>The Smith</h2>
+      <details class="lore-chapter lore-fold" id="the-smith">
+        <summary><span class="eyebrow">Chapter X</span><h2>The Smith</h2><span class="lore-tease">A master smith, forging armour at his anvil.</span></summary>
+        <div class="lore-fold-body">
         <p>For generations the tank lived in the depths of fire, a master smith forging armour at his anvil.
-          But fate decided the lava would rise, and the master smith fell with his own creations &mdash; a rough
+          But fate decided the lava would rise, and the master smith fell with his own creations: a rough
           cycle, where life is temporary. The forge is his to hold for as long as he can: hammer out armour,
           wade the lava, outlast the fire. The lava always wins. One day his armour will be a legacy for the
           next smith.</p>
@@ -323,30 +336,34 @@
           <span class="element-chip">Armour from the anvil</span>
           <span class="element-chip">A legacy</span>
         </div>
-      </article>
+          <p class="lore-next-wrap"><a class="lore-next" href="#the-trap">Next: The Trap&nbsp;&rarr;</a></p>
+        </div>
+      </details>
 
-      <article class="lore-chapter">
-        <p class="eyebrow">Chapter XI</p>
-        <h2>The Trap</h2>
+      <details class="lore-chapter lore-fold" id="the-trap">
+        <summary><span class="eyebrow">Chapter XI</span><h2>The Trap</h2><span class="lore-tease">The warrior was battle-tested his whole life.</span></summary>
+        <div class="lore-fold-body">
         <p>The warrior was battle-tested his whole life; monsters were always a threat. Dungeons were trials of
-          power &mdash; some heroes won their powers there and died soon after &mdash; and every dungeon was a
+          power (some heroes won their powers there and died soon after) and every dungeon was a
           pillar of loot, rich enough to raise an entire economy. He already carried two powers: a slash that
           could cut through anything, and a devastating double axe that could change its size and move at his
           will. Having a family is not uncommon; everyone has someone to protect. But this dungeon was
-          different. It was a trap. Enemies and elites flooded in, more than anyone could hold &mdash; and the
+          different. It was a trap. Enemies and elites flooded in, more than anyone could hold, and the
           warrior did not have unlimited stamina or magic.</p>
         <div class="element-row lore-chips">
           <span class="element-chip">The warrior's descent</span>
           <span class="element-chip">Two powers</span>
           <span class="element-chip">A trap</span>
         </div>
-      </article>
+          <p class="lore-next-wrap"><a class="lore-next" href="#the-guardian">Next: The Guardian&nbsp;&rarr;</a></p>
+        </div>
+      </details>
 
-      <article class="lore-chapter">
-        <p class="eyebrow">Chapter XII</p>
-        <h2>The Guardian</h2>
+      <details class="lore-chapter lore-fold" id="the-guardian">
+        <summary><span class="eyebrow">Chapter XII</span><h2>The Guardian</h2><span class="lore-tease">A guardian of light, in search of her mythic weapon.</span></summary>
+        <div class="lore-fold-body">
         <p>She is a guardian of light, in search of her mythic weapon. Rumor has it the weapon is not supposed
-          to exist in this dimension &mdash; still, she searches, endlessly. Her light incinerates her enemies
+          to exist in this dimension. Still, she searches, endlessly. Her light incinerates her enemies
           and heals her friends. But everyone has their limitations. The land stirs, and enemies flood in by
           the horde. The guardian shows no emotion. She only cares to carve a path with her laser.</p>
         <div class="element-row lore-chips">
@@ -354,13 +371,15 @@
           <span class="element-chip">A weapon from another dimension</span>
           <span class="element-chip">A path of light</span>
         </div>
-      </article>
+          <p class="lore-next-wrap"><a class="lore-next" href="#crownfall">Next: Crownfall&nbsp;&rarr;</a></p>
+        </div>
+      </details>
 
-      <article class="lore-chapter">
-        <p class="eyebrow">Chapter XIII</p>
-        <h2>Crownfall</h2>
+      <details class="lore-chapter lore-fold" id="crownfall">
+        <summary><span class="eyebrow">Chapter XIII</span><h2>Crownfall</h2><span class="lore-tease">When the mysterious portals opened, a plague came through with them.</span></summary>
+        <div class="lore-fold-body">
         <p>When the mysterious portals opened, a plague came through with them. Each land's element broke, and
-          spread. The monsters did not run from the damage &mdash; they quarried it, and built kingdoms of
+          spread. The monsters did not run from the damage. They quarried it, and built kingdoms of
           plague-stone. Seven kingdoms rose, from the light to the dark, and every ruler wears one of the
           Crowned Beholder's seven crowns. Their walls are the ground they were cut from, and every brick
           broken frees it again. Break the walls. Heal the land. Take the crowns.</p>
@@ -369,22 +388,26 @@
           <span class="element-chip">Seven crowns</span>
           <span class="element-chip">Plague-stone</span>
         </div>
-      </article>
+          <p class="lore-next-wrap"><a class="lore-next" href="#into-the-deep">Next: Into the Deep&nbsp;&rarr;</a></p>
+        </div>
+      </details>
 
-      <article class="lore-chapter deep">
-        <p class="eyebrow">Chapter XIV &middot; Past Layer 1</p>
-        <h2>Into the Deep</h2>
-        <p>Beating the Crowned Beholder is not the end &mdash; it's the way down. Past it the world keeps going,
+      <details class="lore-chapter lore-fold deep" id="into-the-deep">
+        <summary><span class="eyebrow">Chapter XIV &middot; Past Layer 1</span><h2>Into the Deep</h2><span class="lore-tease">Beating the Crowned Beholder is not the end.</span></summary>
+        <div class="lore-fold-body">
+        <p>Beating the Crowned Beholder is not the end. It's the way down. Past it the world keeps going,
           and stops being a solo climb. The deep doesn't play fair: its monsters hit harder, move smarter,
-          and never come one at a time. These are <strong>raids</strong> &mdash; fights no single player walks out
+          and never come one at a time. These are <strong>raids</strong>: fights no single player walks out
           of, that demand a party who read the room, spend cooldowns like currency, and keep each other
           alive. Every layer cleared feeds the <strong>kingdom's score</strong>. Go deeper, stay efficient,
-          come back richer &mdash; or don't come back.</p>
-      </article>
+          come back richer, or don't come back.</p>
+          <p class="lore-next-wrap"><a class="lore-next" href="#your-part-in-it">Next: Your Part in It&nbsp;&rarr;</a></p>
+        </div>
+      </details>
 
-      <article class="lore-chapter">
-        <p class="eyebrow">Chapter XV</p>
-        <h2>Your Part in It</h2>
+      <details class="lore-chapter lore-fold" id="your-part-in-it">
+        <summary><span class="eyebrow">Chapter XV</span><h2>Your Part in It</h2><span class="lore-tease">You arrive as one of four.</span></summary>
+        <div class="lore-fold-body">
         <p>You arrive as one of four:</p>
         <ul class="class-grid">
           <li><span class="ic">&#9876;</span><h3>Warrior</h3><p>who closes the distance</p></li>
@@ -394,16 +417,17 @@
         </ul>
         <p class="lore-question">However you're built, the portal asks the same question four ways: how far
           down can you get, and can you get back?</p>
-      </article>
+        </div>
+      </details>
     </div>
 
     <p class="lore-footnote">The world is still being written. Everything here is in development and
-      subject to change &mdash; this is where it stands today.</p>
+      subject to change. This is where it stands today.</p>
 
     <div class="sim-callout lore-callout">
       <div class="t">
         <h3>The portal is open</h3>
-        <p>Free, in your browser &mdash; on a PC with a keyboard and mouse, or on a phone held sideways.</p>
+        <p>Free, in your browser: on a PC with a keyboard and mouse, or on a phone held sideways.</p>
       </div>
       <a class="btn primary" href="https://play.elusionrpg.com">Play now</a>
     </div>
@@ -423,6 +447,31 @@
     <p>© 2026 Elusion RPG &middot; ElusionRPG &middot; elusionrpg.com. All rights reserved.</p>
   </footer>
 
+  <script>
+    /* A link to a folded chapter (this page's list, or another page's card)
+       opens it first, so it lands on words, not on a closed heading. */
+    (function () {
+      function openFor(hash) {
+        if (!hash || hash.length < 2) return;
+        var el = document.getElementById(decodeURIComponent(hash.slice(1)));
+        if (!el) return;
+        var d = el.closest("details");
+        while (d) { d.open = true; d = d.parentElement && d.parentElement.closest("details"); }
+      }
+      openFor(location.hash);
+      window.addEventListener("hashchange", function () { openFor(location.hash); });
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        /* NEXT CHAPTER: the one just read folds away as the next opens. */
+        if (a.classList.contains("lore-next")) {
+          var here = a.closest("details");
+          if (here) here.open = false;
+        }
+        openFor(a.getAttribute("href"));
+      });
+    })();
+  </script>
   <script src="script.js"></script>
   <script src="visits.js"></script>
 </body>

@@ -235,14 +235,14 @@
        styles.css, "THE SKY ON EVERY PAGE". The page's <h1> lives here. -->
   <header class="sky-strip sky-portal">
     <div class="sky-title">
-      <h1>Crowned Beholder — Balance Console</h1>
+      <h1>Crowned Beholder: Balance Console</h1>
     </div>
   </header>
 
   <div class="page-wrapper">
     <div class="sim">
       <header class="page-header">
-        <p class="lead">A tick-by-tick simulation of a four-class party — Warrior, Mage, Healer, Tank — running
+        <p class="lead">A tick-by-tick simulation of a four-class party (Warrior, Mage, Healer, Tank) running
           the boss arena's three waves (one Crowned, then two at once, then three) and then the Crowned Beholder
           itself. What the bosses deal was measured in the game itself; everything else is the game's own
           numbers. Move the dials and watch who holds, who runs dry and where the run breaks.</p>
@@ -360,13 +360,13 @@
 
       <section class="tiles" aria-label="Headline results">
         <div class="tile main"><span class="rail"></span><div class="k">Full clear time</div>
-          <div class="v"><span id="tTime">—</span><span class="u" id="tTimeU"></span></div></div>
+          <div class="v"><span id="tTime">…</span><span class="u" id="tTimeU"></span></div></div>
         <div class="tile" id="tileVerdict"><span class="rail"></span><div class="k">Outcome</div>
-          <div class="v" id="tVerdict">—</div></div>
+          <div class="v" id="tVerdict">…</div></div>
         <div class="tile"><span class="rail"></span><div class="k">Party DPS</div>
-          <div class="v"><span id="tDps">—</span></div></div>
+          <div class="v"><span id="tDps">…</span></div></div>
         <div class="tile"><span class="rail"></span><div class="k">Bosses down</div>
-          <div class="v"><span id="tCleared">—</span><span class="u">/ 7</span></div></div>
+          <div class="v"><span id="tCleared">…</span><span class="u">/ 7</span></div></div>
       </section>
 
       <div class="grid2">
@@ -397,7 +397,7 @@
         <h2>How it works</h2>
         <p class="how-lead">Everything the sim knows, and where it came from. Two kinds of number: the game's own
           (its data files and scripts, read and checked by the sim's test suite), and what the game was
-          <b>measured</b> doing — each boss fought three stand-in players, two holding their ground and one
+          <b>measured</b> doing: each boss fought three stand-in players, two holding their ground and one
           dodging, for three minutes per phase, in the game engine itself, and everything that landed was
           counted.</p>
 
@@ -405,13 +405,13 @@
           <summary>The run</summary>
           <p>The arena's gates open in waves: <b>Light</b> alone; then <b>Wind and Water</b> together; then
             <b>Ice, Earth and Fire</b> together. A wave opens a moment after the last boss of the one before falls,
-            so there is no rest between them. The arena's door then leads to the <b>Crowned Beholder</b>'s room —
+            so there is no rest between them. The arena's door then leads to the <b>Crowned Beholder</b>'s room:
             the one place to rest, if you choose to. A boss changes phase at 66% and 33% of its health, and each
             phase adds to what it can throw.</p>
         </details>
 
         <details>
-          <summary>How a boss fights — seven kits, one effect each</summary>
+          <summary>How a boss fights: seven kits, one effect each</summary>
           <p>Since v0.77.0 every boss fights its own way. Each has <b>three stalagmite shapes</b> of its own
             (two from the start, the third from the second phase), a <b>signature volley</b> of bullets thrown from
             its cast, and its <b>element's effect</b>, which its stalagmites, its bullets and some of its puddles
@@ -433,9 +433,9 @@
         </details>
 
         <details>
-          <summary>What a player takes — measured, standing and dodging</summary>
+          <summary>What a player takes: measured, standing and dodging</summary>
           <p>Raw damage a second, before armour, measured in the game itself on a stand-in carrying the bosses'
-            effects: holding its ground in the boss's reach, holding its ground at range, and at range dodging —
+            effects: holding its ground in the boss's reach, holding its ground at range, and at range dodging:
             stepping each moment to the least dangerous spot nearby. Phases 1 / 2 / 3. At 0% dodging the sim deals
             exactly the first two.</p>
           <table class="doctable" id="standTable"></table>
@@ -446,11 +446,11 @@
           <p><b>Dodging</b> is how much of what you could step out of, you do. Stalagmites land
             <span class="mono">(1 − dodging) ^ telegraph</span>, so the same dodging counts for more against a slow
             ring (Ice 1.35, Earth 1.30) than a fast one (Light 0.55, Wind 0.60). Everything else is seen coming as it
-            comes — bullets in flight, a boulder's crater, a puddle lying there — and lands
+            comes (bullets in flight, a boulder's crater, a puddle lying there) and lands
             <span class="mono">1 − dodging</span>, and so do the burns they light. The swing is the holder's job and
             always lands.</p>
-          <p><b>Tank holds:</b> each boss swings at everyone in its reach — the tank, and a warrior beside it with a
-            sword — and the tank's aura hits every boss standing there. If the tank goes down, a sword warrior takes
+          <p><b>Tank holds:</b> each boss swings at everyone in its reach (the tank, and a warrior beside it with a
+            sword) and the tank's aura hits every boss standing there. If the tank goes down, a sword warrior takes
             over; then nobody. <b>Spread out:</b> nobody stands in reach, so the bosses cast instead of swinging.
             Either way their stalagmites and volleys take turns round the whole party.</p>
           <p>The <b>Crowned's dark rings are dim</b> (a fifth of the others' strength) and harder to read, and its
@@ -459,7 +459,7 @@
         </details>
 
         <details>
-          <summary>The party — damage, gear, potions, pets</summary>
+          <summary>The party: damage, gear, potions, pets</summary>
           <p><span class="mono">hit = round((class base + weapon) × skills × gear %)</span>: skills add 1% a level
             for attack and for magic, agility shortens every cooldown (up to twice as fast), gear adds its damage
             percent. Weapons hit at the middle of their ±25% roll. The <b>Warrior</b> swings once a second, and
@@ -482,12 +482,12 @@
             three one throw in ten and a barrage of five one in a hundred; a stick that lands while the last one still burns
             goes up with it, a quarter harder, and every blast leaves its scorch smouldering for 15% of a stick
             every half second.</p>
-          <p><b>What gets through:</b> the defense tier (10–50% from the skill), then armour
+          <p><b>What gets through:</b> the defense tier (10 to 50% from the skill), then armour
             (<span class="mono">armour ÷ (armour + 200)</span>), then resistance to that boss's element, each off
-            what the one before left, floored to a whole number — the game's order. Stat rolls scale every stat on
+            what the one before left, floored to a whole number: the game's order. Stat rolls scale every stat on
             every piece; armour above your level is worn at the best your level allows.</p>
           <p><b>Potions:</b> mana does not come back during a fight, and health only from the healer's aura, so
-            potions do — the best your level can drink, taken below 40% health or when a cast cannot be paid for.
+            potions do: the best your level can drink, taken below 40% health or when a cast cannot be paid for.
             Cloth wearers hold the tier's <b>wand</b> in the off hand (a tome trades its damage for armour). A downed player is out for the
             run: a revive lands in town. <b>Pets</b> fight beside their owner, each shot half the owner's damage
             multiplier, at the rate measured in the game:</p>
@@ -498,9 +498,9 @@
           <summary>Tested, and not in it</summary>
           <p>The sim's test suite reads every number above back out of the game's files, holds the measurements
             to the game's rules, checks that 0% dodging deals exactly what was measured, and runs every
-            combination of options, every value of every dial and thousands of random parties — nothing that
+            combination of options, every value of every dial and thousands of random parties. Nothing that
             should help a party may ever make its run worse.</p>
-          <p><b>Not in it:</b> where exactly anyone stands, a boss walking, and luck — this is the average, worked
+          <p><b>Not in it:</b> where exactly anyone stands, a boss walking, and luck. This is the average, worked
             out ten times a second. It assumes everyone attacks for the time you set, drinks on time, and stands where the healer's aura
             reaches them.</p>
         </details>
@@ -534,8 +534,8 @@
     var CCOL = {Warrior:"var(--warrior)",Mage:"var(--mage)",Healer:"var(--healer)",Tank:"var(--tank)"};
     var ROLE = {
       Warrior:"A big free swing that flings three steel orbs, a slash wave for 10 mana, and every third wave the gold finisher. Stands beside the tank, so it eats the bosses' swings too.",
-      Mage:"Heavy spikes, one in five a critical for double. Deepest pool, softest body — 20 mana a cast, the hungriest for mana.",
-      Healer:"Ten shots a second at 1 mana each, one in five doubled — and every 8 s an aura that gives everyone a quarter of their health back.",
+      Mage:"Heavy spikes, one in five a critical for double. Deepest pool, softest body: 20 mana a cast, the hungriest for mana.",
+      Healer:"Ten shots a second at 1 mana each, one in five doubled, and every 8 s an aura that gives everyone a quarter of their health back.",
       Tank:"The aura hits every boss standing on it, four times a second. Holds them all, takes it all."
     };
     var $ = function(id){ return document.getElementById(id); };
@@ -562,25 +562,25 @@
       $("gearVal").textContent = S.TIER_NAMES[o.tier];
       var gh = $("gearHint");
       if (worn < o.tier) {
-        gh.textContent = S.TIER_NAMES[o.tier] + " needs level " + S.TIER_LEVEL[o.tier] + " — wearing " + S.TIER_NAMES[worn] + " until then";
+        gh.textContent = S.TIER_NAMES[o.tier] + " needs level " + S.TIER_LEVEL[o.tier] + ", wearing " + S.TIER_NAMES[worn] + " until then";
         gh.className = "hint warn";
       } else {
         gh.className = "hint";
-        gh.textContent = o.tier === 0 ? "Nothing worn — the class base alone" :
+        gh.textContent = o.tier === 0 ? "Nothing worn: the class base alone" :
           "Plate " + P.Warrior.gear.armour + " armour (" + Math.round(P.Warrior.arm * 100) + "% off) · cloth " +
           P.Mage.gear.armour + " (" + Math.round(P.Mage.arm * 100) + "%)";
       }
       var wh = $("weaponHint");
-      if (o.mythic && o.level < S.MYTHIC_LEVEL) { wh.textContent = "Mythics need level " + S.MYTHIC_LEVEL + " — tier weapons until then"; wh.className = "hint warn"; }
-      else { wh.className = "hint"; wh.textContent = o.mythic ? "Double Axe · Meteorite · Dynamite — the healer keeps its scepter" : worn ? "Sword, staff, scepter and maul of the tier, and a wand in the mage's and healer's off hand" : "No weapon"; }
-      $("qualityHint").textContent = o.quality === 120 ? "Every stat on every piece at 120% — one drop in a hundred" :
+      if (o.mythic && o.level < S.MYTHIC_LEVEL) { wh.textContent = "Mythics need level " + S.MYTHIC_LEVEL + ", tier weapons until then"; wh.className = "hint warn"; }
+      else { wh.className = "hint"; wh.textContent = o.mythic ? "Double Axe · Meteorite · Dynamite. The healer keeps its scepter" : worn ? "Sword, staff, scepter and maul of the tier, and a wand in the mage's and healer's off hand" : "No weapon"; }
+      $("qualityHint").textContent = o.quality === 120 ? "Every stat on every piece at 120%, one drop in a hundred" :
         o.quality === 85 ? "Every stat at the bottom of its roll" : "Every stat at the catalogue number";
       var res = Math.min(S.RESIST_CAP, o.resist), target = null;
       Object.keys(S.BOSS).forEach(function(id){ if (S.BOSS[id].el === o.resistEl) target = S.BOSS[id]; });
       $("resistVal").textContent = o.resistEl ? res + "% " + o.resistEl : "none";
       $("resist").disabled = !o.resistEl;
       $("resistHint").textContent = !o.resistEl ? "Armour rolls one element; matching pieces add up to 50%" :
-        res === 0 ? "Pick how much — an ember piece rolls 6–13%" :
+        res === 0 ? "Pick how much: an ember piece rolls 6 to 13%" :
         "Cuts only the " + (target.name === "Crowned" ? "Crowned's" : target.name + " Crowned's") + " hits · about " +
         Math.max(1, Math.round(res / 9.5)) + " ember piece" + (Math.round(res / 9.5) > 1 ? "s" : "");
       $("levelVal").textContent = o.level;
@@ -590,20 +590,20 @@
       $("skillsHint").textContent = "×" + (1 + (o.skills - 1) * 0.02).toFixed(2) + " damage · " + d[2] + " defense (" +
         Math.round(d[1] * 100) + "%) · ×" + P.Warrior.haste.toFixed(2) + " speed";
       $("potionsVal").textContent = o.potions;
-      $("potionsHint").textContent = o.potions === 0 ? "None — what you walk in with is all you get" :
+      $("potionsHint").textContent = o.potions === 0 ? "None: what you walk in with is all you get" :
         o.potions + " " + r.potion[2] + " health and " + o.potions + " mana potions each (" + r.potion[1] + ")";
       $("petVal").textContent = o.pet ? S.PETS[o.pet] : "none";
       var ph = $("petHint");
       ph.className = "hint";
       if (!o.pet) ph.textContent = "Each player can bring one; the sim gives all four the same";
-      else ph.textContent = "≈" + fmt(S.petDps(o.pet, P.Tank, "melee")) + " damage a second each, beside the tank" + (o.pet === "petboss" ? " — puddles included" : "");
+      else ph.textContent = "≈" + fmt(S.petDps(o.pet, P.Tank, "melee")) + " damage a second each, beside the tank" + (o.pet === "petboss" ? ", puddles included" : "");
       $("dodgeVal").textContent = Math.round(o.dodge * 100) + "%";
       $("dodgeHint").textContent = "Rings land " + Math.round(Math.pow(1 - o.dodge, S.BOSS.light.tel) * 100) + "% (Light) to " +
         Math.round(Math.pow(1 - o.dodge, S.BOSS.ice.tel) * 100) + "% (Ice); bullets and puddles " + Math.round((1 - o.dodge) * 100) + "%";
       $("uptimeVal").textContent = Math.round(o.uptime * 100) + "%";
-      $("uptimeHint").textContent = o.uptime >= 0.95 ? "Never stops to move — rarely true" : "The rest is spent moving";
+      $("uptimeHint").textContent = o.uptime >= 0.95 ? "Never stops to move, rarely true" : "The rest is spent moving";
       $("formHint").textContent = o.hold ? "Every boss swings at the tank; the aura hits them all" :
-        "Nobody in reach — the bosses cast at everyone";
+        "Nobody in reach: the bosses cast at everyone";
       $("restHint").textContent = o.rest ? "Full health and mana walking into the Crowned's room" :
         "Into the Crowned's room as wave 3 left you";
     }
@@ -633,14 +633,14 @@
           r.rows.forEach(function(x){ if (x.id === id) row = x; });
           if (row) {
             var width = row.cleared ? Math.max(2, row.at / maxT * 100) : 100;
-            var tip = row.cleared ? b.name + " — down " + row.at.toFixed(1) + "s into the wave (" + fmt(b.hp) + " health)" :
-              b.name + " — still standing on " + fmt(row.left) + " health";
+            var tip = row.cleared ? b.name + ": down " + row.at.toFixed(1) + "s into the wave (" + fmt(b.hp) + " health)" :
+              b.name + ": still standing on " + fmt(row.left) + " health";
             html += '<div class="bossrow" title="' + tip + '"><span class="bn">' + b.name + '</span>' +
               '<div class="track"><div class="fill" style="width:' + width + '%;background:' + (row.cleared ? b.col : "var(--crit)") + '"></div></div>' +
               '<span class="bt' + (row.cleared ? "" : " dead") + '">' + (row.cleared ? row.at.toFixed(0) + "s" : "WIPE") + '</span></div>';
           } else {
             html += '<div class="bossrow"><span class="bn" style="color:var(--faint)">' + b.name + '</span>' +
-              '<div class="track"></div><span class="bt" style="color:var(--faint)">—</span></div>';
+              '<div class="track"></div><span class="bt" style="color:var(--faint)">…</span></div>';
           }
         });
       });
@@ -651,7 +651,7 @@
         var bar = "", leg = "";
         CLASSES.forEach(function(k){
           var pc = Math.round(share[k] * 100);
-          bar += '<span title="' + k + ' — ' + pc + '%" style="width:' + (share[k] * 100) + '%;background:' + CCOL[k] + '"></span>';
+          bar += '<span title="' + k + ': ' + pc + '%" style="width:' + (share[k] * 100) + '%;background:' + CCOL[k] + '"></span>';
           leg += '<div class="lg"><span class="dot" style="background:' + CCOL[k] + '"></span>' +
             '<span class="nm">' + k + '</span><span class="dp">' + fmt(value(k)) + unit + '</span><span class="pc">' + pc + '%</span></div>';
         });
@@ -691,21 +691,21 @@
       if (r.wiped) {
         var w = S.WAVES[r.wipeWave], fd = r.firstDown, last = r.waves[r.waves.length - 1];
         var msg = "<b>The run breaks in " + w.label.toLowerCase() + ".</b> ";
-        if (!fd && last.capped) return msg + "Ten minutes in, the bosses are still standing — the party's mana and damage cannot finish them.";
+        if (!fd && last.capped) return msg + "Ten minutes in, the bosses are still standing: the party's mana and damage cannot finish them.";
         if (fd && o.hold && (fd.k === "Tank" || fd.k === "Warrior")) {
-          msg += fd.k + " goes down first, " + fd.t.toFixed(0) + "s in — " + (w.bosses.length > 1 ? w.bosses.length + " bosses on the front line at once" : "the boss on the front line") +
+          msg += fd.k + " goes down first, " + fd.t.toFixed(0) + "s in, " + (w.bosses.length > 1 ? w.bosses.length + " bosses on the front line at once" : "the boss on the front line") +
             ". More potions, armour, or resistance to the hardest hitter in the wave holds it" +
-            (P.Warrior.attack === "sword" && fd.k === "Warrior" ? " — or a warrior fighting from range with the Double Axe." : ".");
+            (P.Warrior.attack === "sword" && fd.k === "Warrior" ? ", or a warrior fighting from range with the Double Axe." : ".");
         } else if (fd) {
           msg += fd.k + " goes down first, " + fd.t.toFixed(0) + "s in. " + (o.hold ? "With the front line gone the bosses turn on everyone." :
-            "Spread out, every pattern falls on the party — a tank holding them would take it instead.");
+            "Spread out, every pattern falls on the party. A tank holding them would take it instead.");
         }
         return msg;
       }
       var top = CLASSES.reduce(function(a, b){ return r.share[a] >= r.share[b] ? a : b; });
       var msg2 = "<b>Cleared in " + r.time.toFixed(0) + "s.</b> ";
       if (o.hold && st.Tank.alive && (P.Tank.attack === "aura" || P.Tank.attack === "dynamite") && r.heldMost > 1) {
-        msg2 += "In wave 3 the tank holds all " + r.heldMost + " bosses and its " + (P.Tank.attack === "dynamite" ? "ring" : "aura") + " hits every one of them — " +
+        msg2 += "In wave 3 the tank holds all " + r.heldMost + " bosses and its " + (P.Tank.attack === "dynamite" ? "ring" : "aura") + " hits every one of them: " +
           Math.round(r.share.Tank * 100) + "% of the damage" + (P.Tank.attack === "aura" ? " from the weakest single-target class. " : ". ");
       } else {
         msg2 += "The " + top + " carries " + Math.round(r.share[top] * 100) + "% of the damage. ";
@@ -724,7 +724,7 @@
           var b = S.BOSS[id];
           h += '<tr><td><span style="color:' + b.col + '">' + b.name + '</span><span class="w">' + w.label + '</span></td>' +
             "<td>" + fmt(b.hp) + "</td><td>" + S.spike(b) + "</td><td>" + S.melee(b) + "</td><td>" + S.orb(b) + "</td><td class=\"rings\">" +
-            (b.tel < 1 ? "fast" : b.tel > 1 ? "slow" : "—") + "</td></tr>";
+            (b.tel < 1 ? "fast" : b.tel > 1 ? "slow" : "normal") + "</td></tr>";
         });
       });
       $("bossTable").innerHTML = h;
@@ -733,8 +733,8 @@
       S.RESIST_ELEMENTS.forEach(function(el){
         var p = S.PUDDLES[el];
         pt += "<tr><td>" + el + "</td><td>" + (p.chance ? Math.round(S.PUDDLE_CHANCE * p.chance * 100) + "%" : "none") + "</td><td>" +
-          (p.chance ? 1 + p.extra : "—") + "</td><td>" + (p.chance ? one(p.life * S.PUDDLE_LIFE_SCALE) + "s" : "—") + "</td><td>" +
-          (p.chance ? p.tick + " / " + S.PUDDLE_TICK_EVERY + "s" : "—") + "</td></tr>";
+          (p.chance ? 1 + p.extra : "none") + "</td><td>" + (p.chance ? one(p.life * S.PUDDLE_LIFE_SCALE) + "s" : "none") + "</td><td>" +
+          (p.chance ? p.tick + " / " + S.PUDDLE_TICK_EVERY + "s" : "none") + "</td></tr>";
       });
       $("puddleTable").innerHTML = pt;
 
@@ -765,9 +765,9 @@
       var pe = "<tr><th>Pet</th><th>Shot</th><th>A second</th><th>Extra</th></tr>";
       Object.keys(S.PETS).forEach(function(id){
         var p = D.pets[id];
-        pe += "<tr><td>" + S.PETS[id] + "</td><td>" + p.damage + " × ½</td><td>" + p.melee.shots[0].toFixed(2) + "–" +
+        pe += "<tr><td>" + S.PETS[id] + "</td><td>" + p.damage + " × ½</td><td>" + p.melee.shots[0].toFixed(2) + " to " +
           p.melee.shots[p.melee.shots.length - 1].toFixed(2) + "</td><td>" +
-          (p.melee.extra[0] > 0 ? "puddles ≈" + fmt(p.melee.extra[0]) + "/s" : "—") + "</td></tr>";
+          (p.melee.extra[0] > 0 ? "puddles ≈" + fmt(p.melee.extra[0]) + "/s" : "none") + "</td></tr>";
       });
       $("petTable").innerHTML = pe;
     }
