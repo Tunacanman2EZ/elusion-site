@@ -32,17 +32,34 @@
        unreachable counter costs no space at all. -->
   <p class="visit-line" id="visit-line" hidden><span class="visit-count" id="visit-count"></span> <span id="visit-word">visits</span></p>
 
-  <nav class="main-nav">
+  <nav class="main-nav" aria-label="Site">
+    <!-- THE MENU (3 Dec), the owner: "drop down", "refine everything",
+         "my portfolio people are going to judge everything". The
+         portfolio first, the game after; each group a dropdown that
+         works with no script (details), and script.js closes the others. -->
     <a href="index.html">Home</a>
-    <a href="guide.html">Guide</a>
-    <a href="lore.html">Lore</a>
-    <a href="updates.html">Updates</a>
-    <a href="contribute.html">Free to play</a>
-    <a href="join.html">Join the Team</a>
-    <a href="simulator.html">Boss Sim</a>
-    <a href="about.html">About</a>
-    <a href="work.html">Work</a>
-    <a href="https://play.elusionrpg.com">Play</a>
+    <details class="nav-drop" data-menu="portfolio">
+      <summary>Portfolio</summary>
+      <div class="nav-menu">
+          <a href="resume.html">Resume<span>Who I am and what I've built</span></a>
+          <a href="systems.html">Systems design<span>Economy, combat and difficulty</span></a>
+          <a href="built.html">How it's built<span>The server and its security</span></a>
+          <a href="work.html">Case studies<span>Four problems, measured and solved</span></a>
+      </div>
+    </details>
+    <a href="about.html">About me</a>
+    <details class="nav-drop" data-menu="game">
+      <summary>The game</summary>
+      <div class="nav-menu">
+          <a href="guide.html">Guide<span>Things to know before you play</span></a>
+          <a href="lore.html">Lore<span>The world beyond the portal</span></a>
+          <a href="updates.html">Updates<span>Every version, newest first</span></a>
+          <a href="simulator.html">Boss Sim<span>Try a boss fight's numbers</span></a>
+          <a href="contribute.html">Free to play<span>How the game stays free</span></a>
+          <a href="join.html">Join the Team<span>Art, music, writing, testing, code</span></a>
+      </div>
+    </details>
+    <a class="nav-play" href="https://play.elusionrpg.com">Play</a>
   </nav>
 
   <!-- THE SKY (23 Oct): the home page's picture, cropped for this page -
@@ -132,7 +149,17 @@
   </div>
 
   <footer>
-    <p>© 2026 Elusion RPG &middot; ElusionRPG &middot; elusionrpg.com. All rights reserved. · <a href="built.html">How it's built</a> · <a href="privacy.html">Privacy</a></p>
+    <!-- ONE FOOTER ON EVERY PAGE (3 Dec): the portfolio's ways in, the
+         pages that are read once, and how to reach me. -->
+    <nav class="foot-links" aria-label="More">
+      <a href="about.html">About me</a>
+      <a href="resume.html">Portfolio</a>
+      <a href="built.html">How it's built</a>
+      <a href="contribute.html">Free to play</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="mailto:elusionrpg@gmail.com">Email</a>
+    </nav>
+    <p>© 2026 Elusion RPG &middot; ElusionRPG &middot; elusionrpg.com. All rights reserved.</p>
   </footer>
 
   <script src="script.js"></script>

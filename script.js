@@ -149,3 +149,48 @@ document.addEventListener('DOMContentLoaded', () => {
   show(0);
   if (!still) raf = requestAnimationFrame(frame);
 });
+
+
+// THE MENU'S DROPDOWNS (3 Dec). Each is a <details>, so it opens with no
+// script at all; this only tidies it: one open at a time, a click outside or
+// Escape closes it, and with a mouse it opens as the pointer comes over it.
+document.addEventListener('DOMContentLoaded', () => {
+  const drops = Array.prototype.slice.call(document.querySelectorAll('.nav-drop'));
+  if (!drops.length) return;
+  const shut = (except) => drops.forEach((d) => { if (d !== except) d.open = false; });
+
+  drops.forEach((d) => {
+    d.addEventListener('toggle', () => { if (d.open) shut(d); });
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest || !e.target.closest('.nav-drop')) shut(null);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = drops.find((d) => d.open);
+    if (!open) return;
+    open.open = false;
+    const s = open.querySelector('summary');
+    if (s) s.focus();
+  });
+
+  // Hover, for a mouse only. A click on a menu the pointer just opened keeps
+  // it open, rather than shutting it a moment after it appeared.
+  if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  drops.forEach((d) => {
+    let timer = 0;
+    let openedAt = 0;
+    d.addEventListener('mouseenter', () => {
+      clearTimeout(timer);
+      if (!d.open) { d.open = true; openedAt = Date.now(); }
+    });
+    d.addEventListener('mouseleave', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { d.open = false; }, 180);
+    });
+    const s = d.querySelector('summary');
+    if (s) s.addEventListener('click', (e) => {
+      if (d.open && Date.now() - openedAt < 600) e.preventDefault();
+    });
+  });
+});
