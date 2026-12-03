@@ -109,9 +109,8 @@
             move: take something the game could write and make it the server's.</p>
           <p><strong>The result.</strong> 23 are closed, 2 are held to a limit and named in the open, and 1 area
             came back clean. Two lessons stuck. The gold books balanced across 268 tests while one route still let a
-            player set their own gold, because no test attacked it head-on; now one does. And four fixes marked
-            closed were quietly switched off in production with every test green; now a test checks each one is on,
-            and the server says so when it starts if one isn't.</p>
+            player set their own gold, because no test attacked it head-on; now one does. And four fixes marked closed were quietly switched off in production, with every test still passing. Now a
+            test checks that each one is on, and the server warns at startup if one isn't.</p>
       </div>
     </details>
     <details class="w-section s-fold c-fold" id="race">
@@ -121,10 +120,10 @@
             kills at once, and one kill's XP never arrived. Both requests read the character before either wrote it,
             so the second write replaced the first. Six kills sent together saved 99 of the 676 XP they promised, and
             the same race let one loot cell pay out five times.</p>
-          <p><strong>What I did.</strong> Every request that writes now takes the database's write lock before its
-            first read and holds it to the end, so a second one waits and reads what the first wrote. The tests send
-            real requests together on threads and hold the race open 50&nbsp;ms, so it happens every time, not by
-            luck.</p>
+          <p><strong>What I did.</strong> Every request that changes data now takes the database's write lock
+            before it reads anything, and holds it to the end. A second request waits, then reads what the first
+            one wrote. The tests send real requests at the same moment and hold the race open for 50&nbsp;ms, so it
+            happens every time, not by luck.</p>
           <p><strong>The result.</strong> Every XP point is saved, a loot cell taken twice pays once, and a purse
             deposited twice at once is paid once and refused once. Take the lock out and four tests fail.</p>
       </div>
@@ -139,10 +138,10 @@
             players, and attacks it over the network: making gold, items and skills from nothing, and healing past the
             maximum. It checks every attack against the database itself, never the server's own report. Then I
             tested the bot by breaking the server on purpose, reopening five closed findings one at a time.</p>
-          <p><strong>The result.</strong> Three of its attacks could never have failed: one sent a claim in the
-            wrong shape, one was refused for a different reason before it reached the check it meant to test, and one
-            named a slot the server works out for itself. All three were fixed, and now each reopened finding turns
-            its own attack red.</p>
+          <p><strong>The result.</strong> Three of its attacks could never have failed. One sent its claim in the
+            wrong shape. One was refused for a different reason before it reached the check it meant to test. One
+            named a slot the server works out for itself. All three are fixed, and now each reopened finding is
+            caught by its own attack.</p>
       </div>
     </details>
     <details class="w-section s-fold c-fold" id="p99">
@@ -186,15 +185,17 @@
     <details class="w-section s-fold c-fold" id="profiler">
       <summary class="s-fold-head c-head"><span class="c-fig"><span class="w-num">3,243&nbsp;ms</span><span class="w-unit">a frozen frame on my phone, traced to its cause</span></span><h2 class="c-name">A profiler that tells the truth</h2><span class="s-tease">Godot couldn't say what was in a slow frame, so I built a profiler that can.</span></summary>
       <div class="w-prose fold-body">
-          <p><strong>The problem.</strong> To fix a slow frame, you have to know what was in it. Godot's own numbers
-            couldn't say. A frame's clock stops at 100&nbsp;ms, so a 267&nbsp;ms freeze arrived as 100, and its timings
-            are the worst of the last second, set once a second, so a spike's own cost wasn't in them yet.</p>
-          <p><strong>What I did.</strong> I built a profiler into the game that times every frame with its own clock,
-            split into physics, scripts, drawing and waiting. It's tuned to how Elusion runs: it updates five times a
-            second so it doesn't slow what it measures, judges a phone against the phone's 30 frames a second, and
-            doesn't count a loading screen or a tab you left as slow. The game marks what it does, like a boss's
-            spikes rising, so a slow frame names its cause. And Find the limit adds monsters until a frame uses 80% of
-            its budget, for all 51 monsters, and writes down what each one costs.</p>
+          <p><strong>The problem.</strong> To fix a slow frame, you have to know what was in it, and Godot's own
+            numbers couldn't say. Its frame clock stops at 100&nbsp;ms, so a 267&nbsp;ms freeze showed up as 100. Its
+            timings show the worst of the last second, updated once a second, so a spike's own cost wasn't in them
+            yet.</p>
+          <p><strong>What I did.</strong> I built a profiler into the game. It times every frame with its own
+            clock and splits it into physics, scripts, drawing and waiting. It's tuned to how Elusion runs. It
+            updates five times a second, so it doesn't slow down what it measures. It judges a phone by the phone's
+            own 30 frames a second, and it doesn't count a loading screen or a tab you left as slow. The game marks
+            what it's doing, like a boss's spikes rising, so a slow frame names its cause. A tool called Find the
+            limit adds monsters until a frame uses 80% of its time budget, for all 51 monsters, and writes down what
+            each one costs.</p>
           <p><strong>The result.</strong> A boss fight on my phone froze for 3,243&nbsp;ms, all of it waiting: the
             graphics card, not the game's code. Measured on my test machine, the card was preparing each effect the
             first time it was drawn, 4 to 7 times in the middle of every fight. Now every effect is drawn once, faint
@@ -222,9 +223,10 @@
       <div class="w-prose fold-body">
           <p><strong>The problem.</strong> The Big Field is the largest map: 4,555 wall pieces, each a small scene
             of four or five objects, and a floor of 136,000 tiles that was being kept twice.</p>
-          <p><strong>What I did.</strong> I timed arriving and leaving part by part before changing anything. The
-            walls became plain pictures with one collision body per chunk of the map, taking 18,846 objects down to
-            about 4,600, and the floor is now kept once, with the map's picture made ahead of time.</p>
+          <p><strong>What I did.</strong> I timed arriving and leaving, part by part, before changing anything. The
+            walls became plain pictures, with one invisible wall shape for each chunk of the map. That took 18,846
+            objects down to about 4,600. The floor is now kept once, and the map's picture is made ahead of
+            time.</p>
           <p><strong>The result.</strong> About 170&nbsp;ms faster to arrive and 150&nbsp;ms faster to leave on my test
             machine, and nothing looks different: the floor and the map match the old ones to the pixel.</p>
       </div>

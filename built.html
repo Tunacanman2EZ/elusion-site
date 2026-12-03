@@ -239,12 +239,12 @@
             once, two requests sent together can't both spend the same gold) and each one names the checks
             that prove it. A separate test fails if any named check doesn't exist, so the page and the tests can't
             drift apart.</p>
-          <p>Behind that: <strong>over 14,000 automated checks</strong>, more than 7,000 against the server and
-            7,000 more inside a real copy of Godot, which
-            <a href="https://github.com/Tunacanman2EZ/Elusion_RPG/actions" target="_blank" rel="noopener">run on every push</a>;
-            a <a href="work.html#redteam"><strong>red-team bot</strong></a> that attacks a running server to prove
-            money, items and stats can't be forged; and a <a href="work.html#audit"><strong>self-audit</strong></a>
-            of my own API: 26 findings, 23 closed.</p>
+          <p>Behind that are <strong>over 14,000 automated checks</strong>. More than 7,000 test the server, and
+            7,000 more run inside a real copy of Godot. All of them
+            <a href="https://github.com/Tunacanman2EZ/Elusion_RPG/actions" target="_blank" rel="noopener">run on every push</a>.
+            A <a href="work.html#redteam"><strong>red-team bot</strong></a> attacks a running server to prove money,
+            items and stats can't be forged. And a <a href="work.html#audit"><strong>self-audit</strong></a> of my own
+            API found 26 problems, and 23 are closed.</p>
         
       </div>
     </details>
@@ -252,12 +252,13 @@
     <details class="w-section s-fold" id="limits">
       <summary class="s-fold-head"><h2 class="w-heading">Honest limits</h2><span class="s-tease">What isn't solved yet, named in the open.</span></summary>
       <div class="w-prose fold-body">
-          <p>The security page also lists what is still open. Two examples: an area's monsters are run by one
-            player's game. The server holds every move to a monster's top speed and the map, and a game that breaks
-            that loses the monsters to the next player, but inside those limits a modified game can still move
-            them oddly. It can't touch anyone's health, bag or gold. And a minigame is played on your machine, so a
-            modified game can claim a better run, but only as good as the time allows, and never past one
-            day's gold allowance. The full fix for both is the same: the server running more of the game itself.</p>
+          <p>The security page also lists what is still open. Here are two. First, an area's monsters are run by
+            one player's game. The server checks every move against a monster's top speed and the map, and a game
+            that breaks those rules loses the monsters to the next player. Inside those limits, though, a modified
+            game can still move them oddly. It can't touch anyone's health, bag or gold. Second, a minigame is played
+            on your machine, so a modified game can claim a better run. It can only claim as much as the time
+            allows, and never more than one day's gold allowance. The full fix for both is the same: the server
+            running more of the game itself.</p>
         
       </div>
     </details>
@@ -265,10 +266,11 @@
     <details class="w-section s-fold" id="load">
       <summary class="s-fold-head"><h2 class="w-heading">Under load</h2><span class="s-tease">What one small server holds, measured with a swarm of bots.</span></summary>
       <div class="w-prose fold-body">
-          <p>I measure instead of guessing. A bot swarm plays against a test copy of the server: <strong>128
-            players fighting in one area</strong> used about an eighth of one processor core, and 256 about a
-            quarter. The real limit is the network, which grows with the square of a crowd, so each game is only
-            sent the players near it, and the server tightens itself before a month's data runs over.</p>
+          <p>I measure instead of guessing. A bot swarm plays against a test copy of the server.
+            <strong>128 players fighting in one area</strong> used about an eighth of one processor core, and 256
+            used about a quarter. The real limit is the network, because the data grows with the square of the
+            crowd. So each game is only sent the players near it, and the server cuts its own traffic before a
+            month's data allowance runs out.</p>
           <p>The API itself, on a two-core box: a read answers in <strong>under 2&nbsp;ms, about 1,000 a
             second</strong>, and a kill, the heaviest write, saves <strong>about 560 a second</strong>. Two indexes
             that leave out what the Kingdom board never asks took its slowest queries from <strong>229 and 484&nbsp;ms
@@ -352,8 +354,9 @@ check("drift is the exact amount injected", s["drift"] == 5000, s)</code></pre>
     <details class="w-section s-fold b-wide" id="code-monsters">
       <summary class="s-fold-head"><h2 class="w-heading">Monster moves</h2><span class="s-tease">No monster moves faster than a monster can.</span></summary>
       <div class="w-prose fold-body">
-            <p>The leader's game says where every monster stands ten times a second, and the server holds each move
-              to this check. 175 is the fastest monster's 115 a second, plus the half again a stirring land adds.</p>
+            <p>The leader's game reports where every monster stands ten times a second, and the server runs each move
+              through this check. 175 is the fastest monster's speed of 115 a second, plus the extra half a stirring
+              land adds.</p>
             <figure class="b-code-fig">
               <figcaption><span>The rule</span> combatbook.py</figcaption>
               <pre class="b-code" tabindex="0"><code>MONSTER_TOP_SPEED = 175.0
@@ -408,19 +411,19 @@ check("a teleport-sized step is a jump: a strike, and written down",
     <details class="w-section s-fold" id="shipping">
       <summary class="s-fold-head"><h2 class="w-heading">Shipping</h2><span class="s-tease">One command, in order, with the checks a person skips at midnight.</span></summary>
       <div class="w-prose fold-body">
-            <p>It exists because of one night. On 17 October I thought everything was shipped, and it wasn't: three
+            <p>It exists because of one night. On 17 October I thought everything was shipped, and it wasn't. Three
               versions sat uncommitted in all three repositories, the server ran an older API, and the web build was
               a version behind. Nothing had failed. There were just too many steps done by hand, in an order I had to
               remember.</p>
-            <p>Now one command does them in order: the API, then the server's update, then the art, the game, the
-              web build and this website. The API goes first so a new game never meets an old server. Before anything
-              is committed it shows the files and asks, and it refuses outright to commit a database, a file of
-              secrets, a key, a build, or anything over 50&nbsp;MB.</p>
-            <p>The web build goes up under a new name, so nothing half-copied is ever live. The server reports a
-              fingerprint of every file it already has, and only the files that changed travel: 14&nbsp;MB of a
-              52&nbsp;MB build on a recent run, where the 38&nbsp;MB engine alone used to take a quarter of an hour on
-              a slow line. Every file is checked against my PC before the swap, the old build stays beside the new
-              one, the page is asked to answer, and one command puts the old build back.</p>
+            <p>Now one command does them in order: the API, the server's update, the art, the game, the web build and
+              this website. The API goes first, so a new game never meets an old server. Before anything is
+              committed, it shows the files and asks. It refuses outright to commit a database, a file of secrets, a
+              key, a build, or anything over 50&nbsp;MB.</p>
+            <p>The web build goes up under a new name, so a half-copied build is never live. Only the files that
+              changed are uploaded: 14&nbsp;MB of a 52&nbsp;MB build on a recent run. The 38&nbsp;MB engine alone used
+              to take a quarter of an hour on a slow line. Every file is checked against my PC before the swap, the
+              old build stays beside the new one, and the live page has to answer. One command puts the old build
+              back.</p>
           
       </div>
     </details>
@@ -428,15 +431,15 @@ check("a teleport-sized step is a jump: a strike, and written down",
     <details class="w-section s-fold" id="saving">
       <summary class="s-fold-head"><h2 class="w-heading">Saving</h2><span class="s-tease">A save survives a crash, and any character can be put back.</span></summary>
       <div class="w-prose fold-body">
-            <p>The game first saved to a file on the player's machine, the safe way: write a new copy beside the
-              old one, keep a backup, then swap it in, so a crash in the middle never left a broken save. Now the
-              server holds every save, each one written in a single database transaction.</p>
-            <p><strong>A bug found by simulation.</strong> The healer fires ten shots a second and every hit earns XP,
-              so the game was rewriting the whole save about 20 times a second. I made a save wait until two seconds
-              after the last change. Simulated against a real fight, five minutes with no pause saved once, at the
-              very end: a crash at minute four would have lost four minutes of XP, gold and loot, and nothing would
-              have said so. Now a save always lands within ten seconds of the first change, and logging out or
-              quitting saves at once.</p>
+            <p>The game first saved to a file on the player's machine, the safe way. It wrote a new copy beside the
+              old one, kept a backup, then swapped the new one in, so a crash in the middle never left a broken
+              save. Now the server holds every save, and each one is written in a single database transaction.</p>
+            <p><strong>A bug found by simulation.</strong> The healer fires ten shots a second, and every hit earns
+              XP, so the game was rewriting the whole save about 20 times a second. I made a save wait until two
+              seconds after the last change. Then I simulated a real fight: five minutes with no pause saved only
+              once, at the very end. A crash at minute four would have lost four minutes of XP, gold and loot, with
+              no warning. Now a save always happens within ten seconds of the first change, and logging out or
+              quitting saves right away.</p>
             <p>Saving goes through one interface, so moving it from the file to the server changed one line, and
               the 29 places in the game that save didn't change at all.</p>
             <p><strong>Save history.</strong> The server keeps each character's last 20 saves, at most one every ten
@@ -450,11 +453,12 @@ check("a teleport-sized step is a jump: a strike, and written down",
     <details class="w-section s-fold" id="connection">
       <summary class="s-fold-head"><h2 class="w-heading">Connection</h2><span class="s-tease">When the connection drops, the game says so and keeps what matters.</span></summary>
       <div class="w-prose fold-body">
-            <p>The game always knew when it couldn't reach the server, and it used to play on anyway with nothing on
-              screen, losing everything since the last save without a word. Now, after 25 seconds (two missed checks,
-              since one is normal), a strip says the connection is lost, and the game checks every 5 seconds so it
-              clears soon after the server is back. At 90 seconds, long enough for a laptop lid, a lift or a router
-              restart, it goes back to the login screen and says why, with a countdown on screen for the last 65.</p>
+            <p>The game always knew when it couldn't reach the server. But it used to play on with nothing on
+              screen, and lose everything since the last save without a word. Now, after 25 seconds (two missed
+              checks, since one miss is normal), a strip says the connection is lost. The game then checks every 5
+              seconds, so the strip clears soon after the server is back. At 90 seconds, long enough for a closed
+              laptop, an elevator or a router restart, it goes back to the login screen and says why. A countdown
+              shows for the last 65 seconds.</p>
             <p><strong>What can't be lost.</strong> Gold, loot and trades are the server's own requests, so a dropped
               connection can't lose them. A kill made while the server is down pays nothing on either side, so the
               game and the server never disagree.</p>
@@ -472,9 +476,9 @@ check("a teleport-sized step is a jump: a strike, and written down",
     <details class="w-section s-fold" id="backups">
       <summary class="s-fold-head"><h2 class="w-heading">Backups</h2><span class="s-tease">A backup never restored is a rumour, so every night's copy checks itself.</span></summary>
       <div class="w-prose fold-body">
-            <p>Every night the server copies its database while players are on, opens the copy, checks it from end
-              to end, reads a real row, and reports a failure if any of that goes wrong. It keeps the last 14, takes
-              one more before every update, and only its owner can read them. Copies also live off the machine.</p>
+            <p>Every night the server copies its database while players are on. It opens the copy, checks it from end
+              to end, reads a real row, and reports a failure if anything goes wrong. It keeps the last 14, takes one
+              more before every update, and only its owner can read them. Copies are also kept off the machine.</p>
             <p>A restore drill brings a copy up as a real server, signs up, logs in, and checks the accounts
               survived, without touching the live file.</p>
             <p><strong>When it broke.</strong> The first night left three files where one backup was meant. The live
@@ -499,8 +503,8 @@ check("a teleport-sized step is a jump: a strike, and written down",
               <li><strong>The page can't drift from the code.</strong> Each rule on the security page names its test,
                 and a test fails if one doesn't exist.</li>
               <li><strong>Taken apart safely.</strong> The API was one file of about 20,000 lines. In three days it
-                became 39 packages, one area at a time, each move held to the route lock, the database lock and that
-                area's own tests, so nothing changed for a player.</li>
+                became 39 packages, one area at a time. Tests checked every move, so nothing changed for
+                players.</li>
             </ul>
             <p>Over 70 test suites run side by side on every push.</p>
           
