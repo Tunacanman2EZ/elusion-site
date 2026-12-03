@@ -96,21 +96,14 @@
       </div>
     </section>
 
-    <nav class="r-jump" aria-label="On this page">
-      <a href="#economy">Economy</a>
-      <a href="#combat">Combat</a>
-      <a href="#difficulty">Difficulty</a>
-      <a href="#data">Tuning with data</a>
-      <a href="#players">Players</a>
-    </nav>
 
     <!-- ECONOMY. The death screen clip is spending_lusions.mp4 (2 Dec);
          4,800 is 80% of the 6,000 gold that character held. The Coffers
          still is from the same recording; most of its numbers are the
          owner's own testing (he is "1st of 7"), so the page says so and
          charts none of them. -->
-    <section class="w-section w-split" aria-labelledby="economy">
-      <h2 id="economy" class="w-heading">Economy</h2>
+    <details class="w-section s-fold" id="economy" open>
+      <summary class="s-fold-head"><h2 class="w-heading">Economy</h2><span class="s-tease">Elusion is free, with nothing to buy.</span></summary>
       <div class="w-prose">
         <figure class="r-clip s-clip">
           <video src="images/systems/revive.mp4" poster="images/systems/revive.webp" width="1024" height="502"
@@ -176,13 +169,13 @@
           <figcaption>The Kingdom's Coffers in the game. Most of these numbers are my own testing.</figcaption>
         </figure>
       </div>
-    </section>
+    </details>
 
     <!-- COMBAT. Telegraphs in four kinds of game: the boss spikes clip (top),
          the Healer's Run, the Watchtower and the Forge. The effects are
          statuseffects.gd's own table; the boss rule is scale_for(). -->
-    <section class="w-section w-split" aria-labelledby="combat">
-      <h2 id="combat" class="w-heading">Combat</h2>
+    <details class="w-section s-fold" id="combat">
+      <summary class="s-fold-head"><h2 class="w-heading">Combat</h2><span class="s-tease">Big attacks warn first, and every effect is a challenge you can clear.</span></summary>
       <div class="w-prose">
         <figure class="r-clip s-clip">
           <video src="images/systems/spikes.mp4" poster="images/systems/spikes.webp" width="1280" height="624"
@@ -290,14 +283,14 @@
           </figure>
         </div>
       </div>
-    </section>
+    </details>
 
     <!-- DIFFICULTY. endlessrun.gd: stage_crowd(), stage_health(),
          stage_speed() (STAGE_SECONDS 60), elites_at(), elite_gap(),
          ELITES_ALIVE, BOSS_EVERY, the party_*() table, wake_for(). The
          walks are each class's CLASS_SPEED; a sprint is 1.5 times. -->
-    <section class="w-section w-split" aria-labelledby="difficulty">
-      <h2 id="difficulty" class="w-heading">Difficulty</h2>
+    <details class="w-section s-fold" id="difficulty">
+      <summary class="s-fold-head"><h2 class="w-heading">Difficulty</h2><span class="s-tease">The Endless gets harder every minute, by formulas I can check against the game.</span></summary>
       <div class="w-prose">
         <figure class="s-chart-fig s-first">
           <h3 class="s-sub">The Endless, a stage a minute</h3>
@@ -370,15 +363,15 @@
         <p class="s-note">Each game in a party draws the same slimes from one shared seed. Only hits are sent, never
           where 5,000 slimes stand.</p>
       </div>
-    </section>
+    </details>
 
     <!-- TUNING WITH DATA. The readout screenshot is perf_5000.png (2 Dec,
          stage 18, Ice). The meter and the fight log are 0.81.0-0.82.0; the
          pinball probe is 0.176.6's; the load test is swarm.py's 128 bots;
          the 8x numbers are CLAUDE.md's "A crowd waits its turn" (0.73.0),
          measured in the container. -->
-    <section class="w-section w-split" aria-labelledby="data">
-      <h2 id="data" class="w-heading">Tuning with data</h2>
+    <details class="w-section s-fold" id="data">
+      <summary class="s-fold-head"><h2 class="w-heading">Tuning with data</h2><span class="s-tease">I measure first, change one thing, and measure again.</span></summary>
       <div class="w-prose">
         <figure class="s-shot">
           <img src="images/systems/perf5000.webp" width="1180" height="600" loading="lazy"
@@ -396,12 +389,12 @@
             4.</li>
         </ul>
       </div>
-    </section>
+    </details>
 
     <!-- PLAYERS. The four class games, the phone crowd (PHONE_CROWD,
          any_phone()), fewer clicks (0.93.3), the ladder card (0.176.4). -->
-    <section class="w-section w-split" aria-labelledby="players">
-      <h2 id="players" class="w-heading">Players</h2>
+    <details class="w-section s-fold" id="players">
+      <summary class="s-fold-head"><h2 class="w-heading">Players</h2><span class="s-tease">I design for people who don't play like me.</span></summary>
       <div class="w-prose">
         <figure class="r-clip s-clip">
           <video src="images/systems/lessfriction.mp4" poster="images/systems/lessfriction.webp" width="1280" height="628"
@@ -423,7 +416,7 @@
             first, with buttons only, so the key you press at the chest beside it can't say Leave.</li>
         </ul>
       </div>
-    </section>
+    </details>
 
     <section class="w-section w-split w-contact" aria-labelledby="s-talk">
       <h2 id="s-talk" class="w-heading">Questions about a system?</h2>
@@ -601,6 +594,12 @@
 
       function drawAll() { drawEndless(); drawBoss(); }
       drawAll();
+      /* A FOLDED PART HAS NO WIDTH (3 Dec): a chart in one is drawn again
+         the moment it opens, at the width it has then. */
+      document.addEventListener("toggle", function (e) {
+        var d = e.target;
+        if (d && d.open && d.querySelector && d.querySelector(".s-chart, .s-multi")) drawAll();
+      }, true);
       var last = window.innerWidth, timer = null;
       window.addEventListener("resize", function () {
         if (window.innerWidth === last) return;
@@ -609,6 +608,25 @@
     })();
   </script>
   <!-- The clips play themselves while on screen (clips.js). -->
+  <script>
+    /* A link to a folded part (the resume's, or a link here) opens it first,
+       so it lands on words, not on a closed heading. */
+    (function () {
+      function openFor(hash) {
+        if (!hash || hash.length < 2) return;
+        var el = document.getElementById(decodeURIComponent(hash.slice(1)));
+        if (!el) return;
+        var d = el.closest("details");
+        while (d) { d.open = true; d = d.parentElement && d.parentElement.closest("details"); }
+      }
+      openFor(location.hash);
+      window.addEventListener("hashchange", function () { openFor(location.hash); });
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (a) openFor(a.getAttribute("href"));
+      });
+    })();
+  </script>
   <script src="clips.js"></script>
   <script src="script.js"></script>
   <script src="visits.js"></script>

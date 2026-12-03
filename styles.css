@@ -2584,3 +2584,34 @@ footer > p { margin: 0; color: #8c8376; font-size: 0.85rem; }
 }
 .lore-next:hover, .lore-next:focus-visible { color: #f0d08a; border-bottom-color: #f0d08a; }
 .lore-fold.deep .lore-next { color: #c4b5fd; border-bottom-color: rgba(167, 139, 250, 0.5); }
+
+/* SYSTEMS DESIGN, FOLDED (3 Dec, the owner: "make systems design
+   collapsable"). Each part is its heading and one line of what it holds,
+   and opens to the words beside where the heading stands: Economy open to
+   start, a link to a part opens it (the script at the foot of the page). */
+.systems-page .s-fold { display: block; padding: 26px 0; }
+.systems-page .s-fold[open] { padding-bottom: 56px; }
+.systems-page .s-fold-head {
+  list-style: none; cursor: pointer; position: relative; padding-right: 40px;
+  display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 40px; align-items: center;
+}
+.systems-page .s-fold-head::-webkit-details-marker { display: none; }
+.systems-page .s-fold-head::after {
+  content: ""; position: absolute; right: 10px; top: 50%; width: 10px; height: 10px;
+  border-right: 2px solid var(--w-gold); border-bottom: 2px solid var(--w-gold);
+  transform: translateY(-75%) rotate(45deg);
+}
+.systems-page .s-fold[open] > .s-fold-head::after { transform: translateY(-25%) rotate(-135deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .systems-page .s-fold-head::after { transition: transform 0.15s ease; }
+}
+.systems-page .s-fold-head:hover .w-heading { color: var(--w-gold); }
+.systems-page .s-fold-head:focus-visible { outline: 2px solid var(--w-gold); outline-offset: 6px; border-radius: 6px; }
+.systems-page .s-tease { color: var(--w-muted); font-size: 1.02rem; line-height: 1.55; max-width: 60ch; }
+.systems-page .s-fold[open] .s-tease { visibility: hidden; }
+.systems-page .s-fold > .w-prose { margin: 8px 0 0 340px; }
+@media (max-width: 760px) {
+  .systems-page .s-fold-head { grid-template-columns: 1fr; row-gap: 8px; }
+  .systems-page .s-fold[open] .s-tease { display: none; }
+  .systems-page .s-fold > .w-prose { margin: 18px 0 0; }
+}
