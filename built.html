@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How it's built • Elusion RPG</title>
+  <title>Backend • Elusion RPG</title>
   <!-- SEARCH AND SHARING: what Google and link previews show. The canonical
        address and the sitemap.xml entry are the same URL; test_seo.mjs
        holds them together. -->
-  <meta name="description" content="How Elusion RPG is built: the Godot game, the Flask server and its live socket, who owns what, and a security model that assumes every player's game is hostile." />
+  <meta name="description" content="The backend of Elusion RPG: a Flask API and a live socket server, who owns what, and a security model that assumes every player's game is hostile." />
   <link rel="canonical" href="https://elusionrpg.com/built.html" />
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png" />
@@ -15,8 +15,8 @@
   <meta name="theme-color" content="#211c17" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Elusion RPG" />
-  <meta property="og:title" content="How it's built • Elusion RPG" />
-  <meta property="og:description" content="How Elusion RPG is built: the Godot game, the Flask server and its live socket, who owns what, and a security model that assumes every player's game is hostile." />
+  <meta property="og:title" content="Backend • Elusion RPG" />
+  <meta property="og:description" content="The backend of Elusion RPG: a Flask API and a live socket server, who owns what, and a security model that assumes every player's game is hostile." />
   <meta property="og:url" content="https://elusionrpg.com/built.html" />
   <meta property="og:image" content="https://elusionrpg.com/images/social-card.png" />
   <meta property="og:image:width" content="1200" />
@@ -40,7 +40,7 @@
       <div class="nav-menu">
           <a href="resume.html">Resume<span>Who I am and what I've built</span></a>
           <a href="systems.html">Systems design<span>Economy, combat and difficulty</span></a>
-          <a href="built.html" class="active" aria-current="page">How it's built<span>The server and its security</span></a>
+          <a href="built.html" class="active" aria-current="page">Backend<span>The server and its security</span></a>
           <a href="work.html">Case studies<span>Four problems, measured and solved</span></a>
       </div>
     </details>
@@ -62,7 +62,7 @@
   <header class="sky-strip sky-signpost">
     <div class="sky-title">
       <p class="sky-eyebrow">The engineering</p>
-      <h1>How Elusion is built</h1>
+      <h1>Elusion's backend</h1>
     </div>
   </header>
 
@@ -70,7 +70,7 @@
   <nav class="pf-tabs" aria-label="Portfolio">
     <a href="resume.html">Resume</a>
     <a href="systems.html">Systems design</a>
-    <a href="built.html" aria-current="page">How it's built</a>
+    <a href="built.html" aria-current="page">Backend</a>
     <a href="work.html">Case studies</a>
   </nav>
 
@@ -280,6 +280,56 @@
       </details>
     </div>
 
+    <!-- ONE RULE, IN CODE (3 Dec, the owner: "add backend on my portfolio"):
+         real lines from the API, trimmed where "# ..." says, from the commit
+         that shipped them, so the links never drift. -->
+    <section class="section b-code-section">
+      <div class="section-head">
+        <p class="eyebrow">In code</p>
+        <h2>One rule, start to finish</h2>
+        <p>The rule: no monster moves faster than a monster can. The leader's game says where every monster
+          stands ten times a second, and the server holds each move to this check. 175 is the fastest monster's
+          115 a second, plus the half again a stirring land adds.</p>
+      </div>
+      <figure class="b-code-fig">
+        <figcaption><span>The check</span> combatbook.py</figcaption>
+        <pre class="b-code" tabindex="0"><code>MONSTER_TOP_SPEED = 175.0
+MONSTER_SPEED_SLACK = 2.0
+MONSTER_STEP_JUMP = 400.0
+
+def _moved(self, m, x, y, now):
+    <span class="c"># ... the map's edge is checked first</span>
+    step = math.hypot(x - m.x, y - m.y)
+    gap = now - m.walk[-1][0]
+    m.x, m.y = x, y
+    if step &gt; max(MONSTER_STEP_JUMP, MONSTER_TOP_SPEED * MONSTER_SPEED_SLACK * gap + 100.0):
+        self._moved_wrong(m, now, "monster_jumped",
+                          "a %s moved %d px in one step" % (m.enemy_id, step))
+        <span class="c"># ... and its walk starts again from here</span>
+    m.walk.append((now, x, y))
+    m.walked += step
+    <span class="c"># ... the walk keeps the last three seconds</span>
+    span = now - m.walk[0][0]
+    most = MONSTER_TOP_SPEED * MONSTER_SPEED_SLACK
+    if span &gt;= SPEED_WINDOW and m.walked / span &gt; most:
+        self._moved_wrong(m, now, "monster_too_quick",
+                          "a %s at %d px/s, the most is %d" % (m.enemy_id, m.walked / span, most))</code></pre>
+      </figure>
+      <figure class="b-code-fig">
+        <figcaption><span>Its test</span> test_combatbook.py: a monster that jumps 1,500 px in a tenth of a second</figcaption>
+        <pre class="b-code" tabindex="0"><code>book, lead = moving_field()
+book.world(lead, {"snap": [[1, SPOT_A["x"] + 20.0, SPOT_A["y"], "walkright", 100]]}, 1.0)
+book.world(lead, {"snap": [[1, SPOT_A["x"] + 1500.0, SPOT_A["y"], "walkright", 100]]}, 1.1)
+_kills, flags = book.take()
+check("a teleport-sized step is a jump: a strike, and written down",
+      kinds(flags) == ["monster_jumped"] and len(book.take_strikes()) == 1, kinds(flags))</code></pre>
+      </figure>
+      <p class="b-code-after">Three strikes in ten minutes and the area's monsters go to the next player's game. This
+        is one of 12 tests for the rule, and every test runs on every push.
+        <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/combatbook.py#L526-L572" target="_blank" rel="noopener">The whole check</a> &middot;
+        <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/test_combatbook.py#L1106-L1227" target="_blank" rel="noopener">All 12 tests</a></p>
+    </section>
+
     <section class="section">
       <div class="sim-callout about-callout">
         <div class="t">
@@ -297,7 +347,7 @@
     <nav class="foot-links" aria-label="More">
       <a href="about.html">About me</a>
       <a href="resume.html">Portfolio</a>
-      <a href="built.html">How it's built</a>
+      <a href="built.html">Backend</a>
       <a href="contribute.html">Free to play</a>
       <a href="privacy.html">Privacy</a>
       <a href="mailto:elusionrpg@gmail.com">Email</a>
