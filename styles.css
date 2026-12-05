@@ -2803,3 +2803,57 @@ footer > p { margin: 0; color: #8c8376; font-size: 0.85rem; }
 .sky-banner .sky-title { padding-top: clamp(14px, 4vh, 40px); }
 .sky-banner h1 { font-size: clamp(2.2rem, 5.6vw, 4.4rem); }
 .sky-play { margin-top: 14px; }
+
+/* THE PICTURE ON ITS OWN (5 Dec), the owner: "let the introductory picture
+   stand out more and not be covered up by the words from the title". The
+   resume's strip carries no name and no dark band: the sky across its whole
+   width, the knight head to feet on the left and the stones to the portal on
+   the right. A little taller than the other strips so the knight fits, the
+   same crop at every width; a phone sees the whole picture. */
+.sky-clear { height: max(190px, 22vw); background-size: 100% auto; background-position: 50% 57%; }
+.sky-clear::before { display: none; }
+@media (max-width: 760px) {
+  .sky-clear { height: 190px; background-size: cover; background-position: 50% 60%; }
+}
+
+/* THE NAME LOADING IN (5 Dec), the owner: "lets have my name load left to
+   right and add some style to it". The name leads the first screen, in the
+   game's pixel font: white to gold top to bottom in hard bands, a dark pixel
+   outline and a hard drop like the game's own titles. Each letter drops in
+   after the one before (70 ms apart, in three pixel steps) while a gold bar
+   of blocks fills under it, then stays as its underline. The letters are
+   hidden from screen readers, which read the plain copy beside them. */
+.resume-page .r-hero {
+  grid-template-areas: "name clip" "role clip" "thesis clip" "lede clip" "actions clip" "note clip" "status clip" "hud hud";
+}
+@media (max-width: 860px) {
+  .resume-page .r-hero {
+    grid-template-areas: "name" "role" "thesis" "clip" "lede" "actions" "note" "status" "hud";
+  }
+}
+.r-hero .r-name {
+  grid-area: name; justify-self: start; position: relative; margin: 0 0 14px;
+  font-family: "Pixelify Sans", Arial, sans-serif; font-size: clamp(2.3rem, 4.4vw, 3.5rem);
+  line-height: 1.05; letter-spacing: 0.05em; color: #ffffff;
+  filter: drop-shadow(2px 0 0 #27221b) drop-shadow(-2px 0 0 #27221b) drop-shadow(0 -2px 0 #27221b)
+          drop-shadow(0 2px 0 #27221b) drop-shadow(0 4px 0 #0d0b09);
+}
+.r-name-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.r-word { display: inline-block; white-space: nowrap; }
+.r-word span { display: inline-block; animation: r-letter 0.28s steps(3, end) both; animation-delay: calc(0.25s + var(--i) * 0.07s); }
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .r-word span {
+    background: linear-gradient(#ffffff 0 48%, #f4e2b3 48% 70%, #dab363 70% 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+}
+@keyframes r-letter { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+.r-name::after {
+  content: ""; display: block; height: 6px; margin-top: 12px;
+  background: repeating-linear-gradient(90deg, #dab363 0 10px, transparent 10px 13px);
+  animation: r-bar 0.84s steps(12, end) 0.25s both;
+}
+@keyframes r-bar { from { width: 0; } to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .r-word span, .r-name::after { animation: none; }
+}

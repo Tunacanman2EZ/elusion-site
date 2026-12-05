@@ -59,11 +59,11 @@
     <a class="nav-play" href="https://play.elusionrpg.com">Play</a>
   </nav>
 
-  <header class="sky-strip sky-signpost">
-    <div class="sky-title">
-      <h1>Robert Clear</h1>
-    </div>
-  </header>
+  <!-- THE PICTURE ON ITS OWN (5 Dec), the owner: "let the introductory
+       picture stand out more and not be covered up by the words from the
+       title". The sky with no name and no dark band on it; the name leads
+       the first screen below instead (THE NAME). -->
+  <div class="sky-strip sky-clear" aria-hidden="true"></div>
 
   <!-- THE PORTFOLIO'S TABS (3 Dec): its four pages read as one section. -->
   <nav class="pf-tabs" aria-label="Portfolio">
@@ -89,6 +89,12 @@
          cropped to the slimes closing in round him (960 x 540, about 1.4 MB);
          it stays still for anyone who asks for less motion. -->
     <section class="w-intro r-hero">
+      <!-- THE NAME (5 Dec), the owner: "lets have my name load left to right
+           and add some style to it". Each letter drops in after the one
+           before it and a gold bar fills underneath, in plain CSS
+           (styles.css, THE NAME LOADING IN). A screen reader gets the name
+           whole from the hidden copy; less motion asked for, it stands still. -->
+      <h1 class="r-name"><span class="r-name-read">Robert Clear</span><span class="r-name-show" aria-hidden="true"><span class="r-word"><span style="--i:0">R</span><span style="--i:1">o</span><span style="--i:2">b</span><span style="--i:3">e</span><span style="--i:4">r</span><span style="--i:5">t</span></span> <span class="r-word"><span style="--i:6">C</span><span style="--i:7">l</span><span style="--i:8">e</span><span style="--i:9">a</span><span style="--i:10">r</span></span></span></h1>
       <p class="r-role">Backend developer and systems designer</p>
       <p class="w-thesis r-thesis">I build with AI, and I prove every change it makes with tests.</p>
       <figure class="r-hero-clip">
