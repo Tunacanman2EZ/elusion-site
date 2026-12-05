@@ -2806,14 +2806,13 @@ footer > p { margin: 0; color: #8c8376; font-size: 0.85rem; }
 
 /* THE PICTURE ON ITS OWN (5 Dec), the owner: "let the introductory picture
    stand out more and not be covered up by the words from the title". The
-   resume's strip carries no name and no dark band: the sky across its whole
-   width, the knight head to feet on the left and the stones to the portal on
-   the right. A little taller than the other strips so the knight fits, the
-   same crop at every width; a phone sees the whole picture. */
-.sky-clear { height: max(190px, 22vw); background-size: 100% auto; background-position: 50% 57%; }
+   resume's strip carries no name and no dark band over the picture: the sky
+   across its whole width, the knight on the left with his sword. Its height
+   is every strip's (THE SKY, LOWER); a phone sees the whole picture. */
+.sky-clear { background-size: 100% auto; background-position: 50% 45%; }
 .sky-clear::before { display: none; }
 @media (max-width: 760px) {
-  .sky-clear { height: 190px; background-size: cover; background-position: 50% 60%; }
+  .sky-clear { background-size: cover; background-position: 50% 60%; }
 }
 
 /* THE NAME LOADING IN (5 Dec), the owner: "lets have my name load left to
@@ -2856,4 +2855,26 @@ footer > p { margin: 0; color: #8c8376; font-size: 0.85rem; }
 @keyframes r-bar { from { width: 0; } to { width: 100%; } }
 @media (prefers-reduced-motion: reduce) {
   .r-word span, .r-name::after { animation: none; }
+}
+
+/* THE SKY, LOWER (5 Dec), the owner, of the home banner: "reduce the hight
+   of this", "on all pages". The home banner about two thirds of its height
+   again (440 to 297 px on his 1898 x 957 window), the name and the button in
+   step; every page's strip about two thirds too (280 to 200 px at most, 150
+   on a phone). Each strip's zoom is a share of the page's width, so its
+   subject keeps its place; the band of sky round it is thinner. */
+.sky-banner { height: min(24vw, 31vh); min-height: 180px; background-position: center 40%; }
+.sky-banner .sky-title { padding-top: clamp(10px, 2.8vh, 28px); }
+.sky-banner h1 { font-size: clamp(2rem, 4.4vw, 3.6rem); }
+.sky-play { margin-top: 10px; }
+.sky-strip { height: clamp(140px, 13vw, 200px); }
+.sky-strip h1 { font-size: clamp(1.8rem, 4.2vw, 3rem); }
+/* With less height the knight's head left the top of two crops on a wide
+   screen: those two looked at a little higher, head to chest in view. */
+.sky-signpost { background-position: 19% 42%; }
+.sky-knight   { background-position: 29% 41%; }
+@media (max-width: 760px) {
+  .sky-strip { height: 150px; }
+  .sky-signpost { background-position: 19% 50%; }
+  .sky-knight   { background-position: 28% 48%; }
 }
