@@ -7,7 +7,7 @@
   <!-- SEARCH AND SHARING: what Google and link previews show. The canonical
        address and the sitemap.xml entry are the same URL; test_seo.mjs
        holds them together. -->
-  <meta name="description" content="Robert Clear, backend developer and systems designer: the multiplayer servers behind Elusion RPG, built with AI and proven with tests, and how to reach him." />
+  <meta name="description" content="Robert Clear, backend developer: the multiplayer servers behind Elusion RPG, built with AI and proven with tests, and how to reach him." />
   <link rel="canonical" href="https://elusionrpg.com/resume.html" />
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png" />
@@ -16,7 +16,7 @@
   <meta property="og:type" content="profile" />
   <meta property="og:site_name" content="Elusion RPG" />
   <meta property="og:title" content="Robert Clear, resume • Elusion RPG" />
-  <meta property="og:description" content="Robert Clear, backend developer and systems designer: the multiplayer servers behind Elusion RPG, built with AI and proven with tests, and how to reach him." />
+  <meta property="og:description" content="Robert Clear, backend developer: the multiplayer servers behind Elusion RPG, built with AI and proven with tests, and how to reach him." />
   <meta property="og:url" content="https://elusionrpg.com/resume.html" />
   <meta property="og:image" content="https://elusionrpg.com/images/social-card.png" />
   <meta property="og:image:width" content="1200" />
@@ -95,7 +95,7 @@
            (styles.css, THE NAME LOADING IN). A screen reader gets the name
            whole from the hidden copy; less motion asked for, it stands still. -->
       <h1 class="r-name"><span class="r-name-read">Robert Clear</span><span class="r-name-show" aria-hidden="true"><span class="r-word"><span style="--i:0">R</span><span style="--i:1">o</span><span style="--i:2">b</span><span style="--i:3">e</span><span style="--i:4">r</span><span style="--i:5">t</span></span> <span class="r-word"><span style="--i:6">C</span><span style="--i:7">l</span><span style="--i:8">e</span><span style="--i:9">a</span><span style="--i:10">r</span></span></span></h1>
-      <p class="r-role">Backend developer and systems designer</p>
+      <p class="r-role">Backend developer</p>
       <p class="w-thesis r-thesis">I build with AI, and I prove every change it makes with tests.</p>
       <figure class="r-hero-clip">
         <video id="horde-clip" src="images/resume/hero.mp4" poster="images/resume/hero.webp"
@@ -106,7 +106,7 @@
       <p class="w-lede r-lede">My specialty is multiplayer servers that don't trust the client. I design the system,
         direct AI to write the code, and check what it wrote instead of trusting it. That's how I built a real-time
         multiplayer RPG from nothing.</p>
-      <p class="r-status"><strong>Looking for a junior backend or systems design role</strong>, in games or any
+      <p class="r-status"><strong>Looking for a junior backend role</strong>, in games or any
         other field, internship or full-time, remote or on-site, where I can keep studying. Los Lunas, NM.</p>
       <div class="w-actions">
         <!-- Play first (3 Dec): a visitor can be in the game in one click - it
@@ -134,15 +134,59 @@
     <!-- THE JUMP BAR (3 Dec): the page grew a lot, so every section is a
          click away, and the bar stays at the top as you scroll. -->
     <nav class="r-jump" aria-label="On this page">
+      <a href="#r-problems">Highlights</a>
       <a href="#r-summary">What I bring</a>
       <a href="#r-featured">Elusion</a>
-      <a href="#r-problems">Highlights</a>
       <a href="#r-skills">Skills</a>
       <a href="#r-more">More work</a>
       <a href="#r-background">Education</a>
       <a href="#r-people">Working with people</a>
       <a href="#r-deeper">Go deeper</a>
     </nav>
+
+    <!-- START HERE (13 Dec, the owner: "where your strongest material sits
+         inside closed sections we need to fix this"): one part open, right
+         under the intro, so a visitor who gives the page ten seconds sees
+         proof without clicking. Everything else stays folded. -->
+    <div class="b-group">
+      <p class="b-group-name">Start here</p>
+      <p class="b-group-line">If you only read one part, read this one.</p>
+    </div>
+
+    <!-- HIGHLIGHTS (3 Dec, the owner: "clean up resume organize whats
+         important"; it was Problems I solved): the three strongest case
+         studies first, then three that live on Backend and Systems design,
+         each linking to its full story. -->
+    <details class="w-section s-fold r-fold" open>
+      <summary class="s-fold-head"><h2 id="r-problems" class="w-heading">Highlights</h2><span class="s-tease">26 audit findings, a race condition fixed, and p99 from 457 to 104 ms.</span></summary>
+      <div class="r-fold-body r-right">
+      <div class="w-prose">
+        <ul class="r-design r-problems">
+          <li><strong>26 findings from attacking my own API.</strong> I attacked my server as a logged-in player
+            with a modified game: 23 are closed, and the rest are named in the open.
+            <a href="work.html#audit">Case study</a></li>
+          <li><strong>Requests that arrive together.</strong> Six kills sent at once saved 99 of 676 XP. Now every
+            write takes the database's lock first, and four tests fail without it.
+            <a href="work.html#race">Case study</a></li>
+          <li><strong>The slowest moves, 457 &rarr; 104&nbsp;ms.</strong> With 128 players fighting in one area, the
+            slowest 1 in 100 moves now arrive in time, and no party leader is dropped.
+            <a href="work.html#p99">Case study</a></li>
+          <li><strong>A stolen login.</strong> Every login is now tied to its own install, so a stolen token is
+            caught and signed out. <a href="built.html#hostile">Backend</a></li>
+          <li><strong>A 20,000-line monolith.</strong> Split into 39 packages in three days, with snapshot tests
+            proving nothing changed. <a href="built.html#guards">Backend</a></li>
+          <li><strong>A boss with no fight in it.</strong> A level-22 warrior killed one in under ten seconds. Bosses
+            now scale with who is fighting them. <a href="systems.html#combat">Systems design</a></li>
+        </ul>
+        <p class="r-closing">Nobody assigns me these. Every one was mine to spot, fix and finish.</p>
+      </div>
+      </div>
+    </details>
+
+    <div class="b-group">
+      <p class="b-group-name">Everything else</p>
+      <p class="b-group-line">The rest of my resume, one click each.</p>
+    </div>
 
     <!-- WHAT I BRING (2 Dec, the owner: "replace summary with what I bring to
          the table"): what an employer gets, each point with its proof. The red-
@@ -278,49 +322,20 @@
       </div>
     </details>
 
-    <!-- HIGHLIGHTS (3 Dec, the owner: "clean up resume organize whats
-         important"; it was Problems I solved): the three strongest case
-         studies first, then three that live on Backend and Systems design,
-         each linking to its full story. -->
-    <details class="w-section s-fold r-fold">
-      <summary class="s-fold-head"><h2 id="r-problems" class="w-heading">Highlights</h2><span class="s-tease">26 audit findings, a race condition fixed, and p99 from 457 to 104 ms.</span></summary>
-      <div class="r-fold-body r-right">
-      <div class="w-prose">
-        <ul class="r-design r-problems">
-          <li><strong>26 findings from attacking my own API.</strong> I attacked my server as a logged-in player
-            with a modified game: 23 are closed, and the rest are named in the open.
-            <a href="work.html#audit">Case study</a></li>
-          <li><strong>Requests that arrive together.</strong> Six kills sent at once saved 99 of 676 XP. Now every
-            write takes the database's lock first, and four tests fail without it.
-            <a href="work.html#race">Case study</a></li>
-          <li><strong>The slowest moves, 457 &rarr; 104&nbsp;ms.</strong> With 128 players fighting in one area, the
-            slowest 1 in 100 moves now arrive in time, and no party leader is dropped.
-            <a href="work.html#p99">Case study</a></li>
-          <li><strong>A stolen login.</strong> Every login is now tied to its own install, so a stolen token is
-            caught and signed out. <a href="built.html#hostile">Backend</a></li>
-          <li><strong>A 20,000-line monolith.</strong> Split into 39 packages in three days, with snapshot tests
-            proving nothing changed. <a href="built.html#guards">Backend</a></li>
-          <li><strong>A boss with no fight in it.</strong> A level-22 warrior killed one in under ten seconds. Bosses
-            now scale with who is fighting them. <a href="systems.html#combat">Systems design</a></li>
-        </ul>
-        <p class="r-closing">Nobody assigns me these. Every one was mine to spot, fix and finish.</p>
-      </div>
-      </div>
-    </details>
 
     <!-- SKILLS (3 Dec, reordered for a backend or systems design role; testing stays as proof):
          what he programs, how he tests, what he builds with, then what he
          designs; each design skill links to the clip on the systems page
          that shows it. Only tools he uses. -->
     <details class="w-section s-fold r-fold">
-      <summary class="s-fold-head"><h2 id="r-skills" class="w-heading">Skills</h2><span class="s-tease">Python and Flask, SQL, WebSockets, testing at every level, and Godot.</span></summary>
+      <summary class="s-fold-head"><h2 id="r-skills" class="w-heading">Skills</h2><span class="s-tease">Python and Flask, SQL, Docker, WebSockets, testing at every level, and Godot.</span></summary>
       <div class="r-fold-body">
       <div class="r-skill-cols r-skill-four">
         <div>
           <h3>Programming</h3>
           <ul>
             <li>Python, Flask</li>
-            <li>SQL (SQLite, SQLAlchemy)</li>
+            <li>SQL (SQLite, PostgreSQL, SQLAlchemy)</li>
             <li>REST APIs, JWT auth</li>
             <li>WebSockets, WebRTC</li>
             <li>JavaScript, Node.js, HTML, CSS</li>
@@ -343,8 +358,9 @@
             <li>Godot</li>
             <li>VS Code</li>
             <li>Git, GitHub Actions</li>
+            <li>Docker, Docker Compose</li>
             <li>PowerShell</li>
-            <li>Netlify, Render, DigitalOcean</li>
+            <li>Netlify, Render, Neon, DigitalOcean</li>
             <li>Caddy, Cloudflare</li>
             <li>OBS, Reaper</li>
           </ul>
@@ -390,6 +406,7 @@
             spaced-repetition flash cards and code cards that fade the help in four levels. A shared library of 484
             lessons takes contributions through checked pull requests. 260 logic tests and 17 browser test suites
             cover it.</p>
+          <p>Spotlighted by Maestro's lead moderator as the resource pick in the school's weekly community recap.</p>
           <p class="r-tools">JavaScript, IndexedDB, GitHub Actions, GitHub Pages, Playwright &middot;
             <a href="https://tunacanman2ez.github.io/Student-notes/" target="_blank" rel="noopener">Use it</a> &middot;
             <a href="https://github.com/Tunacanman2EZ/Student-notes" target="_blank" rel="noopener">Source</a></p>
@@ -398,17 +415,18 @@
 
       <article class="r-item">
         <div class="r-side">
-          <p class="r-label">In development &middot; class project, Maestro College &middot; current coursework</p>
+          <p class="r-label">Class project, Maestro College &middot; deployed</p>
         </div>
         <div class="w-body">
           <h3>Studio Cost Raid: JWT-authenticated Flask API</h3>
           <p class="r-stat">Turns away a bad password, a missing token and an expired token</p>
-          <p>A Flask + SQLite backend with JWT login and token-protected routes, deployed live on Render. Found and
+          <p>A Flask REST API with JWT login and team ownership checks (another user's team gets a 403), packaged
+            with Docker and Docker Compose and deployed live on Render with a PostgreSQL database on Neon. Found and
             fixed a bug where a <em>valid</em> token crashed the server while bad ones worked fine.</p>
           <pre class="r-code"><code>$ curl -i .../protected-test
 <span>401</span> AUTH_REQUIRED</code></pre>
-          <p class="r-tools">Flask, JWT, SQLAlchemy, Render &middot;
-            <a href="https://github.com/Tunacanman2EZ" target="_blank" rel="noopener">Source</a></p>
+          <p class="r-tools">Flask, JWT, SQLAlchemy, PostgreSQL, Docker, Render &middot;
+            <a href="https://github.com/Tunacanman2EZ/studio-cost-raid-backend" target="_blank" rel="noopener">Source</a></p>
         </div>
       </article>
       </div>
@@ -493,21 +511,22 @@
     </details>
 
     <!-- GO DEEPER (3 Dec): the rest of the portfolio, one line each. It
-         replaced a systems teaser whose points the systems page tells. -->
+         replaced a systems teaser whose points the systems page tells.
+         13 Dec: Backend first - the owner aims for junior backend roles. -->
     <section class="w-section" aria-labelledby="r-deeper">
       <h2 id="r-deeper" class="w-heading">Go deeper</h2>
       <div class="r-doors">
-        <a class="r-card r-door" href="systems.html"><h3>Systems design</h3>
-          <p>The economy, combat and difficulty, each with a clip from the game and its numbers.</p></a>
         <a class="r-card r-door" href="built.html"><h3>Backend</h3>
           <p>The server, how it treats every player's game as hostile, and the tests behind each rule.</p></a>
+        <a class="r-card r-door" href="systems.html"><h3>Systems design</h3>
+          <p>The economy, combat and difficulty, each with a clip from the game and its numbers.</p></a>
         <a class="r-card r-door" href="work.html"><h3>Case studies</h3>
           <p>Nine problems, each proven before and after the fix.</p></a>
       </div>
     </section>
 
     <section class="w-section w-split w-contact" aria-labelledby="r-talk">
-      <h2 id="r-talk" class="w-heading">Hiring for backend or systems design?</h2>
+      <h2 id="r-talk" class="w-heading">Hiring a junior backend developer?</h2>
       <div class="w-prose">
         <p><a class="w-mail" href="mailto:elusionrpg@gmail.com">elusionrpg@gmail.com</a></p>
         <p class="r-updated">Los Lunas, NM &middot; resume last updated December 2026</p>

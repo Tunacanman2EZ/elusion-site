@@ -105,6 +105,47 @@
       </dl>
     </section>
 
+    <!-- START HERE (13 Dec, the owner: "where your strongest material sits
+         inside closed sections we need to fix this"): one part open, right
+         under the intro, so a visitor who gives the page ten seconds sees
+         proof without clicking. Everything else stays folded. -->
+    <div class="b-group">
+      <p class="b-group-name">Start here</p>
+      <p class="b-group-line">If you only read one part, read this one.</p>
+    </div>
+
+    <!-- TUNING WITH DATA. The readout screenshot is perf_5000.png (2 Dec,
+         stage 18, Ice). The meter and the fight log are 0.81.0-0.82.0; the
+         pinball probe is 0.176.6's; the load test is swarm.py's 128 bots;
+         the 8x numbers are CLAUDE.md's "A crowd waits its turn" (0.73.0),
+         measured in the container. -->
+    <!-- Moved up and open (13 Dec), led by the pinball story. -->
+    <details class="w-section s-fold" id="data" open>
+      <summary class="s-fold-head"><h2 class="w-heading">Tuning with data</h2><span class="s-tease">I measure first, change one thing, and measure again.</span></summary>
+      <div class="w-prose">
+        <p><strong>Pinball, measured.</strong> Of 132 balls dropped round the bumpers, the worst rattled 11 kicks in a row.</p>
+        <p>Counting each bumper's hits didn't help. Counting each ball's taps and freezing the bumpers after three did.</p>
+        <p>The worst case dropped to 4.</p>
+        <figure class="s-shot">
+          <img src="images/systems/perf5000.webp" width="1180" height="600" loading="lazy"
+               alt="Elusion's performance readout during stage 18 of the Endless, with 5,000 slimes in the arena: 100 frames a second, 7 frames over 25 ms, and the cause of the worst frames" />
+          <figcaption>Stage 18, 5,000 slimes, 100 frames a second: 7 of 55,608 frames ran slow, and the readout says why.</figcaption>
+        </figure>
+        <p>I measure first, change one thing, and measure again.</p>
+        <ul class="r-design">
+          <li><strong>A profiler built into the game.</strong> Frames over budget, with physics, scripts and drawing timed apart, and
+            the cause of the worst frame named. <a href="work.html#profiler">How I built it</a>.</li>
+          <li><strong>A damage meter and a fight log.</strong> Damage a second for each player, and the last 10 fights kept to compare
+            side by side: best 5 seconds, uptime, steadiness.</li>
+        </ul>
+      </div>
+    </details>
+
+    <div class="b-group">
+      <p class="b-group-name">Everything else</p>
+      <p class="b-group-line">Economy, combat, difficulty and players, one click each.</p>
+    </div>
+
 
     <!-- ECONOMY. The death screen clip is spending_lusions.mp4 (2 Dec);
          4,800 is 80% of the 6,000 gold that character held. The Coffers
@@ -374,31 +415,6 @@
       </div>
     </details>
 
-    <!-- TUNING WITH DATA. The readout screenshot is perf_5000.png (2 Dec,
-         stage 18, Ice). The meter and the fight log are 0.81.0-0.82.0; the
-         pinball probe is 0.176.6's; the load test is swarm.py's 128 bots;
-         the 8x numbers are CLAUDE.md's "A crowd waits its turn" (0.73.0),
-         measured in the container. -->
-    <details class="w-section s-fold" id="data">
-      <summary class="s-fold-head"><h2 class="w-heading">Tuning with data</h2><span class="s-tease">I measure first, change one thing, and measure again.</span></summary>
-      <div class="w-prose">
-        <figure class="s-shot">
-          <img src="images/systems/perf5000.webp" width="1180" height="600" loading="lazy"
-               alt="Elusion's performance readout during stage 18 of the Endless, with 5,000 slimes in the arena: 100 frames a second, 7 frames over 25 ms, and the cause of the worst frames" />
-          <figcaption>Stage 18, 5,000 slimes, 100 frames a second: 7 of 55,608 frames ran slow, and the readout says why.</figcaption>
-        </figure>
-        <p>I measure first, change one thing, and measure again.</p>
-        <ul class="r-design">
-          <li><strong>A profiler built into the game.</strong> Frames over budget, with physics, scripts and drawing timed apart, and
-            the cause of the worst frame named. <a href="work.html#profiler">How I built it</a>.</li>
-          <li><strong>A damage meter and a fight log.</strong> Damage a second for each player, and the last 10 fights kept to compare
-            side by side: best 5 seconds, uptime, steadiness.</li>
-          <li><strong>Pinball, measured.</strong> Of 132 balls dropped round the bumpers, the worst rattled 11 kicks in a row.
-            Counting each bumper's hits didn't help; counting each ball's taps and freezing the bumpers after three did:
-            4.</li>
-        </ul>
-      </div>
-    </details>
 
     <!-- PLAYERS. The four class games, the phone crowd (PHONE_CROWD,
          any_phone()), fewer clicks (0.93.3), the ladder card (0.176.4). -->

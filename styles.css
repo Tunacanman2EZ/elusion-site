@@ -2878,3 +2878,14 @@ footer > p { margin: 0; color: #8c8376; font-size: 0.85rem; }
   .sky-signpost { background-position: 19% 50%; }
   .sky-knight   { background-position: 28% 48%; }
 }
+
+/* START HERE (13 Dec): the Resume and Systems design pages get the gold
+   group names the Backend and Case studies pages already use, so the one
+   part that opens by default is labelled the same way on all four. */
+.resume-page .b-group { padding: 56px 0 18px; }
+.resume-page .w-intro + .b-group, .resume-page .r-jump + .b-group { padding-top: 12px; }
+.resume-page .b-group-name {
+  margin: 0; color: var(--w-gold);
+  font-family: "Pixelify Sans", -apple-system, "Segoe UI", sans-serif; font-size: 1.2rem; letter-spacing: 0.02em;
+}
+.resume-page .b-group-line { margin: 6px 0 0; color: var(--w-muted); font-size: 0.98rem; line-height: 1.5; }

@@ -94,6 +94,30 @@
       </div>
     </section>
 
+    <!-- START HERE (13 Dec, the owner: "where your strongest material sits
+         inside closed sections we need to fix this"): one part open, right
+         under the intro, so a visitor who gives the page ten seconds sees
+         proof without clicking. Everything else stays folded. -->
+    <div class="b-group">
+      <p class="b-group-name">Start here</p>
+      <p class="b-group-line">If you only read one case, read this one.</p>
+    </div>
+    <details class="w-section s-fold c-fold" id="race" open>
+      <summary class="s-fold-head c-head"><span class="c-fig"><span class="w-num">99 of 676</span><span class="w-unit">XP saved from six kills sent at once, before the fix</span></span><h2 class="c-name">Requests that arrive together</h2><span class="s-tease">Two kills sent at once, and one kill's XP never arrived.</span></summary>
+      <div class="w-prose fold-body">
+          <p><strong>The problem.</strong> Found by playing: one swing killed two monsters, the game reported both
+            kills at once, and one kill's XP never arrived. Both requests read the character before either wrote it,
+            so the second write replaced the first. Six kills sent together saved 99 of the 676 XP they promised, and
+            the same race let one loot cell pay out five times.</p>
+          <p><strong>What I did.</strong> Every request that changes data now takes the database's write lock
+            before it reads anything, and holds it to the end. A second request waits, then reads what the first
+            one wrote. The tests send real requests at the same moment and hold the race open for 50&nbsp;ms, so it
+            happens every time, not by luck.</p>
+          <p><strong>The result.</strong> Every XP point is saved, a loot cell taken twice pays once, and a purse
+            deposited twice at once is paid once and refused once. Take the lock out and four tests fail.</p>
+      </div>
+    </details>
+
     <div class="b-group">
       <p class="b-group-name">On the server</p>
       <p class="b-group-line">Attacks, races and load, each proven against a running server.</p>
@@ -111,21 +135,6 @@
             came back clean. Two lessons stuck. The gold books balanced across 268 tests while one route still let a
             player set their own gold, because no test attacked it head-on; now one does. And four fixes marked closed were quietly switched off in production, with every test still passing. Now a
             test checks that each one is on, and the server warns at startup if one isn't.</p>
-      </div>
-    </details>
-    <details class="w-section s-fold c-fold" id="race">
-      <summary class="s-fold-head c-head"><span class="c-fig"><span class="w-num">99 of 676</span><span class="w-unit">XP saved from six kills sent at once, before the fix</span></span><h2 class="c-name">Requests that arrive together</h2><span class="s-tease">Two kills sent at once, and one kill's XP never arrived.</span></summary>
-      <div class="w-prose fold-body">
-          <p><strong>The problem.</strong> Found by playing: one swing killed two monsters, the game reported both
-            kills at once, and one kill's XP never arrived. Both requests read the character before either wrote it,
-            so the second write replaced the first. Six kills sent together saved 99 of the 676 XP they promised, and
-            the same race let one loot cell pay out five times.</p>
-          <p><strong>What I did.</strong> Every request that changes data now takes the database's write lock
-            before it reads anything, and holds it to the end. A second request waits, then reads what the first
-            one wrote. The tests send real requests at the same moment and hold the race open for 50&nbsp;ms, so it
-            happens every time, not by luck.</p>
-          <p><strong>The result.</strong> Every XP point is saved, a loot cell taken twice pays once, and a purse
-            deposited twice at once is paid once and refused once. Take the lock out and four tests fail.</p>
       </div>
     </details>
     <details class="w-section s-fold c-fold" id="redteam">

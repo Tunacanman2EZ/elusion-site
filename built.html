@@ -99,6 +99,77 @@
       </dl>
     </section>
 
+    <!-- START HERE (13 Dec, the owner: "where your strongest material sits
+         inside closed sections we need to fix this"): one part open, right
+         under the intro, so a visitor who gives the page ten seconds sees
+         proof without clicking. Everything else stays folded. -->
+    <div class="b-group">
+      <p class="b-group-name">Start here</p>
+      <p class="b-group-line">If you only read one part, read this one.</p>
+    </div>
+
+    <!-- Gold, moved up from In code (13 Dec), led by the race it guards
+         against (work.html#race). -->
+    <details class="w-section s-fold b-wide" id="code-gold" open>
+      <summary class="s-fold-head"><h2 class="w-heading">Gold</h2><span class="s-tease">One way in, one way out: every coin goes through one function.</span></summary>
+      <div class="w-prose fold-body">
+            <p><strong>Why it matters:</strong> requests that arrive together are the danger. Before the fix, six
+              kills sent at once saved only 99 of 676 XP. <a href="work.html#race">The race and its fix</a>.</p>
+            <p>Gold changes in exactly one place, <code>gold_delta()</code>. The <code>gold + ? &gt;= 0</code> in its
+              WHERE makes the database check the balance at the moment it writes, so a purse never goes below zero,
+              even with two requests at once. The same transaction writes a row to the ledger, so the gold and its
+              receipt land together or not at all. Then one query checks the books: everything the ledger says was
+              made, minus everything destroyed, must equal all the gold players hold.</p>
+            <figure class="b-code-fig">
+              <figcaption><span>The rule</span> app.py</figcaption>
+              <pre class="b-code" tabindex="0"><code>def gold_delta(db, user_id, slot, delta, reason, detail=""):
+    <span class="c"># ... THE ONLY WAY GOLD MAY CHANGE: every coin made or destroyed comes through here</span>
+    cur = db.execute(
+        "UPDATE saves SET gold = gold + ?, updated_at = ?"
+        " WHERE user_id = ? AND slot = ? AND gold + ? &gt;= 0",
+        (int(delta), int(time.time()), user_id, slot, int(delta)),
+    )
+    if cur.rowcount == 0:
+        <span class="c"># ... a slot that does not exist returns None</span>
+        raise InsufficientGold(
+            "debit of %d would take slot %s below zero" % (delta, slot))
+
+    db.execute(
+        "INSERT INTO gold_ledger (at, user_id, slot, delta, reason, detail)"
+        " VALUES (?, ?, ?, ?, ?, ?)",
+        (int(time.time()), user_id, slot, int(delta), str(reason), str(detail)[:120]),
+    )
+
+def gold_supply(db):
+    <span class="c"># ...</span>
+    recorded = one("SELECT COALESCE(SUM(delta), 0) FROM gold_ledger")
+    carried = one("SELECT COALESCE(SUM(gold), 0) FROM saves")
+    banked = one("SELECT COALESCE(SUM(bank_gold), 0) FROM accounts")
+    <span class="c"># ...</span>
+        "balanced": held == recorded,</code></pre>
+            </figure>
+            <figure class="b-code-fig">
+              <figcaption><span>Its test</span> test_economy.py: 5,000 gold slipped in behind the ledger's back</figcaption>
+              <pre class="b-code" tabindex="0"><code><span class="c"># An audit that cannot fail proves nothing. This writes gold straight into the</span>
+<span class="c"># balances, which is what a dupe or a forgotten code path looks like from the</span>
+<span class="c"># ledger's point of view, and asserts the invariant notices.</span>
+conn = db_conn()
+conn.execute("UPDATE saves SET gold = gold + 5000 WHERE slot = 0")
+conn.commit()
+conn.close()
+
+s = supply()
+check("injected gold is reported as drift", not s["balanced"], s)
+check("drift is the exact amount injected", s["drift"] == 5000, s)</code></pre>
+            </figure>
+            <p class="b-code-after">A dupe or a forgotten code path shows up as drift, to the coin.
+              <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/SECURITY.md#L72-L75" target="_blank" rel="noopener">Security rule 4</a> &middot;
+              <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/app.py#L2553-L2632" target="_blank" rel="noopener">The whole rule</a> &middot;
+              <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/test_economy.py#L292-L311" target="_blank" rel="noopener">Its tests</a></p>
+          
+      </div>
+    </details>
+
     <!-- HOW I BUILT IT (12 Dec, the owner approved the wording; the same
          section is in the game's README): who does what with AI, how every
          change is checked, and who answers for it. -->
@@ -323,63 +394,6 @@
       <p class="b-group-line">Real lines from the server, each with the test that proves it.</p>
     </div>
 
-    <details class="w-section s-fold b-wide" id="code-gold">
-      <summary class="s-fold-head"><h2 class="w-heading">Gold</h2><span class="s-tease">One way in, one way out: every coin goes through one function.</span></summary>
-      <div class="w-prose fold-body">
-            <p>Gold changes in exactly one place, <code>gold_delta()</code>. The <code>gold + ? &gt;= 0</code> in its
-              WHERE makes the database check the balance at the moment it writes, so a purse never goes below zero,
-              even with two requests at once. The same transaction writes a row to the ledger, so the gold and its
-              receipt land together or not at all. Then one query checks the books: everything the ledger says was
-              made, minus everything destroyed, must equal all the gold players hold.</p>
-            <figure class="b-code-fig">
-              <figcaption><span>The rule</span> app.py</figcaption>
-              <pre class="b-code" tabindex="0"><code>def gold_delta(db, user_id, slot, delta, reason, detail=""):
-    <span class="c"># ... THE ONLY WAY GOLD MAY CHANGE: every coin made or destroyed comes through here</span>
-    cur = db.execute(
-        "UPDATE saves SET gold = gold + ?, updated_at = ?"
-        " WHERE user_id = ? AND slot = ? AND gold + ? &gt;= 0",
-        (int(delta), int(time.time()), user_id, slot, int(delta)),
-    )
-    if cur.rowcount == 0:
-        <span class="c"># ... a slot that does not exist returns None</span>
-        raise InsufficientGold(
-            "debit of %d would take slot %s below zero" % (delta, slot))
-
-    db.execute(
-        "INSERT INTO gold_ledger (at, user_id, slot, delta, reason, detail)"
-        " VALUES (?, ?, ?, ?, ?, ?)",
-        (int(time.time()), user_id, slot, int(delta), str(reason), str(detail)[:120]),
-    )
-
-def gold_supply(db):
-    <span class="c"># ...</span>
-    recorded = one("SELECT COALESCE(SUM(delta), 0) FROM gold_ledger")
-    carried = one("SELECT COALESCE(SUM(gold), 0) FROM saves")
-    banked = one("SELECT COALESCE(SUM(bank_gold), 0) FROM accounts")
-    <span class="c"># ...</span>
-        "balanced": held == recorded,</code></pre>
-            </figure>
-            <figure class="b-code-fig">
-              <figcaption><span>Its test</span> test_economy.py: 5,000 gold slipped in behind the ledger's back</figcaption>
-              <pre class="b-code" tabindex="0"><code><span class="c"># An audit that cannot fail proves nothing. This writes gold straight into the</span>
-<span class="c"># balances, which is what a dupe or a forgotten code path looks like from the</span>
-<span class="c"># ledger's point of view, and asserts the invariant notices.</span>
-conn = db_conn()
-conn.execute("UPDATE saves SET gold = gold + 5000 WHERE slot = 0")
-conn.commit()
-conn.close()
-
-s = supply()
-check("injected gold is reported as drift", not s["balanced"], s)
-check("drift is the exact amount injected", s["drift"] == 5000, s)</code></pre>
-            </figure>
-            <p class="b-code-after">A dupe or a forgotten code path shows up as drift, to the coin.
-              <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/SECURITY.md#L72-L75" target="_blank" rel="noopener">Security rule 4</a> &middot;
-              <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/app.py#L2553-L2632" target="_blank" rel="noopener">The whole rule</a> &middot;
-              <a href="https://github.com/Tunacanman2EZ/elusion-api/blob/f40d9dbe02e83144158b3199da7976c62621f481/test_economy.py#L292-L311" target="_blank" rel="noopener">Its tests</a></p>
-          
-      </div>
-    </details>
 
     <details class="w-section s-fold b-wide" id="code-monsters">
       <summary class="s-fold-head"><h2 class="w-heading">Monster moves</h2><span class="s-tease">No monster moves faster than a monster can.</span></summary>
