@@ -7,7 +7,7 @@
   <!-- SEARCH AND SHARING: what Google and link previews show. The canonical
        address and the sitemap.xml entry are the same URL; test_seo.mjs
        holds them together. -->
-  <meta name="description" content="Ten problems, measured and solved: a self-audit of Elusion RPG's API, a race condition, a red-team bot, tail latency, 10,000 slimes and a fix for a friend." />
+  <meta name="description" content="Eleven problems, measured and solved: a self-audit of Elusion RPG's API, a race condition, a red-team bot, tail latency, 10,000 slimes and a fix for a friend." />
   <link rel="canonical" href="https://elusionrpg.com/work.html" />
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png" />
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Elusion RPG" />
   <meta property="og:title" content="Case studies • Elusion RPG" />
-  <meta property="og:description" content="Ten problems, measured and solved: a self-audit of Elusion RPG's API, a race condition, a red-team bot, tail latency, 10,000 slimes and a fix for a friend." />
+  <meta property="og:description" content="Eleven problems, measured and solved: a self-audit of Elusion RPG's API, a race condition, a red-team bot, tail latency, 10,000 slimes and a fix for a friend." />
   <meta property="og:url" content="https://elusionrpg.com/work.html" />
   <meta property="og:image" content="https://elusionrpg.com/images/social-card.png" />
   <meta property="og:image:width" content="1200" />
@@ -41,7 +41,7 @@
           <a href="resume.html">Resume<span>Who I am and what I've built</span></a>
           <a href="systems.html">Systems design<span>Economy, combat and difficulty</span></a>
           <a href="built.html">Backend<span>The server and its security</span></a>
-          <a href="work.html" class="active" aria-current="page">Case studies<span>Ten problems, measured and solved</span></a>
+          <a href="work.html" class="active" aria-current="page">Case studies<span>Eleven problems, measured and solved</span></a>
       </div>
     </details>
     <a href="about.html">About me</a>
@@ -84,8 +84,8 @@
   <main class="work-page resume-page systems-page cases-page">
 
     <section class="w-intro s-hero">
-      <p class="r-role">By Robert Clear: nine for Elusion RPG, one for a friend</p>
-      <p class="w-thesis">Ten problems, measured and solved.</p>
+      <p class="r-role">By Robert Clear: ten for Elusion RPG, one for a friend</p>
+      <p class="w-thesis">Eleven problems, measured and solved.</p>
       <p class="w-lede">Each one the same way: prove the problem first, change one thing, then prove the fix the
         same way.</p>
       <div class="w-actions">
@@ -189,8 +189,27 @@
     </details>
     <div class="b-group">
       <p class="b-group-name">In the game</p>
-      <p class="b-group-line">Frames, crowds and loading, each timed before and after.</p>
+      <p class="b-group-line">Lost loot, frames, crowds and loading, each measured before and after.</p>
     </div>
+    <!-- THE LOST LOOT (23 Dec, the owner: "sure lets add it"): found by the
+         owner's own local AI, proven in the engine, fixed in 0.194.6. -->
+    <details class="w-section s-fold c-fold" id="lostloot">
+      <summary class="s-fold-head c-head"><span class="c-fig"><span class="w-num">7,967</span><span class="w-unit">passing tests, and not one could see this bug</span></span><h2 class="c-name">Loot that vanished at a portal</h2><span class="s-tease">An AI running on my own PC found it, once I made it prove what it said.</span></summary>
+      <div class="w-prose fold-body">
+          <p><strong>The problem.</strong> After a kill, the game waits for the server to say what dropped. Walk
+            through a portal during that wait and the game tried to use a player who was no longer there, so it
+            stopped: the XP was saved but not shown, and the loot bag never appeared. Every kill test kept its
+            player alive, so none of them could fail.</p>
+          <p><strong>What I did.</strong> I run a 35-billion-parameter AI model on my own PC, and I asked it to
+            review my game. Its first report listed monsters that don't exist. So the next request had rules: copy
+            the exact line from the file or don't report it, and "not sure" is a good answer. It read two
+            files from top to bottom and pointed at two lines. Before changing anything, I had the bug proven in the engine, with a
+            test that removes the player during the wait.</p>
+          <p><strong>The result.</strong> The test fails on the old code and passes on the new. The fix is two
+            lines. One had been right until a change in September took the check out and left the comment that said
+            it was safe. Claude checked the findings and wrote the fix and the test with me.</p>
+      </div>
+    </details>
     <details class="w-section s-fold c-fold" id="profiler">
       <summary class="s-fold-head c-head"><span class="c-fig"><span class="w-num">3,243&nbsp;ms</span><span class="w-unit">a frozen frame on my phone, traced to its cause</span></span><h2 class="c-name">A profiler that tells the truth</h2><span class="s-tease">Godot couldn't say what was in a slow frame, so I built a profiler that can.</span></summary>
       <div class="w-prose fold-body">
